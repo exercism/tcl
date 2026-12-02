@@ -13,7 +13,7 @@ To install the current stable 9.1 version:
  - for Linux, check your package manager.
  - or [download the source][download] and [build it][build].
 
-For solving exercises using the Exercism web interface, the test runner (as of Feb 2023) uses Tcl version 8.7a4.
+For solving exercises using the Exercism web interface, the test runner uses Tcl version 9.1.
 
 ## Using the interactive tclsh shell
 
