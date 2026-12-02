@@ -1,0 +1,22 @@
+[
+  {
+    "url": "https://www.tcl-lang.org/man/tcl9.0/TclCmd/Tcl.html",
+    "description": "Official Tcl 9.0 syntax summary and evaluation rules."
+  },
+  {
+    "url": "https://www.tcl-lang.org/man/tcl9.0/TclCmd/set.html",
+    "description": "Official Tcl 9.0 manual page for the set command."
+  },
+  {
+    "url": "https://www.tcl-lang.org/man/tcl9.0/TclCmd/puts.html",
+    "description": "Official Tcl 9.0 manual page for the puts command."
+  },
+  {
+    "url": "https://www.tcl-lang.org/man/tcl9.0/TclCmd/proc.html",
+    "description": "Official Tcl 9.0 manual page for the proc command."
+  },
+  {
+    "url": "https://www.tcl-lang.org/man/tcl9.0/TclCmd/return.html",
+    "description": "Official Tcl 9.0 manual page for the return command."
+  }
+]

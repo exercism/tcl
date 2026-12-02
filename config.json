@@ -1751,6 +1751,13 @@
       "lens-person"
     ]
   },
+  "concepts": [
+    {
+      "uuid": "a758e572-f0ae-4cae-ab45-54cf34b73c7d",
+      "slug": "basics",
+      "name": "Basics"
+    }
+  ],
   "key_features": [
     {
       "title": "General Purpose",
