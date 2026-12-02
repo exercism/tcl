@@ -1,6 +1,6 @@
 # Exercism Tcl Track
 
-![build status](https://travis-ci.org/exercism/tcl.svg?branch=main)
+[![CI](https://github.com/exercism/tcl/actions/workflows/ci.yml/badge.svg)](https://github.com/exercism/tcl/actions/workflows/ci.yml)
 
 Exercism exercises in [Tcl](https://www.tcl-lang.org/).
 
@@ -30,7 +30,7 @@ If you plan to make significant or breaking changes, please [create a topic on t
 
 Pull requests should be focused on a single exercise, issue, or conceptually cohesive change. Please refer to Exercism's [pull request guidelines](https://exercism.org/docs/building/github/contributors-pull-request-guide).
 
-Please follow the coding standards for Tcl. (_TODO: reference one..._)
+Please follow the existing coding style for Tcl. (_TODO: reference one..._)
 
 ### Verifying Your Change
 
@@ -39,45 +39,46 @@ Before submitting your pull request, you'll want to verify the changes in two wa
 * Run all the tests for the Tcl exercises
 * Run an Exercism-specific linter to verify the track
 
-All the tests for Tcl exercises can be run from the top level of the repo with
+All the tests for Tcl exercises can be run from the top level of the repo with:
 
 ```sh
-$ bin/check_exercise_versions
-# ensure you have committed your code before running the following:
-$ bin/test_all_exercises
+bin/test_all_exercises
 ```
 
-Note that the `test_all_exercises` script will **overwrite** the `"slug".tcl` and then check it out again from git when the test is complete. If you have not committed your code, you risk losing that template file.
+To test a single exercise:
 
-To run the linter, use the [`configlet`](https://exercism.org/docs/building/configlet) tool:
 ```sh
-$ path/to/configlet lint .
+bin/test_one_exercise exercises/practice/<slug>
+```
+
+To run the linter, use the [`configlet`](https://exercism.org/docs/building/configlet) tool (you can fetch it with `bin/fetch-configlet` if needed):
+
+```sh
+bin/configlet lint
 ```
 
 ## Contributing a New Exercise
 
-Please see the documentation about [adding new exercises](https://exercism.org/docs/building/tracks/practice-exercises/add).
+Please see [CONTRIBUTING.md](CONTRIBUTING.md#creating-a-new-practice-exercise) and the documentation about [adding new exercises](https://exercism.org/docs/building/tracks/practice-exercises/add).
 
 Note that:
 
 - Each exercise must stand on its own. Do not reference files outside the exercise directory. They will not be included when the user fetches the exercise.
 - Exercises should use only the Tcl core libraries.
 - Exercises must conform to the Exercism-wide standards described in [the documentation](https://exercism.org/docs/building/tracks/practice-exercises).
-- Each exercise should have a test suite, an example solution and a template file for the real implementation. Use the `canonical-data.json` file for the exercise from the [problem-specifications](https://github.com/exercism/problem-specifications) repo to guide your test implementation.
-- The CI build expects files to be named using the following convention: 
+- Each exercise should have a test suite, an example solution and a stub file for the real implementation. Use the `canonical-data.json` file for the exercise from the [problem-specifications](https://github.com/exercism/problem-specifications) repo to guide your test implementation.
+- Exercises follow this layout:
 
-        exercises/
+        exercises/practice/
         └── hello-world/            # (dir name == "slug" name)
-            ├── .meta
-            │   ├── hints.md        # (optional)
-            │   └── version         # (required)
-            ├── example.tcl
+            ├── .docs/
+            │   └── instructions.md
+            ├── .meta/
+            │   ├── config.json
+            │   ├── example.tcl
+            │   └── tests.toml
             ├── hello-world.tcl     # "slug".tcl
             ├── hello-world.test    # "slug".test
-            └── README.md           # (generated)
+            └── testHelpers.tcl
 
-- use `configlet generate . --only $slug` to generate the README file. The contents of `.meta/hints.md` will be incorporated into the README if you need to add Tcl-specific information.
-- Please do not commit any configuration files or directories inside the exercise.
-- Be sure to reference the new exercise at the appropriate place in the `config.json` file.
-    - Core exercises are placed at the top of the config file, in the order we want them to occur.
-    - Side exercises (that are unlocked when a core exercise is completed) are placed below, grouped and ordered by their parent core exercise.
+- Use `bin/add-practice-exercise <slug>` to scaffold the exercise directory and add it to `config.json`.
