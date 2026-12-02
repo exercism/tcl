@@ -1,6 +1,7 @@
 # Tcl Track Learning Path Roadmap
 
-This document defines the proposed Concept Tree and Concept Exercise roadmap for the Exercism Tcl track.
+This document defines the proposed Concept Tree (concept map) and Concept Exercise roadmap for the Exercism Tcl track.
+Its goal is to provide a meaningful concept map of ideas from simple to complex, forming a pathway toward fluency in Tcl.
 It targets experienced developers learning Tcl, using Tcl 9.x as the first-class baseline and emphasizing Tcl's mental model early.
 The structure follows a granular, single-responsibility DAG inspired by the Exercism Elixir track.
 
@@ -40,6 +41,8 @@ flowchart TD
 
     strings --> formatting["string-formatting"]
     numbers --> formatting
+    strings --> time["time-and-dates"]
+    numbers --> time
     strings --> glob["glob-matching"]
     strings --> regex["regular-expressions"]
     lists --> regex
@@ -180,7 +183,7 @@ This branch teaches Tcl's value-based collections and functional idioms.
 ### 16. `arrays`
 
 - **Prerequisites**: `lists`
-- **Teaches**: Associative arrays (`array set`, `get`, `exists`, `names`), `$arr(key)`, `parray`, and when to choose `array` (mutable, variable-backed) vs `dict` (pass-by-value).
+- **Teaches**: Associative arrays (`array set`, `get`, `exists`, `names`), `$arr(key)`, `parray`, the global `env` array, and when to choose `array` (mutable, variable-backed) vs `dict` (pass-by-value).
 - **Concept Exercise Idea**: *Inventory Management* (existing story: `inventory-management`) — tally warehouse stock in a mutable array and export sorted summaries via `array get`.
 
 ### 17. `lambdas-and-apply`
@@ -189,9 +192,9 @@ This branch teaches Tcl's value-based collections and functional idioms.
 - **Teaches**: Anonymous functions with `apply`, passing lambdas to `lsort -command` or `lmap`, and `tcl::prefix`.
 - **Concept Exercise Idea**: *Pipeline Filter* (new story) — compose reusable filter and comparator lambdas using `apply` and `lmap`.
 
-## Branch 3: Text, Binary, and Formatting
+## Branch 3: Text, Binary, Formatting, and Time
 
-This branch focuses on formatted text, binary protocols, and pattern matching.
+This branch focuses on formatted text, binary protocols, dates and times, and pattern matching.
 
 ### 18. `string-formatting`
 
@@ -199,13 +202,19 @@ This branch focuses on formatted text, binary protocols, and pattern matching.
 - **Teaches**: `format` (`%s`, `%d`, `%0.2f`, positional specifiers), `scan`, `binary format`, and `binary scan`.
 - **Concept Exercise Idea**: *Logs, Logs, Logs!* (existing story: `logs-logs-logs`, adapted for `format`/`scan`) — parse structured log records with `scan` and format normalized entries, plus compact binary log headers with `binary format`/`binary scan`.
 
-### 19. `glob-matching`
+### 19. `time-and-dates`
+
+- **Prerequisites**: `strings`, `numbers`
+- **Teaches**: `clock seconds`, `clock milliseconds`, `clock format`, `clock scan`, `clock add`, and timezone handling.
+- **Concept Exercise Idea**: *Booking Up for Beauty* (existing story: `booking-up-for-beauty`) — parse appointment timestamps, format confirmations, and compute date offsets using `clock`.
+
+### 20. `glob-matching`
 
 - **Prerequisites**: `strings`
 - **Teaches**: Glob patterns (`*`, `?`, `[abc]`, `\`) in `string match`, `lsearch -glob`, `switch -glob`, and `glob`.
 - **Concept Exercise Idea**: *Route Matcher* (new story) — match path and tag patterns efficiently using glob rules without reaching for regex.
 
-### 20. `regular-expressions`
+### 21. `regular-expressions`
 
 - **Prerequisites**: `strings`, `lists`
 - **Teaches**: `regexp`, `regsub`, `-all`, `-inline`, capture groups, non-capturing groups, Advanced Regular Expressions (ARE), and `--`.
@@ -215,53 +224,53 @@ This branch focuses on formatted text, binary protocols, and pattern matching.
 
 This branch unlocks Tcl's signature stack-frame access, custom control structures, and modularization.
 
-### 21. `variable-scope`
+### 22. `variable-scope`
 
 - **Prerequisites**: `procedures`
-- **Teaches**: `global`, `variable`, `upvar` (call-by-reference), and `info level`.
+- **Teaches**: `global`, `variable`, `upvar` (call-by-reference), and interpreter introspection (`info level`, `info exists`, `info commands`, `info vars`).
 - **Concept Exercise Idea**: *In-Place Mutator* (new story) — write helper commands like `lpop` or `dict-inc` that mutate a caller's variable via `upvar`.
 
-### 22. `uplevel-and-control-structures`
+### 23. `uplevel-and-control-structures`
 
 - **Prerequisites**: `variable-scope`, `error-handling`
 - **Teaches**: `uplevel`, building custom control structures (e.g., `with-resource`, custom loops), handling `break`/`continue`/`return` codes, and `tailcall`.
 - **Concept Exercise Idea**: *Custom Control Flow* (new story) — implement a `retry` or `with_temp_state` block command using `uplevel` and `return -options`.
 
-### 23. `dynamic-evaluation`
+### 24. `dynamic-evaluation`
 
 - **Prerequisites**: `argument-expansion`, `uplevel-and-control-structures`
 - **Teaches**: `subst`, `eval`, using `list` as a safe command builder, and preventing double-substitution vulnerabilities.
 - **Concept Exercise Idea**: *Safe Macro Expander* (new story) — evaluate user-supplied templates or callbacks safely with `subst -nocommands` and `list`.
 
-### 24. `namespaces`
+### 25. `namespaces`
 
 - **Prerequisites**: `variable-scope`
 - **Teaches**: `namespace eval`, `namespace export`/`import`, `namespace ensemble`, `namespace path`, `namespace current`, and `variable`.
 - **Concept Exercise Idea**: *Kitchen Calculator* (existing story: `kitchen-calculator`, adapted for namespace ensembles) — organize unit conversions inside a namespace and expose a subcommand API via `namespace ensemble`.
 
-### 25. `packages-and-modules`
+### 26. `packages-and-modules`
 
 - **Prerequisites**: `namespaces`
-- **Teaches**: `package provide`/`require`, `pkgIndex.tcl`, Tcl Modules (`.tm` and `tcl::tm::path`), and `auto_path`.
+- **Teaches**: `source`, `package provide`/`require`, `pkgIndex.tcl`, Tcl Modules (`.tm` and `tcl::tm::path`), and `auto_path`.
 - **Concept Exercise Idea**: *Plugin Loader* (new story) — structure a versioned Tcl Module (`.tm`) and resolve dependencies via `package require`.
 
 ## Branch 5: Object-Oriented Tcl (TclOO)
 
 This branch introduces Tcl's built-in object system.
 
-### 26. `tcloo-basics`
+### 27. `tcloo-basics`
 
 - **Prerequisites**: `namespaces`, `procedures`
 - **Teaches**: `oo::class create`, `constructor`, `destructor`, `method`, `my`, `self`, and `new`/`create`.
 - **Concept Exercise Idea**: *Elon's Toys* (existing story: `elons-toys`) — model remote-controlled cars with constructors, methods, and battery/distance state.
 
-### 27. `tcloo-state-and-encapsulation`
+### 28. `tcloo-state-and-encapsulation`
 
 - **Prerequisites**: `tcloo-basics`
 - **Teaches**: Instance variables (`variable`), exported vs unexported methods, `oo::define`, `oo::objdefine`, and `unknown` method dispatch.
 - **Concept Exercise Idea**: *Need for Speed* (existing story: `need-for-speed`) — encapsulate car and race-track state and customize per-object behavior with `oo::objdefine`.
 
-### 28. `tcloo-inheritance-and-mixins`
+### 29. `tcloo-inheritance-and-mixins`
 
 - **Prerequisites**: `tcloo-state-and-encapsulation`
 - **Teaches**: `superclass`, `next`, `mixin`, `filter`, and Tcl 9 `oo::singleton` / `oo::abstract`.
@@ -271,53 +280,53 @@ This branch introduces Tcl's built-in object system.
 
 This branch covers filesystem operations, Tcl's channel abstraction, and subprocesses.
 
-### 29. `files-and-paths`
+### 30. `files-and-paths`
 
 - **Prerequisites**: `strings`, `lists`
 - **Teaches**: `file` subcommands (`join`, `split`, `dirname`, `tail`, `exists`, `isdirectory`, `normalize`, `mkdir`, `delete`) and `glob`.
 - **Concept Exercise Idea**: *Directory Indexer* (new story) — walk and normalize cross-platform file paths using `file join` and `glob`.
 
-### 30. `channels-and-io`
+### 31. `channels-and-io`
 
 - **Prerequisites**: `files-and-paths`, `error-handling`
-- **Teaches**: `open`, `close`, `gets`, `read`, `puts`, `eof`, and `chan` (`configure`, `copy`, `seek`, `tell`, `-encoding`, Tcl 9 `-profile`).
+- **Teaches**: `open`, `socket` (client and `-server` TCP channels), `close`, `gets`, `read`, `puts`, `eof`, and `chan` (`configure`, `copy`, `seek`, `tell`, `-encoding`, Tcl 9 `-profile`).
 - **Concept Exercise Idea**: *CSV Streamer* (new story) — stream and transform line-oriented files with explicit encoding and `try`/`finally` cleanup.
 
-### 31. `virtual-channels`
+### 32. `virtual-channels`
 
 - **Prerequisites**: `channels-and-io`, `tcloo-basics`
 - **Teaches**: `chan create` (reflected channels with `initialize`, `read`, `write`, `finalize`) and `chan push` (stacked channel transforms).
 - **Concept Exercise Idea**: *In-Memory Channel* (new story) — implement a reflected channel handler that behaves like a standard Tcl I/O channel for testing.
 
-### 32. `external-processes`
+### 33. `external-processes`
 
 - **Prerequisites**: `channels-and-io`
-- **Teaches**: `exec`, `open |...` command pipelines, Tcl 9 `tcl::process`, exit status checking, and stderr handling.
+- **Teaches**: `exec`, `open |...` command pipelines, CLI arguments (`argc`, `argv`, `argv0`), Tcl 9 `tcl::process`, exit status checking, and stderr handling.
 - **Concept Exercise Idea**: *Pipeline Runner* (new story) — invoke external commands, capture stdout/stderr separately, and inspect exit codes cleanly.
 
 ## Branch 7: Concurrency, Event Loop, and Isolation
 
 This branch covers Tcl's event-driven concurrency, coroutines, and interpreter sandboxing.
 
-### 33. `event-loop`
+### 34. `event-loop`
 
 - **Prerequisites**: `channels-and-io`, `lambdas-and-apply`
-- **Teaches**: `after` (milliseconds, `idle`, `cancel`), `vwait`, `chan event` (`readable`/`writable`), and non-blocking I/O (`-blocking 0`).
+- **Teaches**: `after` (milliseconds, `idle`, `cancel`), `vwait`, `chan event` (`readable`/`writable` on files and `socket` channels), and non-blocking I/O (`-blocking 0`).
 - **Concept Exercise Idea**: *Debounced Timer* (new story) — schedule, cancel, and coordinate timed callbacks using `after` and `vwait`.
 
-### 34. `coroutines`
+### 35. `coroutines`
 
 - **Prerequisites**: `procedures`, `uplevel-and-control-structures`
 - **Teaches**: `coroutine`, `yield`, `yieldto`, `info coroutine`, generators, and cooperative state machines.
 - **Concept Exercise Idea**: *Take-a-Number* (existing story: `take-a-number`, adapted for coroutines) — build a stateful ticket-dispenser machine using `coroutine` and `yield`.
 
-### 35. `async-coroutines`
+### 36. `async-coroutines`
 
 - **Prerequisites**: `coroutines`, `event-loop`
 - **Teaches**: Combining `coroutine` with `after` and `chan event` to write sequential-looking asynchronous I/O without callback pyramids.
 - **Concept Exercise Idea**: *Async Poller* (new story) — pause and resume a coroutine across timed `after` events without blocking the event loop.
 
-### 36. `child-interpreters`
+### 37. `child-interpreters`
 
 - **Prerequisites**: `namespaces`, `dynamic-evaluation`
 - **Teaches**: `interp create`, `interp eval`, `interp alias`, `interp share`/`transfer`, and `-safe` interpreters for sandboxing untrusted code.
