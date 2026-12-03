@@ -1785,6 +1785,11 @@
       "uuid": "d3f24749-b0a8-4cdf-a3c7-50e81b3578df",
       "slug": "quoting-and-substitution",
       "name": "Quoting and Substitution"
+    },
+    {
+      "uuid": "7cbcc6e1-4ec3-4934-9b26-795ddd03ad9a",
+      "slug": "variables",
+      "name": "Variables"
     }
   ],
   "key_features": [
