@@ -1,0 +1,14 @@
+[
+  {
+    "url": "https://www.tcl-lang.org/man/tcl9.0/TclCmd/string.html",
+    "description": "Official Tcl 9.0 manual page for the string command, covering indexing, slicing, trimming, case conversion, and string cat."
+  },
+  {
+    "url": "https://www.tcl-lang.org/man/tcl9.0/TclCmd/Tcl.html",
+    "description": "Official Tcl 9.0 manual page for Tcl syntax rules, including UTF-8 and backslash Unicode escapes (\\uXXXX and \\UXXXXXXXX)."
+  },
+  {
+    "url": "https://www.tcl-lang.org/man/tcl9.0/TclCmd/append.html",
+    "description": "Official Tcl 9.0 manual page for the append command, used for in-place string concatenation."
+  }
+]
