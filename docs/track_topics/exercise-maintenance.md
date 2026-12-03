@@ -1,9 +1,9 @@
 # Maintaining exercises
 
-- Keep instructions, tests, example solutions, stubs, and metadata consistent.
-- When tests change, ensure the reference solution (`.meta/example.tcl`) demonstrates the intended behavior and passes the complete test suite.
+- Keep instructions, tests, example/exemplar solutions, stubs, and metadata consistent.
+- When tests change, ensure the reference solution (`.meta/example.tcl` for practice exercises, `.meta/exemplar.tcl` for concept exercises) demonstrates the intended behavior and passes the complete test suite.
 - Preserve the stub's intended level of guidance; do not turn it into another example solution.
-- Use canonical data from `problem-specifications` and `.meta/tests.toml`.
+- For practice exercises, use canonical data from `problem-specifications` and `.meta/tests.toml`.
   Do not invent canonical UUIDs or silently omit canonical cases.
   Mark excluded canonical cases with `include = false` in `.meta/tests.toml`.
 
@@ -16,8 +16,9 @@ Put Tcl-specific instructions or clarifications in `.docs/instructions.append.md
 
 - Test files use `tcltest` and source `testHelpers.tcl` and `<slug>.tcl`.
 - Every practice exercise includes its own `testHelpers.tcl` containing the `skip` and `cleanupTests` overrides from [`lib/testHelpers.tcl`](../../lib/testHelpers.tcl), plus only the custom matchers the exercise needs.
-- Because the track uses TDD, only the first test runs by default and remaining tests are preceded by `skip <test-id>`.
+- Because practice exercises use TDD, only the first test runs by default and remaining tests are preceded by `skip <test-id>`.
   `bin/test_one_exercise` enforces one unskipped test for most practice exercises, with explicit exceptions for `hello-world`, `dominoes`, `list-ops`, `secret-handshake`, `alphametics`, and `forth`.
+- Concept exercises do not use `skip` calls, and `bin/test_one_exercise` skips the unskipped-test count check for `exercises/concept/`.
 - Setting `RUN_ALL=1` (or any valid Tcl boolean true value) overrides `skip` so all tests run.
 - The last line of every test file must call `cleanupTests`.
 
