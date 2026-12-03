@@ -1,0 +1,7 @@
+{
+  "authors": [
+    "glennj"
+  ],
+  "contributors": [],
+  "blurb": "Learn Tcl's command-based syntax, variables with set, output with puts, procedures with proc and return, and comments."
+}
