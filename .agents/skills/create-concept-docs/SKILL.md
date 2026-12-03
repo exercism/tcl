@@ -131,3 +131,12 @@ Create `concepts/<slug>/.meta/config.json`:
    is needed.
 2. Run `bin/configlet lint` and ensure it exits with code 0.
 3. Inspect `git status` and `git diff` to verify all created and modified files.
+
+### 9. Pull Request
+
+When creating a PR for new concept documents, add these labels to the PR:
+
+- `x:action/create`
+- `x:module/concept`
+- `x:type/content`
+- `x:rep/large`

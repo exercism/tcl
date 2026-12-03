@@ -262,3 +262,12 @@ Run these in order and report the results honestly (see [docs/track_topics/valid
 - Update `docs/LEARNING_PATH_ROADMAP.md` if the chosen story or scope differs from the roadmap note.
 - If the story is novel (not forked from another track), the exercise needs an icon: open an issue in the `exercism/website-icons` repository.
 - When the exercise (and enough of the syllabus) is ready for students, change its status from `wip` to `beta` and set top-level `status.concept_exercises` to `true`.
+
+## Pull Request
+
+When creating a PR for a new concept exercise, add these labels to the PR:
+
+- `x:action/create`
+- `x:module/concept-exercise`
+- `x:type/content`
+- `x:rep/large`

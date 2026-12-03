@@ -43,6 +43,18 @@
         ],
         "prerequisites": [],
         "status": "wip"
+      },
+      {
+        "slug": "template-escaper",
+        "name": "Template Escaper",
+        "uuid": "36f8e187-a296-43c8-833d-1f2fcb2f8c53",
+        "concepts": [
+          "quoting-and-substitution"
+        ],
+        "prerequisites": [
+          "basics"
+        ],
+        "status": "wip"
       }
     ],
     "practice": [
