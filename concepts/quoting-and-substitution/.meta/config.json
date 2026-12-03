@@ -1,0 +1,7 @@
+{
+  "authors": [
+    "glennj"
+  ],
+  "contributors": [],
+  "blurb": "Learn Tcl's 12 syntax rules (the Dodekalogue), including word grouping with braces and double quotes, variable and command substitution, and backslash escaping."
+}

@@ -1768,6 +1768,11 @@
       "uuid": "a758e572-f0ae-4cae-ab45-54cf34b73c7d",
       "slug": "basics",
       "name": "Basics"
+    },
+    {
+      "uuid": "d3f24749-b0a8-4cdf-a3c7-50e81b3578df",
+      "slug": "quoting-and-substitution",
+      "name": "Quoting and Substitution"
     }
   ],
   "key_features": [
