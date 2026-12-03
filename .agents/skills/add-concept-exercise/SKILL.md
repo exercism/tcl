@@ -114,6 +114,7 @@ Do not modify it.
 ### `.docs/hints.md` -- hints
 
 - A `## General` section, then one section per task mirroring the instruction headings.
+- Nudge learners toward the right commands, options, and syntax patterns (e.g., `[...]`, `${...}`) without giving away exact solution lines or copy-pasteable expressions.
 - Link to relevant reference docs (official Tcl 9.x manual pages at `https://www.tcl-lang.org/man/tcl9.0/` or `tcl9.1/`, and the track's own concept pages).
 - Follow ventilated prose (`AGENTS.md`).
 

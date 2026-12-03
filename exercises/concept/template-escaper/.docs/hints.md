@@ -12,12 +12,12 @@
 ## 2. Format a personalized greeting
 
 - Wrap the template in double quotes (`"..."`) so `$name` and `[...]` are substituted.
-- Use [`string length`](https://www.tcl-lang.org/man/tcl9.0/TclCmd/string.html) inside square brackets (`[string length $name]`) to compute the character count.
+- Use [`string length`](https://www.tcl-lang.org/man/tcl9.0/TclCmd/string.html) inside square brackets (`[...]`) to compute the character count.
 
 ## 3. Build a backup filename
 
 - Writing `$prefix_backup.txt` looks for a variable named `prefix_backup`, which does not exist.
-- Wrap the variable name in braces (`${prefix}_backup.txt`) to separate it from `_backup.txt`.
+- Wrap the variable name in braces (`${...}`) to separate it from `_backup.txt`.
 
 ## 4. Format a two-line receipt
 
