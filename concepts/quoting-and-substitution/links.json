@@ -1,0 +1,10 @@
+[
+  {
+    "url": "https://www.tcl-lang.org/man/tcl9.0/TclCmd/Tcl.html",
+    "description": "Official Tcl 9.0 manual page describing the 12 syntax rules (the Dodekalogue)."
+  },
+  {
+    "url": "https://www.tcl-lang.org/man/tcl9.0/TclCmd/subst.html",
+    "description": "Official Tcl 9.0 manual page for the subst command, which performs backslash, command, and variable substitutions."
+  }
+]

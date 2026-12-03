@@ -93,6 +93,7 @@ This trunk establishes Tcl's syntax, evaluation model, and primitive data repres
 - **Prerequisites**: `basics`
 - **Teaches**: The Dodekalogue (12 rules): word grouping, braces `{}` (no substitution), double quotes `""` (variable and command substitution), `$var`, `[cmd]`, and backslash escaping `\`.
 - **Concept Exercise Idea**: *Template Escaper* (new story) — build strings and literal patterns where learners must choose intentionally between `{}` and `""` to control substitution.
+- **Note**: `{*}` is mentioned in `about.md` for completeness under the Dodekalogue, but is not covered in `introduction.md` and will not be practiced in this exercise -- revisit whether to keep it here or defer it entirely to `argument-expansion`.
 
 ### 3. `everything-is-a-string`
 
