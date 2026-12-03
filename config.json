@@ -55,6 +55,18 @@
           "basics"
         ],
         "status": "wip"
+      },
+      {
+        "slug": "scratchpad",
+        "name": "Scratchpad",
+        "uuid": "38d14552-0a21-41bb-9610-d0b5d88a3d01",
+        "concepts": [
+          "variables"
+        ],
+        "prerequisites": [
+          "quoting-and-substitution"
+        ],
+        "status": "wip"
       }
     ],
     "practice": [
