@@ -103,6 +103,18 @@
           "variables"
         ],
         "status": "wip"
+      },
+      {
+        "slug": "language-list",
+        "name": "Language List",
+        "uuid": "cba893af-2e73-4c9f-bd07-6b70283f0bf1",
+        "concepts": [
+          "lists"
+        ],
+        "prerequisites": [
+          "variables"
+        ],
+        "status": "wip"
       }
     ],
     "practice": [
@@ -1853,6 +1865,11 @@
       "uuid": "64b7db7b-ae74-4ea5-9dec-b6a0ce271d35",
       "slug": "strings",
       "name": "Strings"
+    },
+    {
+      "uuid": "3dea662a-6cc9-4e15-90e9-32ddc7e24054",
+      "slug": "lists",
+      "name": "Lists"
     }
   ],
   "key_features": [

@@ -1,0 +1,17 @@
+{
+  "authors": [
+    "glennj"
+  ],
+  "files": {
+    "solution": [
+      "language-list.tcl"
+    ],
+    "test": [
+      "language-list.test"
+    ],
+    "exemplar": [
+      ".meta/exemplar.tcl"
+    ]
+  },
+  "blurb": "Manage a list of programming languages using Tcl's core list commands."
+}

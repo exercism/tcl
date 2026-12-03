@@ -1,0 +1,98 @@
+#!/usr/bin/env tclsh
+package require tcltest
+namespace import ::tcltest::*
+source testHelpers.tcl
+
+# Uncomment next line to view test durations.
+#configure -verbose {body error usec}
+
+############################################################
+source "language-list.tcl"
+
+
+test language-list-1.1 "newList returns an empty list" -body {
+    newList
+} -returnCodes ok -result {}
+
+test language-list-2.1 "addLanguage appends to an empty list" -body {
+    addLanguage [newList] "Tcl"
+} -returnCodes ok -result {Tcl}
+
+test language-list-2.2 "addLanguage preserves elements containing spaces" -body {
+    set langs [addLanguage [newList] "Tcl"]
+    addLanguage $langs "Common Lisp"
+} -returnCodes ok -result {Tcl {Common Lisp}}
+
+test language-list-3.1 "removeLanguage removes an existing language" -body {
+    removeLanguage {Tcl Python Elixir} "Python"
+} -returnCodes ok -result {Tcl Elixir}
+
+test language-list-3.2 "removeLanguage leaves list unchanged when language is absent" -body {
+    removeLanguage {Tcl Python Elixir} "Rust"
+} -returnCodes ok -result {Tcl Python Elixir}
+
+test language-list-3.3 "removeLanguage treats glob metacharacters literally" -body {
+    removeLanguage {C C++ C* Python} "C*"
+} -returnCodes ok -result {C C++ Python}
+
+test language-list-4.1 "firstLanguage returns the first element" -body {
+    firstLanguage {Tcl Elixir Rust}
+} -returnCodes ok -result "Tcl"
+
+test language-list-4.2 "firstLanguage returns empty string for empty list" -body {
+    firstLanguage {}
+} -returnCodes ok -result ""
+
+test language-list-4.3 "lastLanguage returns the last element" -body {
+    lastLanguage {Tcl Elixir Rust}
+} -returnCodes ok -result "Rust"
+
+test language-list-4.4 "lastLanguage returns empty string for empty list" -body {
+    lastLanguage {}
+} -returnCodes ok -result ""
+
+test language-list-4.5 "sliceLanguages returns an inclusive sublist" -body {
+    sliceLanguages {Tcl Python Elixir Rust Go} 1 3
+} -returnCodes ok -result {Python Elixir Rust}
+
+test language-list-4.6 "sliceLanguages supports end index" -body {
+    sliceLanguages {Tcl Python Elixir Rust} 2 end
+} -returnCodes ok -result {Elixir Rust}
+
+test language-list-5.1 "insertLanguage inserts before the given index" -body {
+    insertLanguage {Tcl Elixir Rust} 1 "Python"
+} -returnCodes ok -result {Tcl Python Elixir Rust}
+
+test language-list-5.2 "replaceLanguage replaces the element at the given index" -body {
+    replaceLanguage {Tcl Python Rust} 1 "Elixir"
+} -returnCodes ok -result {Tcl Elixir Rust}
+
+test language-list-6.1 "countLanguages returns the number of elements" -body {
+    countLanguages {Tcl Python Elixir Rust}
+} -returnCodes ok -result 4
+
+test language-list-6.2 "countLanguages returns 0 for an empty list" -body {
+    countLanguages {}
+} -returnCodes ok -result 0
+
+test language-list-6.3 "sortLanguages returns an alphabetically sorted list" -body {
+    sortLanguages {Tcl Python Elixir Rust}
+} -returnCodes ok -result {Elixir Python Rust Tcl}
+
+test language-list-6.4 "reverseLanguages returns the list in reverse order" -body {
+    reverseLanguages {Tcl Python Elixir Rust}
+} -returnCodes ok -result {Rust Elixir Python Tcl}
+
+test language-list-7.1 "splitFirstLanguage returns the first language and the remaining list" -body {
+    splitFirstLanguage {Tcl Python Elixir}
+} -returnCodes ok -result {Tcl {Python Elixir}}
+
+test language-list-7.2 "splitFirstLanguage handles a single-element list" -body {
+    splitFirstLanguage {Tcl}
+} -returnCodes ok -result {Tcl {}}
+
+test language-list-7.3 "splitFirstLanguage handles an empty list" -body {
+    splitFirstLanguage {}
+} -returnCodes ok -result {{} {}}
+
+cleanupTests
