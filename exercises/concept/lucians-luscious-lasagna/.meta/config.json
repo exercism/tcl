@@ -1,0 +1,17 @@
+{
+  "authors": [
+    "glennj"
+  ],
+  "files": {
+    "solution": [
+      "lucians-luscious-lasagna.tcl"
+    ],
+    "test": [
+      "lucians-luscious-lasagna.test"
+    ],
+    "exemplar": [
+      ".meta/exemplar.tcl"
+    ]
+  },
+  "blurb": "Learn the basics of Tcl by following a recipe to cook a lasagna."
+}

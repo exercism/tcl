@@ -1,0 +1,46 @@
+#!/usr/bin/env tclsh
+package require tcltest
+namespace import ::tcltest::*
+source testHelpers.tcl
+
+# Uncomment next line to view test durations.
+#configure -verbose {body error usec}
+
+############################################################
+source "lucians-luscious-lasagna.tcl"
+
+
+test lucians-luscious-lasagna-1 "expected minutes in oven" -body {
+    expectedMinutesInOven
+} -returnCodes ok -result 40
+
+test lucians-luscious-lasagna-2.1 "remaining minutes in oven for one case" -body {
+    remainingMinutesInOven 30
+} -returnCodes ok -result 10
+
+test lucians-luscious-lasagna-2.2 "remaining minutes in oven when just put in" -body {
+    remainingMinutesInOven 0
+} -returnCodes ok -result 40
+
+test lucians-luscious-lasagna-2.3 "remaining minutes in oven when done" -body {
+    remainingMinutesInOven 40
+} -returnCodes ok -result 0
+
+test lucians-luscious-lasagna-3.1 "preparation time for one layer" -body {
+    preparationTimeInMinutes 1
+} -returnCodes ok -result 2
+
+test lucians-luscious-lasagna-3.2 "preparation time for multiple layers" -body {
+    preparationTimeInMinutes 4
+} -returnCodes ok -result 8
+
+test lucians-luscious-lasagna-4.1 "total time for one layer" -body {
+    totalTimeInMinutes 1 30
+} -returnCodes ok -result 32
+
+test lucians-luscious-lasagna-4.2 "total time for multiple layers" -body {
+    totalTimeInMinutes 4 8
+} -returnCodes ok -result 16
+
+
+cleanupTests

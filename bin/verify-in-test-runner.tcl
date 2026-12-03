@@ -51,12 +51,19 @@ proc prepare_exercise {dir} {
     set config [::json::json2dict [read $fh]]
     close $fh
 
-    # if we get concept exercises, or if we get an exercise
-    # with multiple solution files, revisit next 2 lines
-    set example [dict get $config files example]
-    set solution [dict get $config files solution]
+    set files [dict get $config files]
+    if {[dict exists $files example]} {
+        set examples [dict get $files example]
+    } elseif {[dict exists $files exemplar]} {
+        set examples [dict get $files exemplar]
+    } else {
+        error "No example or exemplar file in $dir/.meta/config.json"
+    }
+    set solutions [dict get $files solution]
 
-    file copy -force $example $solution
+    foreach example $examples solution $solutions {
+        file copy -force $example $solution
+    }
     cd $cwd
 }
 
@@ -95,7 +102,7 @@ proc main {argc argv} {
 
     if {$argc == 0} {
         # CI -- test all exercises
-        set dirs [glob exercises/practice/*]
+        set dirs [glob -types d -nocomplain exercises/practice/* exercises/concept/*]
     } else {
         # PR -- first argument is PR number
         set dirs [get_dirs [lindex $argv 0]]
