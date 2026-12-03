@@ -91,6 +91,18 @@
           "numbers"
         ],
         "status": "wip"
+      },
+      {
+        "slug": "poetry-club-door-policy",
+        "name": "Poetry Club Door Policy",
+        "uuid": "79897d90-cfbd-4284-b42d-4b8755382117",
+        "concepts": [
+          "strings"
+        ],
+        "prerequisites": [
+          "variables"
+        ],
+        "status": "wip"
       }
     ],
     "practice": [
@@ -1836,6 +1848,11 @@
       "uuid": "4a26ac38-ce7e-4df9-a8e0-73269d1edc8a",
       "slug": "booleans",
       "name": "Booleans"
+    },
+    {
+      "uuid": "64b7db7b-ae74-4ea5-9dec-b6a0ce271d35",
+      "slug": "strings",
+      "name": "Strings"
     }
   ],
   "key_features": [

@@ -1,0 +1,7 @@
+{
+  "authors": [
+    "glennj"
+  ],
+  "contributors": [],
+  "blurb": "Learn how Tcl 9 represents Unicode codepoints and manipulates strings with indexing, slicing, trimming, case conversion, and string cat."
+}

@@ -1,0 +1,17 @@
+{
+  "authors": [
+    "glennj"
+  ],
+  "files": {
+    "solution": [
+      "poetry-club-door-policy.tcl"
+    ],
+    "test": [
+      "poetry-club-door-policy.test"
+    ],
+    "exemplar": [
+      ".meta/exemplar.tcl"
+    ]
+  },
+  "blurb": "Learn how to index, slice, trim, change case, and concatenate Unicode strings in Tcl 9."
+}
