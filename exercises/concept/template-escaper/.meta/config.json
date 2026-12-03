@@ -1,0 +1,17 @@
+{
+  "authors": [
+    "glennj"
+  ],
+  "files": {
+    "solution": [
+      "template-escaper.tcl"
+    ],
+    "test": [
+      "template-escaper.test"
+    ],
+    "exemplar": [
+      ".meta/exemplar.tcl"
+    ]
+  },
+  "blurb": "Control literal grouping, variable and command substitution, and backslash escaping in Tcl."
+}
