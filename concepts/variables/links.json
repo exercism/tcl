@@ -1,0 +1,18 @@
+[
+  {
+    "url": "https://www.tcl-lang.org/man/tcl9.0/TclCmd/set.html",
+    "description": "Official Tcl 9.0 manual page for the set command, which reads and writes variables."
+  },
+  {
+    "url": "https://www.tcl-lang.org/man/tcl9.0/TclCmd/append.html",
+    "description": "Official Tcl 9.0 manual page for the append command, which appends values to a variable in place."
+  },
+  {
+    "url": "https://www.tcl-lang.org/man/tcl9.0/TclCmd/unset.html",
+    "description": "Official Tcl 9.0 manual page for the unset command, which deletes variables."
+  },
+  {
+    "url": "https://www.tcl-lang.org/man/tcl9.0/TclCmd/const.html",
+    "description": "Official Tcl 9.0 manual page for the const command, which creates read-only variables."
+  }
+]

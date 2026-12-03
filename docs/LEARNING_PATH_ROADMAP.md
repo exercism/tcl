@@ -7,7 +7,7 @@ The structure follows a granular, single-responsibility DAG inspired by the Exer
 
 ## Design Principles
 
-- **Mental model first**: Introduce basic command syntax and procedures first, then immediately teach the Dodekalogue (quoting and substitution rules) and Everything Is a String (EIAS).
+- **Mental model first**: Introduce basic command syntax and procedures first, then immediately teach the Dodekalogue (quoting and substitution rules) and Tcl's variable/value model (with a full background on Everything Is a String in `docs/HISTORY.md`).
 - **Granular concepts**: Each concept focuses on one cohesive mechanism or idiom rather than bundling unrelated features.
 - **Tcl 9.x first-class**: Teach modern Tcl 9.0/9.1 features (`lseq`, `const`, `dict getwithdefault`, `tcl::process`, UTF-8 defaults, `oo::singleton`, `oo::abstract`) directly.
 - **Wide, parallel branching**: After the core trunk, learners can explore collections, text processing, metaprogramming, TclOO, I/O, and concurrency in parallel.
@@ -18,11 +18,11 @@ The structure follows a granular, single-responsibility DAG inspired by the Exer
 ```mermaid
 flowchart TD
     basics["basics"] --> quoting["quoting-and-substitution"]
-    quoting --> eias["everything-is-a-string"]
-    quoting --> numbers["numbers"]
+    quoting --> vars["variables"]
+    vars --> numbers["numbers"]
     numbers --> booleans["booleans"]
-    eias --> strings["strings"]
-    eias --> lists["lists"]
+    vars --> strings["strings"]
+    vars --> lists["lists"]
 
     booleans --> conditionals["conditionals"]
     conditionals --> loops["loops"]
@@ -95,15 +95,15 @@ This trunk establishes Tcl's syntax, evaluation model, and primitive data repres
 - **Concept Exercise Idea**: *Template Escaper* (new story) — build strings and literal patterns where learners must choose intentionally between `{}` and `""` to control substitution.
 - **Note**: `{*}` is mentioned in `about.md` for completeness under the Dodekalogue, but is not covered in `introduction.md` and will not be practiced in this exercise -- revisit whether to keep it here or defer it entirely to `argument-expansion`.
 
-### 3. `everything-is-a-string`
+### 3. `variables`
 
 - **Prerequisites**: `quoting-and-substitution`
-- **Teaches**: EIAS semantics, internal value representations and shimmering, why types belong to values rather than variables, and Tcl 9 `const`.
-- **Concept Exercise Idea**: *Config Parser* (new story) — parse and validate configuration tokens where the same value is inspected as text and as a numeric/boolean value without losing formatting.
+- **Teaches**: Untyped variable bindings and value-based types, passing a value (`$var`) vs. passing a variable name (`var`), `set` (2-arg write and 1-arg read/indirection), `append`, `unset` (`-nocomplain`, `--`), and Tcl 9 `const`.
+- **Concept Exercise Idea**: *Scratchpad* (new story) -- assemble and update text entries with `append`, look up dynamic bindings with 1-arg `set`, clear entries with `unset -nocomplain`, and protect fixed configuration with `const`.
 
 ### 4. `numbers`
 
-- **Prerequisites**: `quoting-and-substitution`
+- **Prerequisites**: `variables`
 - **Teaches**: Arbitrary-precision integers, floating-point numbers, `expr` (and why bracing `{...}` around `expr` prevents double substitution and enables bytecode compilation), `incr`, and `tcl::mathfunc`.
 - **Concept Exercise Idea**: *Freelancer Rates* (existing story: `freelancer-rates`) — compute daily rates, monthly discounts, and project budgets using braced `expr` and `incr`.
 
@@ -115,7 +115,7 @@ This trunk establishes Tcl's syntax, evaluation model, and primitive data repres
 
 ### 6. `strings`
 
-- **Prerequisites**: `everything-is-a-string`
+- **Prerequisites**: `variables`
 - **Teaches**: `string` subcommands (`length`, `index`, `range`, `map`, `trim`, `split`, `join`, `compare`, `equal`, `is`) and Tcl 9 UTF-8 / Unicode handling.
 - **Concept Exercise Idea**: *Poetry Club Door Policy* (existing story: `poetry-club-door-policy`) — slice, trim, and transform lines of poetry using `string` subcommands.
 
@@ -159,7 +159,7 @@ This branch teaches Tcl's value-based collections and functional idioms.
 
 ### 12. `lists`
 
-- **Prerequisites**: `everything-is-a-string`
+- **Prerequisites**: `variables`
 - **Teaches**: `list`, `lindex`, `lrange`, `llength`, `lappend`, `linsert`, `lreplace`, `lset`, `lsort`, `lsearch`, `lreverse`, and `lassign`.
 - **Concept Exercise Idea**: *Language List* (existing story: `language-list`) — create, append, index, and filter a list of programming languages using pure list commands and `lassign`.
 

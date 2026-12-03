@@ -1,0 +1,17 @@
+{
+  "authors": [
+    "glennj"
+  ],
+  "files": {
+    "solution": [
+      "scratchpad.tcl"
+    ],
+    "test": [
+      "scratchpad.test"
+    ],
+    "exemplar": [
+      ".meta/exemplar.tcl"
+    ]
+  },
+  "blurb": "Practice untyped Tcl variable bindings, in-place append, indirect set lookups, unset, and Tcl 9 const."
+}

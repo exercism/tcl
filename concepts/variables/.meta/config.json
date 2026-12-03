@@ -1,0 +1,7 @@
+{
+  "authors": [
+    "glennj"
+  ],
+  "contributors": [],
+  "blurb": "Learn how Tcl variables work as untyped bindings, when to pass a value versus a variable name, and how to use set, append, unset, and Tcl 9 const."
+}

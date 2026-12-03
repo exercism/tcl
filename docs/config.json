@@ -1,6 +1,13 @@
 {
   "docs": [
     {
+      "uuid": "f873eccb-4d7a-428b-a433-e2e2f290c819",
+      "slug": "history",
+      "path": "docs/HISTORY.md",
+      "title": "History of Tcl and 'Everything Is a String'",
+      "blurb": "Learn how Tcl originated as an embeddable command language and why 'Everything Is a String' shapes its data model."
+    },
+    {
       "uuid": "ae2e539b-5c2b-4341-a962-c1afe6576296",
       "slug": "installation",
       "path": "docs/INSTALLATION.md",
