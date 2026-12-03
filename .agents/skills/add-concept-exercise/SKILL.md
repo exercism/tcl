@@ -255,6 +255,7 @@ Run these in order and report the results honestly (see [docs/track_topics/valid
   To find exercises that reference a concept: `grep -l '%{concept:<concept-slug>}' exercises/concept/*/.docs/introduction.md.tpl`.
 - Keep LF line endings everywhere and ventilated prose in all Markdown files.
 - The stub must remain comments-only -- do not let exemplar code leak into it.
+- If the user requests a change that alters `.meta/design.md` learning objectives or relies on a concept not covered in `.docs/introduction.md`, stop and point this out before making the edit, and ask if they want to proceed.
 
 ## Follow-ups (mention these to the user; do only if asked)
 
