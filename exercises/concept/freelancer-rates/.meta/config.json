@@ -1,0 +1,17 @@
+{
+  "authors": [
+    "glennj"
+  ],
+  "files": {
+    "solution": [
+      "freelancer-rates.tcl"
+    ],
+    "test": [
+      "freelancer-rates.test"
+    ],
+    "exemplar": [
+      ".meta/exemplar.tcl"
+    ]
+  },
+  "blurb": "Practice arbitrary-precision integers, floating-point arithmetic, braced expr, incr, and tcl::mathfunc by calculating freelancer rates."
+}

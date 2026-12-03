@@ -1,0 +1,7 @@
+{
+  "authors": [
+    "glennj"
+  ],
+  "contributors": [],
+  "blurb": "Learn how Tcl handles arbitrary-precision integers and floating-point numbers using braced expr expressions, incr, and tcl::mathfunc."
+}

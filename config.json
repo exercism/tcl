@@ -67,6 +67,18 @@
           "quoting-and-substitution"
         ],
         "status": "wip"
+      },
+      {
+        "slug": "freelancer-rates",
+        "name": "Freelancer Rates",
+        "uuid": "87339725-daa6-406f-91e3-00d209cd4e3a",
+        "concepts": [
+          "numbers"
+        ],
+        "prerequisites": [
+          "variables"
+        ],
+        "status": "wip"
       }
     ],
     "practice": [
@@ -1802,6 +1814,11 @@
       "uuid": "7cbcc6e1-4ec3-4934-9b26-795ddd03ad9a",
       "slug": "variables",
       "name": "Variables"
+    },
+    {
+      "uuid": "0051a77e-d326-483b-9495-dcc77f497776",
+      "slug": "numbers",
+      "name": "Numbers"
     }
   ],
   "key_features": [
