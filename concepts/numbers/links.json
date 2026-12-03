@@ -1,0 +1,14 @@
+[
+  {
+    "url": "https://www.tcl-lang.org/man/tcl9.0/TclCmd/expr.html",
+    "description": "Official Tcl 9.0 manual page for the expr command, covering numeric operands, operators, and expression bracing."
+  },
+  {
+    "url": "https://www.tcl-lang.org/man/tcl9.0/TclCmd/incr.html",
+    "description": "Official Tcl 9.0 manual page for the incr command, which increments integer variables in place."
+  },
+  {
+    "url": "https://www.tcl-lang.org/man/tcl9.0/TclCmd/mathfunc.html",
+    "description": "Official Tcl 9.0 manual page for built-in and custom mathematical functions in the tcl::mathfunc namespace."
+  }
+]
