@@ -1,12 +1,14 @@
 # Validation
 
-## Example solutions
+## Example and exemplar solutions
 
-After changing an exercise's tests, template, or example solution, verify one exercise from the repository root:
+After changing an exercise's tests, template, or reference solution, verify one exercise from the repository root:
 
 ```bash
-bin/test_one_exercise exercises/practice/<slug>
+bin/test_one_exercise exercises/<type>/<slug>
 ```
+
+For example, `exercises/practice/<slug>` or `exercises/concept/<slug>`.
 
 To verify all exercises:
 
@@ -20,7 +22,7 @@ Prerequisites:
 - `jq`
 - `bash` 4.0 or newer (`bin/test_one_exercise` uses `readarray`, which is not available in macOS's default Bash 3.2)
 
-`bin/test_one_exercise` validates `.meta/config.json`, checks the unskipped test count and `cleanupTests` call, copies `.meta/example.tcl`, the test file, `testHelpers.tcl`, and any configured `editor` files into a temporary directory, and runs `RUN_ALL=1 tclsh <test-file>` there without modifying the repository.
+`bin/test_one_exercise` validates `.meta/config.json`, checks the unskipped test count (for practice exercises) and `cleanupTests` call, copies `.meta/example.tcl` (or `.meta/exemplar.tcl`), the test file, `testHelpers.tcl`, and any configured `editor` files into a temporary directory, and runs `RUN_ALL=1 tclsh <test-file>` there without modifying the repository.
 
 ## Configuration and metadata
 
@@ -36,8 +38,9 @@ Do not install global dependencies without approval.
 
 ## CI
 
-This repository does not have `.github/required-checks.yml`; its workflows live in `.github/workflows/`:
+Required PR checks are listed in [`.github/required-checks.yml`](../../.github/required-checks.yml), and workflows live in `.github/workflows/`:
 
+- [`required-checks.yml`](../../.github/workflows/required-checks.yml) (`Required checks` / `Validate required checks`): verifies on pull requests to `main` that every check listed in `.github/required-checks.yml` ran.
 - [`pr.yml`](../../.github/workflows/pr.yml) (`tcl / pr`): runs `bin/verify-in-test-runner.tcl <pr_number>` in `exercism/tcl-test-runner:latest` for exercises with changed `.tcl`, `.test`, or `.toml` files in the pull request.
 - [`ci.yml`](../../.github/workflows/ci.yml) (`tcl / ci-test-all`): runs `bin/verify-in-test-runner.tcl` across all `exercises/practice/*` after a push to `main`.
 - [`configlet.yml`](../../.github/workflows/configlet.yml) (`Configlet`): runs `configlet` linting and formatting checks (`fmt: true`) on pull requests and pushes to `main`.
