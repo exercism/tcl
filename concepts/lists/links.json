@@ -1,0 +1,30 @@
+[
+  {
+    "url": "https://www.tcl-lang.org/man/tcl9.0/TclCmd/list.html",
+    "description": "Official Tcl 9.0 manual page for the list command."
+  },
+  {
+    "url": "https://www.tcl-lang.org/man/tcl9.0/TclCmd/lindex.html",
+    "description": "Official Tcl 9.0 manual page for lindex, including nested index paths and index arithmetic."
+  },
+  {
+    "url": "https://www.tcl-lang.org/man/tcl9.0/TclCmd/lappend.html",
+    "description": "Official Tcl 9.0 manual page for lappend, used to append elements to a list variable in place."
+  },
+  {
+    "url": "https://www.tcl-lang.org/man/tcl9.0/TclCmd/lreplace.html",
+    "description": "Official Tcl 9.0 manual page for lreplace, used to replace or delete a range of list elements."
+  },
+  {
+    "url": "https://www.tcl-lang.org/man/tcl9.0/TclCmd/lsearch.html",
+    "description": "Official Tcl 9.0 manual page for lsearch, covering exact, glob, and regexp list searching."
+  },
+  {
+    "url": "https://www.tcl-lang.org/man/tcl9.0/TclCmd/lsort.html",
+    "description": "Official Tcl 9.0 manual page for lsort, covering ASCII, dictionary, numeric, and unique sorting."
+  },
+  {
+    "url": "https://www.tcl-lang.org/man/tcl9.0/TclCmd/lassign.html",
+    "description": "Official Tcl 9.0 manual page for lassign, used to destructure list elements into variables."
+  }
+]

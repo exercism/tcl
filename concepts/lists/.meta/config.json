@@ -1,0 +1,7 @@
+{
+  "authors": [
+    "glennj"
+  ],
+  "contributors": [],
+  "blurb": "Learn how Tcl represents value-based lists and manipulates them with list, lindex, lrange, lappend, linsert, lreplace, lset, lsort, lsearch, lreverse, and lassign."
+}
