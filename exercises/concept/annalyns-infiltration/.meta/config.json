@@ -1,0 +1,17 @@
+{
+  "authors": [
+    "glennj"
+  ],
+  "files": {
+    "solution": [
+      "annalyns-infiltration.tcl"
+    ],
+    "test": [
+      "annalyns-infiltration.test"
+    ],
+    "exemplar": [
+      ".meta/exemplar.tcl"
+    ]
+  },
+  "blurb": "Help Annalyn infiltrate the kidnappers' camp using Tcl boolean literals, logical operators in expr, and string is boolean."
+}

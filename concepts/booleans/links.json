@@ -1,0 +1,14 @@
+[
+  {
+    "url": "https://www.tcl-lang.org/man/tcl9.0/TclCmd/expr.html",
+    "description": "Official Tcl 9.0 manual page for the expr command, covering boolean operands and short-circuit logical operators."
+  },
+  {
+    "url": "https://www.tcl-lang.org/man/tcl9.0/TclCmd/string.html",
+    "description": "Official Tcl 9.0 manual page for the string command, including string is boolean, string is true, and string is false."
+  },
+  {
+    "url": "https://www.tcl-lang.org/man/tcl9.0/TclCmd/mathfunc.html",
+    "description": "Official Tcl 9.0 manual page for built-in math functions, including bool() for normalizing boolean values to 1 or 0."
+  }
+]
