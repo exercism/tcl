@@ -1,0 +1,7 @@
+{
+  "authors": [
+    "glennj"
+  ],
+  "contributors": [],
+  "blurb": "Learn how to branch in Tcl using if/elseif/else, switch with exact, glob, or regexp matching, and the ?: ternary operator in expr."
+}
