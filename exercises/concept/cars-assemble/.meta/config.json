@@ -1,0 +1,17 @@
+{
+  "authors": [
+    "glennj"
+  ],
+  "files": {
+    "solution": [
+      "cars-assemble.tcl"
+    ],
+    "test": [
+      "cars-assemble.test"
+    ],
+    "exemplar": [
+      ".meta/exemplar.tcl"
+    ]
+  },
+  "blurb": "Analyze the production of an assembly line in a car factory using if/elseif/else, switch, and the ?: ternary operator."
+}

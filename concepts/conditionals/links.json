@@ -1,0 +1,14 @@
+[
+  {
+    "url": "https://www.tcl-lang.org/man/tcl9.0/TclCmd/if.html",
+    "description": "Official Tcl 9.0 manual page for the if command."
+  },
+  {
+    "url": "https://www.tcl-lang.org/man/tcl9.0/TclCmd/switch.html",
+    "description": "Official Tcl 9.0 manual page for the switch command, including matching modes, --, fall-through, and -matchvar."
+  },
+  {
+    "url": "https://www.tcl-lang.org/man/tcl9.0/TclCmd/expr.html",
+    "description": "Official Tcl 9.0 manual page for the expr command, covering the ?: ternary operator and operator precedence."
+  }
+]
