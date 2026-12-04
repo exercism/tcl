@@ -1,0 +1,7 @@
+{
+  "authors": [
+    "glennj"
+  ],
+  "contributors": [],
+  "blurb": "Learn how to repeat code in Tcl using while, for, and foreach loops, and control iteration flow with break and continue."
+}

@@ -1,0 +1,22 @@
+[
+  {
+    "url": "https://www.tcl-lang.org/man/tcl9.0/TclCmd/while.html",
+    "description": "Official Tcl 9.0 manual page for the while command."
+  },
+  {
+    "url": "https://www.tcl-lang.org/man/tcl9.0/TclCmd/for.html",
+    "description": "Official Tcl 9.0 manual page for the for command."
+  },
+  {
+    "url": "https://www.tcl-lang.org/man/tcl9.0/TclCmd/foreach.html",
+    "description": "Official Tcl 9.0 manual page for the foreach command."
+  },
+  {
+    "url": "https://www.tcl-lang.org/man/tcl9.0/TclCmd/break.html",
+    "description": "Official Tcl 9.0 manual page for the break command."
+  },
+  {
+    "url": "https://www.tcl-lang.org/man/tcl9.0/TclCmd/continue.html",
+    "description": "Official Tcl 9.0 manual page for the continue command."
+  }
+]

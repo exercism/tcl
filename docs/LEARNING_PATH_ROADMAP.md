@@ -9,7 +9,7 @@ The structure follows a granular, single-responsibility DAG inspired by the Exer
 
 - **Mental model first**: Introduce basic command syntax and procedures first, then immediately teach the Dodekalogue (quoting and substitution rules) and Tcl's variable/value model (with a full background on Everything Is a String in `docs/HISTORY.md`).
 - **Granular concepts**: Each concept focuses on one cohesive mechanism or idiom rather than bundling unrelated features.
-- **Tcl 9.x first-class**: Teach modern Tcl 9.0/9.1 features (`lseq`, `const`, `dict getwithdefault`, `tcl::process`, UTF-8 defaults, `oo::singleton`, `oo::abstract`) directly.
+- **Tcl 9.x first-class**: Teach modern Tcl 9.0/9.1 features (`lseq`, `lfilter`, `const`, `dict getwithdefault`, `tcl::process`, UTF-8 defaults, `oo::singleton`, `oo::abstract`) directly.
 - **Wide, parallel branching**: After the core trunk, learners can explore collections, text processing, metaprogramming, TclOO, I/O, and concurrency in parallel.
 - **Reuse existing Exercism stories**: Prefer established Exercism concept exercise stories where they fit cleanly, and introduce new stories only for Tcl-specific mechanisms.
 
@@ -26,6 +26,7 @@ flowchart TD
 
     booleans --> conditionals["conditionals"]
     conditionals --> loops["loops"]
+    lists --> loops
     conditionals --> procs["procedures"]
     procs --> errors["error-handling"]
     errors --> tcltest["testing-with-tcltest"]
@@ -135,9 +136,9 @@ This branch covers branching, looping, procedure signatures, structured error ha
 
 ### 8. `loops`
 
-- **Prerequisites**: `conditionals`
-- **Teaches**: `while`, `for`, `break`, and `continue`.
-- **Concept Exercise Idea**: *Bird Watcher* (existing story: `bird-watcher`) — track daily garden bird counts using `for` and `while` loops with `break` and `continue`.
+- **Prerequisites**: `conditionals`, `lists`
+- **Teaches**: `while`, `for`, `foreach` (single-list iteration), `break`, and `continue`.
+- **Concept Exercise Idea**: *Bird Watcher* (existing story: `bird-watcher`) -- track daily garden bird counts using `foreach`, `for`, and `while` loops with `break` and `continue`.
 
 ### 9. `procedures`
 
@@ -170,8 +171,8 @@ This branch teaches Tcl's value-based collections and functional idioms.
 ### 13. `list-iteration`
 
 - **Prerequisites**: `lists`, `loops`
-- **Teaches**: `foreach` (single-list, multi-variable, and multi-list iteration), `lmap`, and Tcl 9 `lseq`.
-- **Concept Exercise Idea**: *Tracks on Tracks on Tracks* (existing story: `tracks-on-tracks-on-tracks`) — iterate, transform, and generate track lists using `foreach`, `lmap`, and `lseq`.
+- **Teaches**: `foreach` (multi-variable and multi-list iteration), `lmap`, Tcl 9.1 `lfilter`, and Tcl 9 `lseq`.
+- **Concept Exercise Idea**: *Tracks on Tracks on Tracks* (existing story: `tracks-on-tracks-on-tracks`) -- iterate, transform, filter, and generate track lists using multi-variable/multi-list `foreach`, `lmap`, `lfilter`, and `lseq`.
 
 ### 14. `argument-expansion`
 
@@ -194,8 +195,8 @@ This branch teaches Tcl's value-based collections and functional idioms.
 ### 17. `lambdas-and-apply`
 
 - **Prerequisites**: `procedures`, `list-iteration`
-- **Teaches**: Anonymous functions with `apply`, passing lambdas to `lsort -command` or `lmap`, and `tcl::prefix`.
-- **Concept Exercise Idea**: *Pipeline Filter* (new story) — compose reusable filter and comparator lambdas using `apply` and `lmap`.
+- **Teaches**: Anonymous functions with `apply`, passing lambdas to `lsort -command`, `lmap`, or `lfilter`, and `tcl::prefix`.
+- **Concept Exercise Idea**: *Pipeline Filter* (new story) -- compose reusable filter and comparator lambdas using `apply`, `lmap`, and `lfilter`.
 
 ## Branch 3: Text, Binary, Formatting, and Time
 
