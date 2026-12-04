@@ -1,0 +1,107 @@
+#!/usr/bin/env tclsh
+package require tcltest
+namespace import ::tcltest::*
+source testHelpers.tcl
+
+# Uncomment next line to view test durations.
+#configure -verbose {body error usec}
+
+############################################################
+source "high-score-board.tcl"
+
+
+test high-score-board-1.1 "createScoreBoard creates the initial board" -body {
+    createScoreBoard
+} -returnCodes ok -result {{The Best Ever} 1000000}
+
+test high-score-board-2.1 "addPlayer adds a new player to the board" -body {
+    set board [createScoreBoard]
+    addPlayer $board "Ada Lovelace" 2500
+} -returnCodes ok -result {{The Best Ever} 1000000 {Ada Lovelace} 2500}
+
+test high-score-board-2.2 "addPlayer overwrites an existing player's score" -body {
+    set board [addPlayer [createScoreBoard] "Ada" 2500]
+    addPlayer $board "Ada" 3000
+} -returnCodes ok -result {{The Best Ever} 1000000 Ada 3000}
+
+test high-score-board-3.1 "removePlayer removes an existing player" -body {
+    set board [addPlayer [createScoreBoard] "Ada" 2500]
+    removePlayer $board "The Best Ever"
+} -returnCodes ok -result {Ada 2500}
+
+test high-score-board-3.2 "removePlayer leaves board unchanged when player is absent" -body {
+    set board [createScoreBoard]
+    removePlayer $board "Unknown"
+} -returnCodes ok -result {{The Best Ever} 1000000}
+
+test high-score-board-4.1 "updateScore adds points to an existing player" -body {
+    set board [addPlayer [createScoreBoard] "Ada" 2500]
+    updateScore $board "Ada" 500
+} -returnCodes ok -result {{The Best Ever} 1000000 Ada 3000}
+
+test high-score-board-4.2 "updateScore initializes a missing player from 0" -body {
+    set board [createScoreBoard]
+    updateScore $board "Grace" 420
+} -returnCodes ok -result {{The Best Ever} 1000000 Grace 420}
+
+test high-score-board-5.1 "getScore returns an existing player's score" -body {
+    getScore [createScoreBoard] "The Best Ever"
+} -returnCodes ok -result 1000000
+
+test high-score-board-5.2 "getScore returns 0 for a missing player" -body {
+    getScore [createScoreBoard] "Nobody"
+} -returnCodes ok -result 0
+
+test high-score-board-5.3 "hasPlayer returns 1 when player exists" -body {
+    hasPlayer [createScoreBoard] "The Best Ever"
+} -returnCodes ok -result 1
+
+test high-score-board-5.4 "hasPlayer returns 0 when player is absent" -body {
+    hasPlayer [createScoreBoard] "Nobody"
+} -returnCodes ok -result 0
+
+test high-score-board-6.1 "listPlayers returns all player names in order" -body {
+    set board [addPlayer [createScoreBoard] "Ada" 2500]
+    listPlayers $board
+} -returnCodes ok -result {{The Best Ever} Ada}
+
+test high-score-board-6.2 "listScores returns all scores in order" -body {
+    set board [addPlayer [createScoreBoard] "Ada" 2500]
+    listScores $board
+} -returnCodes ok -result {1000000 2500}
+
+test high-score-board-7.1 "applyMondayBonus adds 100 to every score" -body {
+    set board [addPlayer [createScoreBoard] "Ada" 2500]
+    applyMondayBonus $board
+} -returnCodes ok -result {{The Best Ever} 1000100 Ada 2600}
+
+test high-score-board-7.2 "applyMondayBonus handles an empty board" -body {
+    applyMondayBonus [dict create]
+} -returnCodes ok -result {}
+
+test high-score-board-8.1 "formatBoard returns formatted lines in insertion order" -body {
+    set board [addPlayer [createScoreBoard] "Ada" 2500]
+    formatBoard $board
+} -returnCodes ok -result {{The Best Ever: 1000000} {Ada: 2500}}
+
+test high-score-board-8.2 "formatBoard returns an empty list for an empty board" -body {
+    formatBoard [dict create]
+} -returnCodes ok -result {}
+
+test high-score-board-9.1 "recordBestScore stores a score in a nested dictionary" -body {
+    set board [dict create]
+    set board [recordBestScore $board "Pac-Man" "Ada" 5000]
+    recordBestScore $board "Pac-Man" "Grace" 6200
+} -returnCodes ok -result {Pac-Man {Ada 5000 Grace 6200}}
+
+test high-score-board-9.2 "getBestScore retrieves a nested score" -body {
+    set board [recordBestScore [dict create] "Tetris" "Ada" 9900]
+    getBestScore $board "Tetris" "Ada"
+} -returnCodes ok -result 9900
+
+test high-score-board-9.3 "getBestScore returns 0 when game or player is missing" -body {
+    set board [recordBestScore [dict create] "Tetris" "Ada" 9900]
+    list [getBestScore $board "Tetris" "Grace"] [getBestScore $board "Galaga" "Ada"]
+} -returnCodes ok -result {0 0}
+
+cleanupTests

@@ -1,0 +1,17 @@
+{
+  "authors": [
+    "glennj"
+  ],
+  "files": {
+    "solution": [
+      "high-score-board.tcl"
+    ],
+    "test": [
+      "high-score-board.test"
+    ],
+    "exemplar": [
+      ".meta/exemplar.tcl"
+    ]
+  },
+  "blurb": "Manage player scores and leaderboards using Tcl dictionaries."
+}

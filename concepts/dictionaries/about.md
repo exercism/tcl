@@ -1,7 +1,9 @@
 # Dictionaries
 
 A Tcl dictionary (`dict`) is an ordered mapping from string keys to values.
-Dictionaries preserve insertion order, allow arbitrary nesting, and are **values** rather than variables -- meaning they use Tcl's copy-on-write semantics and can be passed to and returned from procedures like any string or list.
+Dictionaries preserve insertion order and allow arbitrary nesting.
+Because they are **values** rather than variables, modifying a copy in one variable does not affect other variables holding the same dictionary.
+You can also pass dictionaries to and return them from procedures just like strings or lists.
 
 ## Dictionaries Are Values (and Even-Length Lists)
 
@@ -41,7 +43,7 @@ puts [dict size $user]
 # => 2
 ```
 
-Retrieve all keys or values as a list with `dict keys` and `dict values`, optionally filtering by a `string match` glob pattern:
+Retrieve all keys or values as a list with `dict keys` and `dict values`, optionally filtering with a glob (wildcard) pattern (such as `al*`):
 
 ```tcl
 set scores [dict create alice 10 bob 20 alex 15]
@@ -95,6 +97,10 @@ puts $cfg
 
 Tcl also provides convenience mutators for common value types:
 
+- `dict incr dictVar key ?increment?` adds `increment` (default `1`) to the integer at `key`, initializing a missing key to `0`.
+- `dict lappend dictVar key ?value ...?` appends list elements to the list at `key`, creating the key if needed.
+- `dict append dictVar key ?string ...?` appends strings to the value at `key`, creating the key if needed.
+
 ```tcl
 set counts [dict create]
 dict incr counts visits
@@ -111,8 +117,11 @@ When you want a modified copy without changing the original variable, use `dict 
 ```tcl
 set base [dict create a 1 b 2]
 set updated [dict replace $base b 20 c 30]
+# => a 1 b 20 c 30
 set trimmed [dict remove $base a]
+# => b 2
 set combined [dict merge $base {b 99 d 4}]
+# => a 1 b 99 d 4
 ```
 
 With `dict merge`, later dictionaries overwrite keys from earlier ones.
@@ -151,14 +160,16 @@ Inside `dict map`, `continue` skips adding the current key to the result diction
 set player [dict create name Ada score 100 lives 3]
 
 dict update player score s lives l {
-    incr s 50
+    incr s 50 ;# adds 50 to variable s in place
     incr l -1
 }
 puts $player
 # => name Ada score 150 lives 2
 ```
 
-If a mapped key does not exist when `dict update` starts, its local variable starts unset; if you set it in the body, the key is added to the dictionary, and if you `unset` a mapped variable in the body, the key is removed from the dictionary.
+If a mapped key does not exist when `dict update` starts, its local variable starts unset.
+Setting that variable in the body adds the key to the dictionary.
+Calling `unset` on a mapped variable in the body removes that key from the dictionary.
 
 `dict with` works similarly, but automatically binds **every** key in the dictionary to a local variable with the same name:
 
@@ -177,7 +188,7 @@ puts $area
 Notice two subtleties with `dict with`:
 
 - Existing local variables with the same name as a dictionary key will be overwritten when `dict with` enters the body.
-- Assigning to a brand-new local variable inside `dict with` (like `area` above) does **not** add it to the dictionary; only keys that already existed in the dictionary (or were explicitly accessed/created via `dict set`) are written back.
+- Assigning to a brand-new local variable inside `dict with` (like `area` above) does **not** add it to the dictionary; only keys that already existed in the dictionary when `dict with` started are written back.
 
 Because of potential variable name collisions when keys come from untrusted or dynamic data, prefer `dict update` when you only need a known set of keys.
 
