@@ -1,7 +1,7 @@
 # Booleans
 
-Tcl does not have a separate, walled-off boolean type.
-Instead, boolean operations and predicates always return the integer `1` for true and `0` for false, while accepting several human-readable boolean words as input.
+Tcl does not have a separate boolean type.
+Instead, boolean operations and checks always return the integer `1` for true and `0` for false, while accepting several human-readable boolean words as input.
 
 ## Boolean Literals
 
@@ -50,7 +50,7 @@ Both `&&` and `||` **short-circuit** from left to right: `&&` skips its right op
 ### Returning Canonical `1` or `0`
 
 When `expr` receives a single value with no operators, it returns that value unchanged (`expr {yes}` returns `"yes"`).
-To normalize any valid boolean or numeric value to `1` or `0`, call the built-in `bool()` math function (or apply `!!`):
+To normalize any valid boolean or numeric value to `1` or `0`, call the built-in `bool()` math function:
 
 ```tcl
 set flag "yes"
@@ -62,9 +62,9 @@ puts [expr {bool($flag)}]
 # => 1
 ```
 
-Avoid comparing boolean values with `==` (such as `expr {$flag == true}` or `expr {$flag == 1}`).
+Avoid comparing boolean values with the `==` equality operator (such as `expr {$flag == true}` or `expr {$flag == 1}`).
 In Tcl, `==` falls back to string comparison when either side is non-numeric, so `expr {"true" == 1}` and `expr {"yes" == "true"}` both evaluate to `0`!
-Instead, use boolean variables directly with `!`, `&&`, `||`, or `bool()`.
+Instead, use the boolean values directly (as shown in the example above).
 
 ## Validating Booleans with `string is boolean`
 
@@ -86,7 +86,7 @@ puts [string is boolean -strict 42]
 ```
 
 Always include `-strict`: without it, `string is boolean ""` returns `1` for an empty string.
-Notice also that `string is boolean` checks strictly for boolean literals (`1`, `0`, `true`, `false`, `yes`, `no`, `on`, `off`, and their unambiguous prefixes), so arbitrary numbers like `42` return `0`.
+Notice also that `string is boolean` checks strictly for boolean literals (`1`, `0`, `true`, `false`, `yes`, `no`, `on`, `off`, and unambiguous prefixes like `"t"` for `true`), so arbitrary numbers like `42` return `0`.
 
 Tcl also provides `string is true -strict` and `string is false -strict` when you want to test for a specific boolean state without raising an error:
 
