@@ -38,7 +38,7 @@ removePlayer $board "The Best Ever"
 
 ## 4. Update a player's score
 
-Implement `updateScore`, which takes a `board`, a `player` name, and a number of `points` to add.
+Implement `updateScore`, which takes a `board`, a `player` name, and an integer number of `points` to add.
 Increase the player's score by `points` (starting from `0` if the player is not yet on the board) and return the updated board.
 
 ```tcl
@@ -62,8 +62,8 @@ hasPlayer [createScoreBoard] "The Best Ever"
 
 ## 6. List players and scores
 
-Implement `listPlayers`, which takes a `board` and returns a list of all player names on the board.
-Also implement `listScores`, which takes a `board` and returns a list of all scores on the board.
+Implement `listPlayers`, which takes a `board` and returns a list of all player names on the board in insertion order.
+Also implement `listScores`, which takes a `board` and returns a list of all scores on the board in insertion order.
 
 ```tcl
 set board [addPlayer [createScoreBoard] "Ada" 2500]
