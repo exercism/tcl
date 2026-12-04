@@ -88,38 +88,38 @@ flowchart TD
 
 This trunk establishes Tcl's syntax, evaluation model, and primitive data representations.
 
-### 1. `basics`
+### 1. `basics` ✅
 
 - **Prerequisites**: None
 - **Teaches**: Command syntax (`command arg1 arg2`), `set`, `puts`, `proc`, `return`, and `#` comments.
 - **Concept Exercise Idea**: *Lucian's Luscious Lasagna* (existing story: `lucians-luscious-lasagna`) — implement simple helper procedures for lasagna prep and baking times to get comfortable with `proc`, `set`, and `return`.
 
-### 2. `quoting-and-substitution`
+### 2. `quoting-and-substitution` ✅
 
 - **Prerequisites**: `basics`
 - **Teaches**: The Dodekalogue (12 rules): word grouping, braces `{}` (no substitution), double quotes `""` (variable and command substitution), `$var`, `[cmd]`, and backslash escaping `\`.
 - **Concept Exercise Idea**: *Template Escaper* (new story) — build strings and literal patterns where learners must choose intentionally between `{}` and `""` to control substitution.
 - **Note**: `{*}` is mentioned in `about.md` for completeness under the Dodekalogue, but is not covered in `introduction.md` and will not be practiced in this exercise -- revisit whether to keep it here or defer it entirely to `argument-expansion`.
 
-### 3. `variables`
+### 3. `variables` ✅
 
 - **Prerequisites**: `quoting-and-substitution`
 - **Teaches**: Untyped variable bindings and value-based types, passing a value (`$var`) vs. passing a variable name (`var`), `set` (2-arg write and 1-arg read/indirection), `append`, `unset` (`-nocomplain`, `--`), and Tcl 9 `const`.
 - **Concept Exercise Idea**: *Scratchpad* (new story) -- assemble and update text entries with `append`, look up dynamic bindings with 1-arg `set`, clear entries with `unset -nocomplain`, and protect fixed configuration with `const`.
 
-### 4. `numbers`
+### 4. `numbers` ✅
 
 - **Prerequisites**: `variables`
 - **Teaches**: Arbitrary-precision integers, floating-point numbers, `expr` (and why bracing `{...}` around `expr` prevents double substitution and enables bytecode compilation), `incr`, and `tcl::mathfunc`.
 - **Concept Exercise Idea**: *Freelancer Rates* (existing story: `freelancer-rates`) — compute daily rates, monthly discounts, and project budgets using braced `expr` and `incr`.
 
-### 5. `booleans`
+### 5. `booleans` ✅
 
 - **Prerequisites**: `numbers`
 - **Teaches**: Boolean literals (`true`, `false`, `1`, `0`, `yes`, `no`), logical operators in `expr` (`&&`, `||`, `!`), and `string is boolean`.
 - **Concept Exercise Idea**: *Annalyn's Infiltration* (existing story: `annalyns-infiltration`) — implement rescue-mission predicates using boolean operators and `string is boolean` validation.
 
-### 6. `strings`
+### 6. `strings` ✅
 
 - **Prerequisites**: `variables`
 - **Teaches**: Tcl 9 UTF-8 / Unicode codepoint model (`\uXXXX`, `\UXXXXXXXX`, codepoint indexing beyond the BMP), `string length`, `string index` and `string range` (including `end` and `end-N` index arithmetic), `string trim` (`trimleft`, `trimright`), case conversion (`string toupper`, `tolower`, `totitle`), and `string cat` (alongside `"$a$b"` and `append`).
@@ -129,19 +129,19 @@ This trunk establishes Tcl's syntax, evaluation model, and primitive data repres
 
 This branch covers branching, looping, procedure signatures, structured error handling, and testing.
 
-### 7. `conditionals`
+### 7. `conditionals` ✅
 
 - **Prerequisites**: `booleans`
 - **Teaches**: `if`/`elseif`/`else`, `switch` (`-exact`, `-glob`, `-regexp`, `--`), and the ternary operator `?:` inside `expr`.
 - **Concept Exercise Idea**: *Cars, Assemble!* (existing story: `cars-assemble`) — calculate production rates and classify speed bands using `if` and `switch --`.
 
-### 8. `loops`
+### 8. `loops` ✅
 
 - **Prerequisites**: `conditionals`, `lists`
 - **Teaches**: `while`, `for`, `foreach` (single-list iteration), `break`, and `continue`.
 - **Concept Exercise Idea**: *Bird Watcher* (existing story: `bird-watcher`) -- track daily garden bird counts using `foreach`, `for`, and `while` loops with `break` and `continue`.
 
-### 9. `procedures`
+### 9. `procedures` ✅
 
 - **Prerequisites**: `conditionals`
 - **Teaches**: Default parameter values, variadic `args`, `info args`/`info default`, and early `return`.
@@ -163,7 +163,7 @@ This branch covers branching, looping, procedure signatures, structured error ha
 
 This branch teaches Tcl's value-based collections and functional idioms.
 
-### 12. `lists`
+### 12. `lists` ✅
 
 - **Prerequisites**: `variables`
 - **Teaches**: `list`, `lindex`, `lrange`, `llength`, `lappend`, `linsert`, `lreplace`, `lset`, `lsort`, `lsearch`, `lreverse`, and `lassign`.
@@ -203,7 +203,7 @@ This branch teaches Tcl's value-based collections and functional idioms.
 
 This branch focuses on formatted text, binary protocols, dates and times, and pattern matching.
 
-### 18. `string-comparison`
+### 18. `string-comparison` ✅
 
 - **Prerequisites**: `strings`, `booleans`
 - **Teaches**: `string equal` and `string compare` (`-nocase`, `-length`), string comparison operators in `expr` (`eq`, `ne`, `lt`, `gt`, `le`, `ge`), and `string is` character classes (`alpha`, `digit`, `alnum`, `wordchar`, `space`, `ascii`, `-strict`, `-failindex`).
