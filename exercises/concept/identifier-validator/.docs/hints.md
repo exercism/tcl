@@ -4,7 +4,7 @@
 
 - Use string comparison operators (`eq`, `ne`, `lt`, `gt`, `le`, `ge`) inside braced `expr {...}` rather than numeric operators (`==`, `!=`, `<`, `>`).
 - Pass `-strict` to `string is` whenever an empty string should be rejected.
-- See the [String Comparison concept](https://exercism.org/tracks/tcl/concepts/string-comparison) and the official Tcl 9.0 manual pages for [`string`](https://www.tcl-lang.org/man/tcl9.0/TclCmd/string.html) and [`expr`](https://www.tcl-lang.org/man/tcl9.0/TclCmd/expr.html).
+- See the [String Comparison concept][concept-string-comparison] and the official Tcl 9.0 manual pages for [`string`][tcl-string] and [`expr`][tcl-expr].
 
 ## 1. Match an exact token
 
@@ -33,3 +33,7 @@
 
 - `string is wordchar -strict -failindex` accepts a variable **name** (without `$`) and stores the failing index there only when validation returns `0`.
 - If you initialize that variable to `-1` beforehand, `string is` leaves it at `-1` when `text` is valid and overwrites it with the zero-based failure index (including `0` for `""`) when `text` is invalid.
+
+[concept-string-comparison]: https://exercism.org/tracks/tcl/concepts/string-comparison
+[tcl-string]: https://www.tcl-lang.org/man/tcl9.0/TclCmd/string.html
+[tcl-expr]: https://www.tcl-lang.org/man/tcl9.0/TclCmd/expr.html
