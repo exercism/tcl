@@ -41,7 +41,7 @@ puts [llength $matrix]
 - `lindex list ?index ...?` returns the element at `index`, or `""` if `index` is out of bounds.
 - `lrange list first last` returns a sublist from `first` through `last`, **inclusive** on both ends, clamping out-of-bounds indices.
 
-List commands accept the same zero-based index syntax as `string` (`0`, `end`, `end-N`, `M+N`, `M-N`, with no whitespace):
+List commands accept zero-based index expressions (`0`, `end`, `end-N`, `M+N`, `M-N`, with no whitespace):
 
 ```tcl
 set langs {Python Tcl Elixir Rust}
