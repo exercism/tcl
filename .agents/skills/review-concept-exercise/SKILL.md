@@ -38,7 +38,7 @@ Read the following files under `exercises/concept/<exercise-slug>/`:
 
 1. `.docs/instructions.md`
 2. `.docs/hints.md` (if present)
-3. `.docs/introduction.md` (confirm it exists and matches `concepts/<concept-slug>/introduction.md`)
+3. `.docs/introduction.md` and `.docs/introduction.md.tpl` (confirm `.docs/introduction.md.tpl` only contains `# Introduction` and `%{concept:<concept-slug>}` without extra/duplicate content, and `.docs/introduction.md` is in sync with `concepts/<concept-slug>/introduction.md`)
 4. `.meta/config.json`
 5. `<exercise-slug>.tcl` (the student stub)
 6. `<exercise-slug>.test` (the test suite)
@@ -75,6 +75,7 @@ Check `.docs/hints.md` and metadata:
 - Hints nudge learners toward commands, options, and syntax patterns without spoiling exact solution lines or copy-pasteable expressions.
 - Links point to official Tcl 9.x docs (`tcl9.0` or `tcl9.1`) or track concept docs, using ventilated prose and reference-style links.
 - `.meta/config.json` defines `authors`, `files.solution` (`["<exercise-slug>.tcl"]`), `files.test` (`["<exercise-slug>.test"]`), `files.exemplar` (`[".meta/exemplar.tcl"]`), and a one-sentence `blurb`, and matches `config.json`.
+- `.docs/introduction.md.tpl` contains `# Introduction` and `%{concept:<concept-slug>}` without duplicated or out-of-sync prose, and `.docs/introduction.md` matches the generated output.
 
 #### B. Stub File Review (`<exercise-slug>.tcl`)
 
