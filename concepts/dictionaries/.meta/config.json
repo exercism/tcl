@@ -1,0 +1,7 @@
+{
+  "authors": [
+    "glennj"
+  ],
+  "contributors": [],
+  "blurb": "Learn how to create, query, update, iterate, transform, and nest key-value mappings using Tcl dictionaries."
+}

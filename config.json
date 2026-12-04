@@ -1958,6 +1958,11 @@
       "uuid": "4e4234c2-7f28-4849-9967-ee429861e243",
       "slug": "list-iteration",
       "name": "List Iteration"
+    },
+    {
+      "uuid": "e2bc4148-dca5-48e8-a936-63f6d703bb7e",
+      "slug": "dictionaries",
+      "name": "Dictionaries"
     }
   ],
   "key_features": [
