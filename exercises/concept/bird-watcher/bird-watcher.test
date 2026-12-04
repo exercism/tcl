@@ -10,6 +10,8 @@ source testHelpers.tcl
 source "bird-watcher.tcl"
 
 
+# 1. Calculate the total number of visiting birds
+
 test bird-watcher-1.1 "total bird count for an empty log" -body {
     totalBirdCount {}
 } -returnCodes ok -result 0
@@ -22,6 +24,8 @@ test bird-watcher-1.3 "total bird count across two weeks" -body {
     totalBirdCount {2 5 0 7 4 1 3 0 2 5 0 1 3 1}
 } -returnCodes ok -result 34
 
+# 2. Calculate the number of visiting birds in a specific week
+
 test bird-watcher-2.1 "birds in first week" -body {
     birdsInWeek {2 5 0 7 4 1 3 0 2 5 0 1 3 1} 1
 } -returnCodes ok -result 22
@@ -33,6 +37,8 @@ test bird-watcher-2.2 "birds in second week" -body {
 test bird-watcher-2.3 "birds in middle week of multi-week log" -body {
     birdsInWeek {3 0 5 1 0 4 1 0 8 6 3 4 0 2 1 2 1 0 0 3 2} 2
 } -returnCodes ok -result 23
+
+# 3. Fix a counting mistake
 
 test bird-watcher-3.1 "fix bird count log for even-length list" -body {
     fixBirdCountLog {2 5 0 7 4 1}
@@ -49,6 +55,8 @@ test bird-watcher-3.3 "fix bird count log for single day" -body {
 test bird-watcher-3.4 "fix bird count log for empty list" -body {
     fixBirdCountLog {}
 } -returnCodes ok -result {}
+
+# 4. Find how many days it took to reach a target bird count
 
 test bird-watcher-4.1 "days to target when target is zero" -body {
     daysToTarget {2 5 0 7 4 1} 0
@@ -77,6 +85,8 @@ test bird-watcher-4.6 "days to target returns -1 when target is not reached" -bo
 test bird-watcher-4.7 "days to target on empty list returns -1 for positive target" -body {
     daysToTarget {} 5
 } -returnCodes ok -result -1
+
+# 5. Sum bird counts on busy days before a camera outage
 
 test bird-watcher-5.1 "busy day total with no outage" -body {
     busyDayTotal {2 5 0 7 4 6 3}

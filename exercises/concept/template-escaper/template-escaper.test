@@ -10,9 +10,13 @@ source testHelpers.tcl
 source "template-escaper.tcl"
 
 
+# 1. Return a literal placeholder template
+
 test template-escaper-1 "literal template preserves placeholders" -body {
     literalTemplate
 } -returnCodes ok -result {Hello, $user! Run [status] for details.}
+
+# 2. Format a personalized greeting
 
 test template-escaper-2.1 "format greeting for single-word name" -body {
     formatGreeting "Ada"
@@ -26,6 +30,8 @@ test template-escaper-2.3 "format greeting for empty string" -body {
     formatGreeting ""
 } -returnCodes ok -result "Hello, ! Your name has 0 characters."
 
+# 3. Build a backup filename
+
 test template-escaper-3.1 "backup filename with simple prefix" -body {
     backupFilename "config"
 } -returnCodes ok -result "config_backup.txt"
@@ -38,6 +44,8 @@ test template-escaper-3.3 "backup filename with underscored prefix" -body {
     backupFilename "my_app"
 } -returnCodes ok -result "my_app_backup.txt"
 
+# 4. Format a two-line receipt
+
 test template-escaper-4.1 "format receipt with escapes and control characters" -body {
     formatReceipt "Widget" 12
 } -returnCodes ok -result "Item: \"Widget\"\nCost:\t\$12 \[paid\]"
@@ -49,6 +57,8 @@ test template-escaper-4.2 "format receipt with multi-word item" -body {
 test template-escaper-4.3 "format receipt with decimal price" -body {
     formatReceipt "Cable" 9.99
 } -returnCodes ok -result "Item: \"Cable\"\nCost:\t\$9.99 \[paid\]"
+
+# 5. Format an uppercase badge
 
 test template-escaper-5.1 "format badge in uppercase with literal brackets" -body {
     formatBadge "urgent"

@@ -10,6 +10,8 @@ source testHelpers.tcl
 source "poetry-club-door-policy.tcl"
 
 
+# 1. Get the first letter of a sentence
+
 test poetry-club-door-policy-1.1 "front door response for a single line" -body {
     frontDoorResponse "Stands so high"
 } -returnCodes ok -result "S"
@@ -38,6 +40,8 @@ test poetry-club-door-policy-1.4 "front door response handles empty line" -body 
     frontDoorResponse ""
 } -returnCodes ok -result ""
 
+# 2. Capitalize a word
+
 test poetry-club-door-policy-2.1 "front door password from all uppercase" -body {
     frontDoorPassword "SHIRE"
 } -returnCodes ok -result "Shire"
@@ -57,6 +61,8 @@ test poetry-club-door-policy-2.4 "front door password handles Unicode case mappi
 test poetry-club-door-policy-2.5 "front door password for single character" -body {
     frontDoorPassword "a"
 } -returnCodes ok -result "A"
+
+# 3. Get the last letter of a sentence
 
 test poetry-club-door-policy-3.1 "back door response without trailing whitespace" -body {
     backDoorResponse "Stands so high"
@@ -92,6 +98,8 @@ test poetry-club-door-policy-3.5 "back door response handles Unicode codepoints 
 test poetry-club-door-policy-3.6 "back door response handles whitespace-only line" -body {
     backDoorResponse "   \t\n"
 } -returnCodes ok -result ""
+
+# 4. Be polite
 
 test poetry-club-door-policy-4.1 "back door password from lowercase word" -body {
     backDoorPassword "horse"

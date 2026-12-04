@@ -10,6 +10,8 @@ source testHelpers.tcl
 source "cars-assemble.tcl"
 
 
+# 1. Calculate the production rate per hour
+
 test cars-assemble-1.1 "production rate for speed 0" -body {
     productionRatePerHour 0
 } -returnCodes ok -result 0.0
@@ -46,6 +48,8 @@ test cars-assemble-1.9 "production rate for speed 8" -body {
     productionRatePerHour 8
 } -returnCodes ok -result 1591.2
 
+# 2. Calculate the number of working items produced per minute
+
 test cars-assemble-2.1 "working items per minute for speed 0" -body {
     workingItemsPerMinute 0
 } -returnCodes ok -result 0
@@ -74,6 +78,8 @@ test cars-assemble-2.7 "working items per minute for speed 6" -body {
     workingItemsPerMinute 6
 } -returnCodes ok -result 19
 
+# 3. Classify the speed band
+
 test cars-assemble-3.1 "speed band for idle speed 0" -body {
     speedBand 0
 } -returnCodes ok -result "idle"
@@ -98,6 +104,8 @@ test cars-assemble-3.6 "speed band for out-of-range speed" -body {
     speedBand 11
 } -returnCodes ok -result "invalid"
 
+# 4. Check the shift quota status
+
 test cars-assemble-4.1 "status label when working items meets quota exactly" -body {
     statusLabel 15
 } -returnCodes ok -result "quota met"
@@ -113,6 +121,8 @@ test cars-assemble-4.3 "status label when working items is below quota" -body {
 test cars-assemble-4.4 "status label when working items is zero" -body {
     statusLabel 0
 } -returnCodes ok -result "below quota"
+
+# 5. Classify a diagnostic alert code
 
 test cars-assemble-5.1 "classify normal alert code" -body {
     classifyAlert "OK_LINE_RUNNING"

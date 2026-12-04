@@ -10,9 +10,13 @@ source testHelpers.tcl
 source "lucians-luscious-lasagna.tcl"
 
 
+# 1. Define the expected oven time in minutes
+
 test lucians-luscious-lasagna-1 "expected minutes in oven" -body {
     expectedMinutesInOven
 } -returnCodes ok -result 40
+
+# 2. Calculate the remaining oven time in minutes
 
 test lucians-luscious-lasagna-2.1 "remaining minutes in oven for one case" -body {
     remainingMinutesInOven 30
@@ -25,6 +29,8 @@ test lucians-luscious-lasagna-2.2 "remaining minutes in oven when just put in" -
 test lucians-luscious-lasagna-2.3 "remaining minutes in oven when done" -body {
     remainingMinutesInOven 40
 } -returnCodes ok -result 0
+
+# 3. Calculate the preparation time in minutes
 
 test lucians-luscious-lasagna-3.1 "preparation time for one layer" -body {
     preparationTimeInMinutes 1
@@ -41,6 +47,8 @@ test lucians-luscious-lasagna-3.3 "preparation time for example layers" -body {
 test lucians-luscious-lasagna-3.4 "preparation time for zero layers" -body {
     preparationTimeInMinutes 0
 } -returnCodes ok -result 0
+
+# 4. Calculate the total working time in minutes
 
 test lucians-luscious-lasagna-4.1 "total time for one layer" -body {
     totalTimeInMinutes 1 30
