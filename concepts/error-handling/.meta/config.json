@@ -1,0 +1,7 @@
+{
+  "authors": [
+    "glennj"
+  ],
+  "contributors": [],
+  "blurb": "Learn how to raise, trap, and clean up after errors in Tcl using error, throw, return -code error, try, and catch."
+}

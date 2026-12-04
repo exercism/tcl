@@ -1,0 +1,22 @@
+[
+  {
+    "url": "https://www.tcl-lang.org/man/tcl9.0/TclCmd/try.html",
+    "description": "Official Tcl 9.0 manual page for the try command, covering trap, on, and finally clauses."
+  },
+  {
+    "url": "https://www.tcl-lang.org/man/tcl9.0/TclCmd/throw.html",
+    "description": "Official Tcl 9.0 manual page for the throw command."
+  },
+  {
+    "url": "https://www.tcl-lang.org/man/tcl9.0/TclCmd/error.html",
+    "description": "Official Tcl 9.0 manual page for the error command."
+  },
+  {
+    "url": "https://www.tcl-lang.org/man/tcl9.0/TclCmd/catch.html",
+    "description": "Official Tcl 9.0 manual page for the catch command."
+  },
+  {
+    "url": "https://www.tcl-lang.org/man/tcl9.0/TclCmd/return.html",
+    "description": "Official Tcl 9.0 manual page for the return command, including -code, -errorcode, and -options."
+  }
+]

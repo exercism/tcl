@@ -147,7 +147,7 @@ This branch covers branching, looping, procedure signatures, structured error ha
 - **Teaches**: Default parameter values, variadic `args`, `info args`/`info default`, and early `return`.
 - **Concept Exercise Idea**: *Lasagna Master* (existing story: `lasagna-master`) — implement recipe helpers with default arguments and variadic `args` for layer lists.
 
-### 10. `error-handling`
+### 10. `error-handling` ✅
 
 - **Prerequisites**: `procedures`
 - **Teaches**: `error`, `return -code error`, `try`/`on`/`trap`/`finally`, `catch`, `errorCode`, and `errorInfo`.

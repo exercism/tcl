@@ -1,0 +1,17 @@
+{
+  "authors": [
+    "glennj"
+  ],
+  "files": {
+    "solution": [
+      "calculator-conundrum.tcl"
+    ],
+    "test": [
+      "calculator-conundrum.test"
+    ],
+    "exemplar": [
+      ".meta/exemplar.tcl"
+    ]
+  },
+  "blurb": "Learn how to raise structured errors and handle them cleanly with try, trap, on error, and finally in Tcl."
+}
