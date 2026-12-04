@@ -202,6 +202,18 @@
           "procedures"
         ],
         "status": "wip"
+      },
+      {
+        "slug": "uri-inspector",
+        "name": "URI Inspector",
+        "uuid": "c03d337c-5bce-4b0c-b9c3-ac0bf8de6a75",
+        "concepts": [
+          "substrings"
+        ],
+        "prerequisites": [
+          "strings"
+        ],
+        "status": "wip"
       }
     ],
     "practice": [

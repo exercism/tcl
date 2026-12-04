@@ -1,0 +1,17 @@
+{
+  "authors": [
+    "glennj"
+  ],
+  "files": {
+    "solution": [
+      "uri-inspector.tcl"
+    ],
+    "test": [
+      "uri-inspector.test"
+    ],
+    "exemplar": [
+      ".meta/exemplar.tcl"
+    ]
+  },
+  "blurb": "Locate URI delimiters with string first and string last, splice segments with string replace, and insert text with string insert."
+}
