@@ -140,6 +140,19 @@
           "lists"
         ],
         "status": "wip"
+      },
+      {
+        "slug": "identifier-validator",
+        "name": "Identifier Validator",
+        "uuid": "4d49cf7a-be99-4ca7-a042-980f69bc392f",
+        "concepts": [
+          "string-comparison"
+        ],
+        "prerequisites": [
+          "strings",
+          "booleans"
+        ],
+        "status": "wip"
       }
     ],
     "practice": [
@@ -1905,6 +1918,11 @@
       "uuid": "cd00628c-9384-46a0-acbe-0805d24406a3",
       "slug": "loops",
       "name": "Loops"
+    },
+    {
+      "uuid": "f0c4b4c9-8e36-4c3b-8f9b-2fd5894c7910",
+      "slug": "string-comparison",
+      "name": "String Comparison"
     }
   ],
   "key_features": [
