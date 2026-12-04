@@ -3,7 +3,7 @@
 ## General
 
 - Always wrap `expr` arguments in braces (`expr {...}`) to prevent double substitution and allow bytecode compilation.
-- See the [Numbers concept](https://exercism.org/tracks/tcl/concepts/numbers) and the official Tcl 9.0 manual pages for [`expr`](https://www.tcl-lang.org/man/tcl9.0/TclCmd/expr.html), [`incr`](https://www.tcl-lang.org/man/tcl9.0/TclCmd/incr.html), and [`mathfunc`](https://www.tcl-lang.org/man/tcl9.0/TclCmd/mathfunc.html).
+- See the [Numbers concept][numbers-concept] and the official Tcl 9.0 manual pages for [`expr`][expr-man], [`incr`][incr-man], and [`mathfunc`][mathfunc-man].
 
 ## 1. Calculate the daily rate
 
@@ -27,3 +27,8 @@
 
 - Pass the variable name (`days`, without `$`) as the first argument to `incr`, and `$delta` as the second argument.
 - `incr` returns the updated integer directly, so you can use it as the final command of the procedure.
+
+[numbers-concept]: https://exercism.org/tracks/tcl/concepts/numbers
+[expr-man]: https://www.tcl-lang.org/man/tcl9.0/TclCmd/expr.html
+[incr-man]: https://www.tcl-lang.org/man/tcl9.0/TclCmd/incr.html
+[mathfunc-man]: https://www.tcl-lang.org/man/tcl9.0/TclCmd/mathfunc.html

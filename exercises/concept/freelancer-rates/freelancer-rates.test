@@ -42,6 +42,10 @@ test freelancer-rates-3.3 "monthly rate with steep discount rounds up" -body {
     monthlyRate 16 70
 } -returnCodes ok -result 845
 
+test freelancer-rates-3.4 "monthly rate with fractional hourly rate and discount" -body {
+    monthlyRate 25.5 10.5
+} -returnCodes ok -result 4017
+
 test freelancer-rates-4.1 "days in budget rounds down" -body {
     daysInBudget 20000 89 20
 } -returnCodes ok -result 35
@@ -50,6 +54,10 @@ test freelancer-rates-4.2 "days in budget with underscore-separated large budget
     daysInBudget 1_000_000 89 10
 } -returnCodes ok -result 1560
 
+test freelancer-rates-4.3 "days in budget when budget is less than one day" -body {
+    daysInBudget 500 89 0
+} -returnCodes ok -result 0
+
 test freelancer-rates-5.1 "adjust billable days adds positive delta" -body {
     adjustBillableDays 10 5
 } -returnCodes ok -result 15
@@ -57,6 +65,14 @@ test freelancer-rates-5.1 "adjust billable days adds positive delta" -body {
 test freelancer-rates-5.2 "adjust billable days subtracts negative delta" -body {
     adjustBillableDays 10 -3
 } -returnCodes ok -result 7
+
+test freelancer-rates-5.3 "adjust billable days with zero delta" -body {
+    adjustBillableDays 10 0
+} -returnCodes ok -result 10
+
+test freelancer-rates-5.4 "adjust billable days supports arbitrary-precision integers" -body {
+    adjustBillableDays 100000000000000000000 1
+} -returnCodes ok -result 100000000000000000001
 
 
 cleanupTests

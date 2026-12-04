@@ -1,8 +1,8 @@
 # Implement the procedures for Freelancer Rates below.
 #
 # Practice working with Tcl numbers: braced `expr {...}` for integer and
-# floating-point arithmetic, `tcl::mathfunc` rounding functions (`ceil`,
-# `floor`, `int`), and `incr` for updating integer counts in place.
+# floating-point arithmetic, math functions (`ceil`, `floor`, `int`), and
+# `incr` for updating integer counts in place.
 
 # 1. dayRate hourlyRate
 #    Return the daily rate for 8 billable hours as a floating-point number.
