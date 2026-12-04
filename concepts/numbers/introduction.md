@@ -1,6 +1,6 @@
 # Numbers
 
-In Tcl, numbers are ordinary values that have a string representation when printed, while caching native numeric representations under the hood for fast arithmetic.
+In Tcl, numbers work like any other value and print as strings, while Tcl stores an internal numeric representation for fast arithmetic.
 Tcl supports two primary numeric types: **arbitrary-precision integers** and **double-precision floating-point numbers**.
 
 ## Integers and Floating-Point Literals
@@ -14,8 +14,6 @@ set million 1_000_000
 set mask 0b1111_0000
 set rate 89.5
 ```
-
-Leading zeros without a prefix (such as `08` or `077`) are parsed as ordinary decimal integers in Tcl 9, not octal.
 
 ## Evaluating Arithmetic with `expr`
 
@@ -33,12 +31,12 @@ puts $area
 Common arithmetic operators include `+`, `-`, `*`, `/` (division), `%` (modulo), and `**` (exponentiation).
 
 Always wrap the expression in braces (`{...}`).
-Braces prevent Tcl from substituting variables before `expr` sees them -- avoiding double-substitution bugs and letting Tcl's bytecode compiler compile the expression once for high performance.
+Braces stop the outer Tcl parser from substituting `$` and `[...]` before `expr` runs, and `expr` then performs those substitutions safely itself -- avoiding subtle bugs and letting `expr` run faster.
 
 ### Integer vs. Floating-Point Division
 
 If both operands to `/` are integers, Tcl performs integer division (rounding down toward negative infinity).
-If either operand is a floating-point number, Tcl performs floating-point division:
+If either operand is a floating-point number (or converted with `double()`), Tcl performs floating-point division:
 
 ```tcl
 puts [expr {7 / 2}]
@@ -51,9 +49,9 @@ puts [expr {double($width) / $height}]
 # => 2.4
 ```
 
-## Math Functions (`tcl::mathfunc`)
+## Math Functions
 
-Inside `expr`, functions such as `abs()`, `floor()`, `ceil()`, `round()`, `int()`, `double()`, `sqrt()`, `min()`, and `max()` resolve to commands in the `tcl::mathfunc` namespace:
+Inside `expr`, Tcl provides built-in math functions such as `abs()`, `floor()`, `ceil()`, `round()`, `int()`, `double()`, `sqrt()`, `min()`, and `max()`:
 
 ```tcl
 puts [expr {ceil(4.2)}]
@@ -78,13 +76,13 @@ To add an integer to a variable in place, use `incr` with the variable's **name*
 ```tcl
 set days 0
 incr days
-# => 1
+# => returns 1
 
 incr days 5
-# => 6
+# => returns 6
 
 incr days -2
-# => 4
+# => returns 4
 ```
 
 `incr` defaults to adding `1`, updates the variable (initializing it from `0` if it does not yet exist), and returns the new integer value.

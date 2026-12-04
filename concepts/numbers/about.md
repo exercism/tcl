@@ -80,9 +80,10 @@ set total [expr $price * $qty]
 
 Bracing `expr` matters for two critical reasons:
 
-1. **Safety against double substitution**: Without braces, the Tcl parser substitutes `$price` and `$qty` first, and then `expr` parses and substitutes the resulting string a second time.
-   If a variable holds user input such as `[exit]` or unexpected words, an unbraced `expr` will execute embedded commands or fail with a syntax error, whereas `expr {$input + 1}` treats `$input` strictly as a single operand value.
-2. **Bytecode compilation and avoiding shimmering**: When `expr` receives a braced literal, Tcl compiles the expression into bytecode once and operates directly on native numeric representations.
+1. **Safety against double substitution**: With braces, `expr` performs variable and command substitution itself, treating each `$var` strictly as a single operand value.
+   Without braces, the Tcl parser substitutes `$price` and `$qty` first, and then `expr` parses and substitutes the resulting string (a second round of parsing).
+   If a variable holds user input such as a command like `[exit]` or unexpected words, an unbraced `expr` will execute embedded commands or fail with a syntax error, whereas `expr {$input + 1}` treats `$input` strictly as a single operand value.
+2. **Bytecode compilation and avoiding repeated conversions ("shimmering")**: When `expr` receives a braced literal, Tcl compiles the expression into bytecode once and operates directly on native numeric representations.
    An unbraced `expr` forces Tcl to concatenate strings, reparse the expression on every call, and convert numbers to strings and back.
 
 ## Incrementing In Place with `incr`
@@ -106,7 +107,7 @@ Key behaviors of `incr`:
 
 ## Mathematical Functions (`tcl::mathfunc`)
 
-Function calls inside `expr` -- such as `sqrt($x)` or `min($a, $b)` -- are translated by Tcl into command calls in the `::tcl::mathfunc` namespace (for example, `[::tcl::mathfunc::min $a $b]`).
+Function calls inside `expr` -- such as `sqrt($x)` or `min($a, $b)` -- are translated by Tcl into command calls in the `::tcl::mathfunc` namespace (namespaces group related commands using `::` separators, covered in a later concept -- for example, `[::tcl::mathfunc::min $a $b]`).
 
 Common built-in functions include:
 
