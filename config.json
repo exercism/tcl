@@ -1992,6 +1992,11 @@
       "uuid": "e84301ef-e4b3-4197-bc3b-ba7839a426cb",
       "slug": "error-handling",
       "name": "Error Handling"
+    },
+    {
+      "uuid": "209a2fbe-be22-4d8c-aeb7-d9c363b56a18",
+      "slug": "substrings",
+      "name": "Substrings"
     }
   ],
   "key_features": [
