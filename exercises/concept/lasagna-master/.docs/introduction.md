@@ -52,6 +52,7 @@ When the **last** parameter in the parameter list is literally named `args`, Tcl
 ```tcl
 proc sum_all {args} {
     set total 0
+    # `foreach` visits each element in the list `$args` one by one
     foreach n $args {
         incr total $n
     }
@@ -69,11 +70,11 @@ You can combine required parameters, default parameters, and `args` in the same 
 
 ```tcl
 proc format_entry {label {sep ": "} args} {
-    return "$label$sep[join $args ", "]"
+    return "$label$sep$args"
 }
 
 puts [format_entry "Tags" " -> " tcl 9 procs]
-# => Tags -> tcl, 9, procs
+# => Tags -> tcl 9 procs
 ```
 
 If the caller passes no extra arguments, `args` is the empty list `{}`.
@@ -84,17 +85,15 @@ A procedure implicitly returns the result of the last command executed in its bo
 Use `return` to exit early -- for example, in guard clauses or as soon as a loop finds a match:
 
 ```tcl
-proc first_even {numbers} {
-    foreach n $numbers {
-        if {$n % 2 == 0} {
-            return $n
-        }
+proc safe_divide {a b} {
+    if {$b == 0} {
+        return "cannot divide by zero"
     }
-    return -1
+    return [expr {double($a) / $b}]
 }
 
-puts [first_even {1 3 8 10}]
-# => 8
+puts [safe_divide 10 0]
+# => cannot divide by zero
 ```
 
 Calling `return` with no value returns the empty string `""`.
@@ -103,8 +102,8 @@ Calling `return` with no value returns the empty string `""`.
 
 Tcl lets you inspect a procedure's signature at runtime using the `info` command:
 
-- `info args procName` returns a list of the procedure's formal parameter names in order.
-- `info default procName argName varName` checks whether `argName` has a default value; if it does, it stores that value in `varName` and returns `1`, otherwise it stores `""` and returns `0`.
+- `info args procName` returns a list of the procedure's parameter names in order.
+- `info default procName argName varName` checks whether `argName` has a default value; if it does, it stores that value in the variable named `varName` (passed without `$`) and returns `1`, otherwise it stores `""` and returns `0`.
 
 ```tcl
 proc connect {host {port 443} args} {
