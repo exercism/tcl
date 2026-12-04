@@ -1,7 +1,8 @@
 # Booleans
 
 In Tcl, canonical boolean results are represented by the integers `1` (true) and `0` (false).
-At the same time, Tcl commands and expressions accept a rich set of case-insensitive boolean strings and cache a native boolean internal representation after the first check so repeated evaluations stay fast.
+At the same time, Tcl commands and expressions accept a rich set of case-insensitive boolean strings.
+Tcl caches a native boolean internal representation after the first check so repeated evaluations stay fast.
 
 ## Boolean Vocabulary and Truthiness
 

@@ -72,7 +72,7 @@ if {3 + 4 == 7} {
 If no condition is true and there is no `else` branch, `if` returns the empty string `""`:
 
 ```tcl
-set msg [if {$flag} { string cat "enabled" } else { string cat "disabled" }]
+set msg [if {$flag} { expr {"enabled"} } else { expr {"disabled"} }]
 ```
 
 ## `switch`
@@ -90,7 +90,7 @@ switch ?options? string {pattern body ?pattern body ...?}
 | --- | --- |
 | `-exact` | Exact string equality (default) |
 | `-glob` | Glob pattern matching (`*`, `?`, `[chars]`, `\`) |
-| `-regexp` | Regular expression matching (Tcl ARE) |
+| `-regexp` | Regular expression matching |
 | `-nocase` | Case-insensitive comparison (combines with `-exact`, `-glob`, or `-regexp`) |
 | `--` | Marks the end of options |
 
@@ -172,6 +172,7 @@ When using `-regexp`, `-matchvar varName` stores the full match and any capture 
 ```tcl
 switch -regexp -matchvar m -- "v9.1" {
     {^v(\d+)\.(\d+)$} {
+        # Unpack the matched list into variables (covered in the lists concept)
         lassign $m full major minor
         puts "major=$major minor=$minor"
     }

@@ -48,11 +48,11 @@ puts $squares
 Like `foreach`, `lmap` supports multiple variables per list and parallel iteration over multiple lists:
 
 ```tcl
-set langs {tcl python elixir}
+set langs {Tcl Python Elixir}
 set counts {12 45 30}
 
 set labels [lmap lang $langs count $counts {
-    format "%s (%d)" [string totitle $lang] $count
+    set label "$lang ($count)"
 }]
 puts $labels
 # => {Tcl (12)} {Python (45)} {Elixir (30)}
@@ -67,6 +67,15 @@ set nums {1 2 3 4 5 6}
 set evens [lfilter n $nums {expr {$n % 2 == 0}}]
 puts $evens
 # => 2 4 6
+```
+
+Like `foreach` and `lmap`, `lfilter` supports multiple variables and parallel lists, always collecting values from the **first** variable:
+
+```tcl
+set tracks {tcl python elixir}
+set counts {85 140 120}
+puts [lfilter track $tracks count $counts {expr {$count >= 100}}]
+# => python elixir
 ```
 
 Notice that the body of `lfilter` is a **Tcl script**, not a bare `expr` expression, so arithmetic or comparison conditions must use `expr {...}` (or a command returning a boolean such as `string is integer`).

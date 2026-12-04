@@ -26,6 +26,8 @@ puts "Hello, $name! Your name has [string length $name] letters."
 # => Hello, Ada! Your name has 3 letters.
 ```
 
+Here, `string length` returns the number of characters in `$name`.
+
 ### Variable Substitution (`$`)
 
 A `$` followed by a variable name substitutes the variable's value.
@@ -46,6 +48,8 @@ set greeting "hello"
 puts "Upper: [string toupper $greeting]"
 # => Upper: HELLO
 ```
+
+Here, `string toupper` returns an uppercase copy of `$greeting`.
 
 ### Backslash Escaping (`\`)
 

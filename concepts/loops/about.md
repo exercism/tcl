@@ -94,13 +94,13 @@ Unlike C-family languages where all three header clauses are expressions, Tcl di
 Because `start` and `next` are full Tcl scripts, they can run multiple commands separated by semicolons or newlines, or be left empty `{}`:
 
 ```tcl
-set pairs ""
+set pairs {}
 
 for {set lo 1; set hi 6} {$lo < $hi} {incr lo; incr hi -1} {
-    append pairs "($lo,$hi) "
+    lappend pairs "($lo,$hi)"
 }
 
-puts [string trimright $pairs]
+puts $pairs
 # => (1,6) (2,5) (3,4)
 ```
 
@@ -218,7 +218,7 @@ puts [find_factor_pair 21 10]
 # => 3*7
 ```
 
-At the interpreter level, `break` and `continue` work like `return` by raising special completion codes (`-code break` and `-code continue`) that the enclosing loop command catches.
+At the interpreter level, `break` and `continue` work like `return` by signaling special completion codes that the enclosing loop command catches.
 Invoking `break` or `continue` outside of any loop raises an `invoked "break" outside of a loop` (or `"continue"`) runtime error.
 
 ## Return Value and Scope
@@ -227,7 +227,7 @@ Invoking `break` or `continue` outside of any loop raises an `invoked "break" ou
 To produce a result from a loop, update an accumulator variable initialized before the loop (or `return` directly from an enclosing `proc`).
 
 Loop variables are **not** block-scoped in Tcl.
-Any variable created in `for`'s `start` script, bound by `foreach`, or set inside `body` belongs to the surrounding scope (the enclosing procedure's local frame, or the global/namespace scope) and retains its final value after the loop ends:
+Any variable created in `for`'s `start` script, bound by `foreach`, or set inside `body` belongs to the surrounding scope (the current procedure or top-level script) and retains its final value after the loop ends:
 
 ```tcl
 foreach color {red green blue} {

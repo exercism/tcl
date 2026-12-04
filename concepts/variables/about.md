@@ -1,7 +1,8 @@
 # Variables
 
-Tcl separates **variables** (named storage locations) from **values** (the immutable data they hold).
-Unlike statically typed languages, Tcl variables have no type declarations -- any variable can hold a number, a word, a multi-line template, or a structured list, because every Tcl value has a string representation.
+Tcl separates **variables** (named storage locations) from **values** (the data they hold).
+Unlike statically typed languages, Tcl variables have no type declarations.
+Any variable can hold a number, a word, a multi-line template, or a structured list, because every Tcl value has a string representation.
 
 ## Passing a Value (`$var`) vs. Passing a Name (`var`)
 
@@ -35,7 +36,8 @@ Because `$status` expands to `"ok"` before `append` runs, `append` creates or mo
 - `set varName value` creates `varName` (if needed), stores `value`, and returns `value`.
 - `set varName` reads and returns the current value of `varName` (raising an error if `varName` does not exist).
 
-The 1-argument form is especially useful when the variable name is computed dynamically, because Tcl's single-pass parser does not re-evaluate `$` inside `$` (so `$$key` is a literal `$` followed by the value of `key`, not a double dereference):
+The 1-argument form is especially useful when the variable name is computed dynamically.
+Tcl's single-pass parser does not re-evaluate `$` inside `$`, so `$$key` produces a literal `$` followed by the value of `key` rather than a double dereference:
 
 ```tcl
 set env_prod "https://api.example.com"
@@ -73,7 +75,7 @@ Key behaviors of `append`:
 
 - **Creates missing variables**: If `varName` does not exist yet, `append` initializes it to the concatenation of the given values.
 - **No automatic separator**: Values are joined directly with no spaces inserted between them.
-- **Performance**: `append var $chunk` modifies the variable's buffer in place, making repeated concatenation much faster than `set var "$var$chunk"` on large strings.
+- **Performance**: `append var $chunk` updates the variable in place without copying the entire string on every step, making repeated concatenation much faster than `set var "$var$chunk"` on large strings.
 
 ## `unset`: Deleting Variables
 
@@ -112,9 +114,9 @@ proc circle_area {radius} {
 
 Key rules for `const`:
 
-- **Immutable binding**: Mutating or deleting commands (`set` with 2 arguments, `append`, `incr`, `lappend`, `unset`) fail with an error if targeted at a constant.
-- **Scope and lifetime**: `const` defines a variable in the current local scope (procedure, lambda, or method) or namespace, and it is automatically cleaned up when that scope exits.
-- **Unqualified names only**: `const` rejects namespace-qualified names (`ns::VAR`) and array elements (`arr(key)`).
+- **Immutable binding**: Mutating or deleting commands (`set` with 2 arguments, `append`, `unset`, and other mutating commands introduced later) fail with an error if targeted at a constant.
+- **Scope and lifetime**: `const` defines a variable in the current local scope (such as a procedure) and is automatically cleaned up when that scope exits.
+- **Simple variable names only**: `const` only accepts plain local variable names (it rejects qualified or structured names introduced in later concepts).
 - **Existing variables**: Calling `const` on an existing non-constant variable raises an error.
 - **Idempotency**: Calling `const` again on an existing constant succeeds as a no-op and keeps the original value.
 - **Return value**: `const` returns an empty string (`""`).

@@ -31,7 +31,8 @@ puts "Hello, World!"
 
 ## Procedures (`proc` and `return`)
 
-Define reusable procedures with `proc`, which takes a name, a parameter list in braces, and a body in braces.
+Tcl uses the term "procedure" where other languages use terms like function or subroutine.
+Define reusable procedures with `proc`, which takes a name, a space-separated parameter list in braces (`{}` if there are no parameters), and a body in braces.
 
 ```tcl
 proc greet {name} {
@@ -43,8 +44,29 @@ puts [greet "Ada"]
 
 Square brackets `[...]` perform command substitution: Tcl runs `greet "Ada"` and substitutes its return value into the `puts` command.
 
+Use `{}` for a procedure with no parameters, and separate multiple parameter names with spaces rather than commas:
+
+```tcl
+proc version {} {
+    return "1.0"
+}
+
+proc full_name {first last} {
+    return "$first $last"
+}
+```
+
 A procedure automatically returns the result of its last executed command, so `return` is optional at the end of a procedure body.
 Use `return` when you want to exit early or make the return value explicit.
+
+## Arithmetic (`expr`)
+
+Tcl does not evaluate mathematical operators directly as commands, so use the `expr` command to perform arithmetic.
+Wrap the expression in braces (`{...}`) so Tcl evaluates it cleanly.
+
+```tcl
+set sum [expr {1 + 2 + 3}]
+```
 
 ## Comments (`#`)
 

@@ -1,12 +1,18 @@
 # Variables
 
 In Tcl, variables are untyped bindings from a name to a value.
-Because every Tcl value behaves as a string, a variable does not have a fixed type and can be rebound to any value at any time.
+A variable does not have a fixed type and can be rebound to any value at any time:
+
+```tcl
+set value "hello"
+set value 42
+```
 
 ## Value (`$var`) vs. Variable Name (`var`)
 
 A key distinction in Tcl is whether a command expects a **value** or a **variable name**.
-Prefixing a name with `$` substitutes the variable's value before the command runs; omitting `$` passes the variable's name so the command can read, modify, or remove the binding itself:
+Prefixing a name with `$` substitutes the variable's value before the command runs.
+Omitting `$` passes the variable's name so the command can read, modify, or remove the binding itself:
 
 ```tcl
 set greeting "Hello"
@@ -29,6 +35,11 @@ set role_guest "read only"
 set key "role_guest"
 puts [set $key]
 # => read only
+
+set suffix "admin"
+set key "role_$suffix"
+puts [set $key]
+# => full access
 ```
 
 ## Appending In Place (`append`)
@@ -42,7 +53,8 @@ puts $log
 # => start -> step1 -> done
 ```
 
-Notice that `append` takes the variable name (`log`), not `$log`, updates the variable's bound value to the new string, and also returns that updated string.
+Notice that `append` takes the variable name (`log`), not `$log`.
+It updates the variable's bound value in place and returns the new string.
 
 ## Removing Variables (`unset`)
 
@@ -58,7 +70,7 @@ unset -nocomplain temp missing_var
 ## Read-Only Variables in Tcl 9 (`const`)
 
 Variables created with `set` or `append` can be reassigned or deleted at any time.
-When a binding should stay fixed for the lifetime of its procedure or namespace, Tcl 9 provides `const`:
+When a binding should stay fixed for the lifetime of its procedure or script, Tcl 9 provides `const`:
 
 ```tcl
 const MAX_RETRIES 3

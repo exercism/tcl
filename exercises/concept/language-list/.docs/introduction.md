@@ -3,7 +3,7 @@
 ## Lists
 
 In Tcl, a list is an ordered sequence of elements.
-Like strings, Tcl lists are **value-based**: most list commands take a list value and return a new list without modifying any variable.
+Tcl lists are **value-based**: most list commands take a list value and return a new list without modifying any variable.
 Only `lappend` and `lset` take a **variable name** (without `$`) and update that variable in place.
 
 ### Creating Lists (`list`)
@@ -22,7 +22,7 @@ Remember that braces suppress `$var` and `[cmd]` substitution, so use `list` whe
 
 ### Length, Indexing, and Slicing (`llength`, `lindex`, `lrange`)
 
-Tcl lists are zero-indexed and share the same index expressions as strings (`0`, `end`, `end-1`, `0+2`, with no spaces):
+Tcl lists are zero-indexed and support index expressions such as `0`, `end`, `end-1`, and `0+2` (with no spaces):
 
 ```tcl
 set langs [list "Python" "Tcl" "Elixir" "Rust"]
@@ -76,8 +76,8 @@ Passing zero replacement elements to `lreplace` removes the range from `$first` 
 
 ### Searching, Sorting, and Reversing (`lsearch`, `lsort`, `lreverse`)
 
-- `lsearch` finds matching elements and defaults to **glob** matching (use `-exact` for literal matching, `-all` for all matches, `-inline` to return values instead of indices, and `-not` to invert the match).
-- `lsort` returns a sorted copy (`-ascii` by default, or `-integer`, `-real`, `-dictionary`, `-decreasing`, `-unique`).
+- `lsearch` finds matching elements and defaults to **glob** (wildcard) matching (use `-exact` for literal matching, `-all` for all matches, `-inline` to return values instead of indices, and `-not` to invert the match).
+- `lsort` returns a sorted copy (alphabetically by default, or pass `-integer` for numbers and `-decreasing` to sort in reverse).
 - `lreverse` returns a new list with the elements in reverse order.
 
 ```tcl

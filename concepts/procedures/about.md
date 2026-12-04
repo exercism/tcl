@@ -38,6 +38,7 @@ Wrapping a parameter specification in braces as a two-element list `{name defaul
 
 ```tcl
 proc pad_left {text width {fill " "}} {
+    # Repeat while `$text` is shorter than `$width` (covered in loops)
     while {[string length $text] < $width} {
         set text "$fill$text"
     }
@@ -75,6 +76,7 @@ Any arguments remaining after earlier parameters are matched are collected into 
 
 ```tcl
 proc log {level args} {
+    # `join` combines list elements into a string with a separator
     puts "\[$level\] [join $args { }]"
 }
 
@@ -132,6 +134,7 @@ This works from inside nested conditionals and loops -- unlike `break`, which on
 
 ```tcl
 proc find_first_negative {values} {
+    # `foreach` iterates over each element of `$values`
     foreach v $values {
         if {$v < 0} {
             return $v
@@ -169,6 +172,7 @@ puts [info args configure]
 - If `argName` does not have a default value, `info default` stores `""` in `varName` and returns `0`.
 
 ```tcl
+# `foreach` iterates over each parameter name in the returned list
 foreach param [info args configure] {
     if {[info default configure $param val]} {
         puts "$param has default: $val"

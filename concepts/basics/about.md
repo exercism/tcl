@@ -18,7 +18,7 @@ Commands are evaluated left to right, and every command returns a result (an emp
 To use the result of one command as an argument to another, wrap it in square brackets `[...]`:
 
 ```tcl
-set length [string length "hello"]
+set sum [expr {1 + 2 + 3}]
 ```
 
 ## Variables with `set`
@@ -65,6 +65,7 @@ You will learn more about I/O channels in a later concept.
 
 ## Procedures with `proc` and `return`
 
+Tcl uses the term "procedure" where other languages use terms like function or subroutine.
 Define a procedure using the `proc` command:
 
 ```tcl
@@ -98,27 +99,6 @@ proc double_implicit {n} {
 
 Use `return` when exiting a procedure early or when you want to make the returned value clear to readers.
 Calling `return` with no arguments returns an empty string.
-
-### Default Parameters and Variadic Arguments
-
-Parameters can specify default values by wrapping the parameter name and default in braces:
-
-```tcl
-proc greet {name {greeting "Hello"}} {
-    return "$greeting, $name!"
-}
-
-greet "Ada"        ;# => "Hello, Ada!"
-greet "Ada" "Hi"   ;# => "Hi, Ada!"
-```
-
-If the last parameter is named `args`, it collects any remaining arguments into a list:
-
-```tcl
-proc log_all {prefix args} {
-    puts "$prefix: $args"
-}
-```
 
 ## Comments
 
