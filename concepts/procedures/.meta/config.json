@@ -1,0 +1,7 @@
+{
+  "authors": [
+    "glennj"
+  ],
+  "contributors": [],
+  "blurb": "Learn how to define flexible Tcl procedures with default parameter values, variadic args, early return, and runtime inspection via info args and info default."
+}

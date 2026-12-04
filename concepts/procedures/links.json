@@ -1,0 +1,14 @@
+[
+  {
+    "url": "https://www.tcl-lang.org/man/tcl9.0/TclCmd/proc.html",
+    "description": "Official Tcl 9.0 manual page for the proc command, covering parameter lists, default values, and variadic args."
+  },
+  {
+    "url": "https://www.tcl-lang.org/man/tcl9.0/TclCmd/return.html",
+    "description": "Official Tcl 9.0 manual page for the return command."
+  },
+  {
+    "url": "https://www.tcl-lang.org/man/tcl9.0/TclCmd/info.html",
+    "description": "Official Tcl 9.0 manual page for the info command, including info args, info default, info body, and info procs."
+  }
+]

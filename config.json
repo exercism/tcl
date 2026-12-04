@@ -153,6 +153,18 @@
           "booleans"
         ],
         "status": "wip"
+      },
+      {
+        "slug": "lasagna-master",
+        "name": "Lasagna Master",
+        "uuid": "f00df716-5741-40d5-bf62-d1d4c433555d",
+        "concepts": [
+          "procedures"
+        ],
+        "prerequisites": [
+          "conditionals"
+        ],
+        "status": "wip"
       }
     ],
     "practice": [
@@ -1923,6 +1935,11 @@
       "uuid": "f0c4b4c9-8e36-4c3b-8f9b-2fd5894c7910",
       "slug": "string-comparison",
       "name": "String Comparison"
+    },
+    {
+      "uuid": "43fdc725-14c6-4005-b371-0e1bc4fe9bef",
+      "slug": "procedures",
+      "name": "Procedures"
     }
   ],
   "key_features": [

@@ -1,0 +1,17 @@
+{
+  "authors": [
+    "glennj"
+  ],
+  "files": {
+    "solution": [
+      "lasagna-master.tcl"
+    ],
+    "test": [
+      "lasagna-master.test"
+    ],
+    "exemplar": [
+      ".meta/exemplar.tcl"
+    ]
+  },
+  "blurb": "Prepare Lucian's lasagna using Tcl procedures with default parameter values, variadic args, early return, and info introspection."
+}
