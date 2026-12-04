@@ -19,7 +19,13 @@ proc remainingMinutesInOven {actualMinutes} {
 # 3. preparationTimeInMinutes layers
 #    Takes the number of layers and returns the preparation time in minutes
 #    (2 minutes per layer).
+proc preparationTimeInMinutes {layers} {
+    # some calculation here
+}
 
 # 4. totalTimeInMinutes layers actualMinutes
 #    Takes the number of layers and the actual minutes in the oven, and returns
 #    the total working time in minutes.
+proc totalTimeInMinutes {layers actualMinutes} {
+    # some calculation here
+}
