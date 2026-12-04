@@ -1975,6 +1975,11 @@
       "uuid": "e2bc4148-dca5-48e8-a936-63f6d703bb7e",
       "slug": "dictionaries",
       "name": "Dictionaries"
+    },
+    {
+      "uuid": "e84301ef-e4b3-4197-bc3b-ba7839a426cb",
+      "slug": "error-handling",
+      "name": "Error Handling"
     }
   ],
   "key_features": [
