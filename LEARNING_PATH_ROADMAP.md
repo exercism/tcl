@@ -184,8 +184,8 @@ This branch teaches Tcl's value-based collections and functional idioms.
 ### 15. `dictionaries`
 
 - **Prerequisites**: `lists`
-- **Teaches**: `dict create`, `get`, `getwithdefault` (Tcl 9), `set`, `exists`, `keys`, `values`, `for`, `map`, `update`, `with`, and nested dictionaries.
-- **Concept Exercise Idea**: *High Score Board* (existing story: `high-score-board`) — manage player scores and updates using `dict update`, `dict map`, and `dict getwithdefault`.
+- **Teaches**: `dict create`, `get`, `getwithdefault` (Tcl 9), `set`, `unset`, `incr`, `exists`, `keys`, `values`, `for`, `map`, and nested dictionaries.
+- **Concept Exercise Idea**: *High Score Board* (existing story: `high-score-board`) -- manage player scores and updates using `dict incr`, `dict map`, and `dict getwithdefault`.
 
 ### 16. `arrays`
 

@@ -178,6 +178,18 @@
           "loops"
         ],
         "status": "wip"
+      },
+      {
+        "slug": "high-score-board",
+        "name": "High Score Board",
+        "uuid": "e081f3a3-350a-4154-a8a9-352b2a84040e",
+        "concepts": [
+          "dictionaries"
+        ],
+        "prerequisites": [
+          "lists"
+        ],
+        "status": "wip"
       }
     ],
     "practice": [
@@ -1958,6 +1970,11 @@
       "uuid": "4e4234c2-7f28-4849-9967-ee429861e243",
       "slug": "list-iteration",
       "name": "List Iteration"
+    },
+    {
+      "uuid": "e2bc4148-dca5-48e8-a936-63f6d703bb7e",
+      "slug": "dictionaries",
+      "name": "Dictionaries"
     }
   ],
   "key_features": [

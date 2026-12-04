@@ -82,10 +82,10 @@ Weak criteria ("make it work") require constant clarification.
 
 ## Markdown style
 
-Markdown documents in this repository should use "ventilated prose": one sentence per line.
-This keeps diffs focused on the sentences that actually changed, which makes code review easier.
-Additionally, ensure that both headers and lists have a blank line before and after them.
-Use reference-style (anchor) markdown links (for example, `[label][id]` with `[id]: url` at the bottom of the file) rather than inline links.
+- Use "ventilated prose": one sentence per line, which keeps diffs focused on the sentences that actually changed and makes code review easier.
+- Ensure that both headers and lists have a blank line before and after them.
+- Give every markdown document a level-1 heading (`# ...`), and only increase subheading levels by 1 (for example, `#` to `##`, not `#` to `###`).
+- Use reference-style (anchor) markdown links (for example, `[label][id]` with `[id]: url` at the bottom of the file) rather than inline links.
 
 ## Finishing
 
