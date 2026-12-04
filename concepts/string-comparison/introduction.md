@@ -4,7 +4,7 @@ Tcl provides dedicated string operators inside `expr` as well as subcommands und
 
 ## String Operators in `expr`
 
-Inside braced expressions (`expr {...}`, `if {...}`, `while {...}`), always use Tcl's string comparison operators (`eq`, `ne`, `lt`, `gt`, `le`, `ge`) rather than numeric operators (`==`, `!=`, `<`, `>`, `<=`, `>=`) when comparing text:
+Inside braced `expr {...}` expressions, always use Tcl's string comparison operators (`eq`, `ne`, `lt`, `gt`, `le`, `ge`) rather than numeric operators (`==`, `!=`, `<`, `>`, `<=`, `>=`) when comparing text:
 
 ```tcl
 set role "admin"
@@ -55,14 +55,15 @@ Always pass `-strict` when empty strings (`""`) should return `0`:
 - `space`: Unicode whitespace characters
 - `ascii`: 7-bit ASCII characters (`U+0000` through `U+007F`)
 
-If you pass `-failindex varName`, Tcl stores the zero-based index of the first invalid character in `varName` whenever `string is` returns `0`:
+If you pass `-failindex` with a variable **name** (without `$`), Tcl stores the zero-based index of the first invalid character in `varName` whenever `string is` returns `0` (and leaves `varName` untouched when it returns `1`):
 
 ```tcl
 puts [string is wordchar -strict "user_id_2"]
 # => 1
 
-if {![string is alnum -strict -failindex badIdx "id-42"]} {
-    puts "Invalid character at index $badIdx"
-}
-# => Invalid character at index 2
+puts [string is alnum -strict -failindex badIdx "id-42"]
+# => 0
+
+puts $badIdx
+# => 2
 ```
