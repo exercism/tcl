@@ -190,6 +190,18 @@
           "lists"
         ],
         "status": "wip"
+      },
+      {
+        "slug": "calculator-conundrum",
+        "name": "Calculator Conundrum",
+        "uuid": "5a1f97ed-77d4-42ce-9631-8088646ac994",
+        "concepts": [
+          "error-handling"
+        ],
+        "prerequisites": [
+          "procedures"
+        ],
+        "status": "wip"
       }
     ],
     "practice": [
