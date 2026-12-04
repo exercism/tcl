@@ -1,0 +1,10 @@
+[
+  {
+    "url": "https://www.tcl-lang.org/man/tcl9.0/TclCmd/string.html",
+    "description": "Official Tcl 9.0 manual page for the string command, covering string equal, string compare, and string is."
+  },
+  {
+    "url": "https://www.tcl-lang.org/man/tcl9.0/TclCmd/expr.html",
+    "description": "Official Tcl 9.0 manual page for the expr command, covering the eq, ne, lt, gt, le, and ge string comparison operators."
+  }
+]

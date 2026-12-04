@@ -1,0 +1,17 @@
+{
+  "authors": [
+    "glennj"
+  ],
+  "files": {
+    "solution": [
+      "identifier-validator.tcl"
+    ],
+    "test": [
+      "identifier-validator.test"
+    ],
+    "exemplar": [
+      ".meta/exemplar.tcl"
+    ]
+  },
+  "blurb": "Validate and compare schema identifiers using expr string operators, string equal/compare, and string is character classes."
+}

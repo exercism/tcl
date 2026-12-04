@@ -1,0 +1,7 @@
+{
+  "authors": [
+    "glennj"
+  ],
+  "contributors": [],
+  "blurb": "Compare strings with expr operators and string equal/compare, and validate character classes with string is."
+}
