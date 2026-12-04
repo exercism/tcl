@@ -54,6 +54,10 @@ test poetry-club-door-policy-2.4 "front door password handles Unicode case mappi
     frontDoorPassword "éCOLE"
 } -returnCodes ok -result "École"
 
+test poetry-club-door-policy-2.5 "front door password for single character" -body {
+    frontDoorPassword "a"
+} -returnCodes ok -result "A"
+
 test poetry-club-door-policy-3.1 "back door response without trailing whitespace" -body {
     backDoorResponse "Stands so high"
 } -returnCodes ok -result "h"
@@ -66,7 +70,7 @@ test poetry-club-door-policy-3.3 "back door response with leading and trailing n
     backDoorResponse "\n  Huge hooves too \n\r"
 } -returnCodes ok -result "o"
 
-test poetry-club-door-policy-3.4 "back door response for horse acrostic" -body {
+test poetry-club-door-policy-3.4 "back door response for horse telestich" -body {
     set lines {
         "Stands so high   "
         "\tHuge hooves too\t"
@@ -84,6 +88,10 @@ test poetry-club-door-policy-3.4 "back door response for horse acrostic" -body {
 test poetry-club-door-policy-3.5 "back door response handles Unicode codepoints including emoji" -body {
     backDoorResponse "  Sing a song 🎵  "
 } -returnCodes ok -result "🎵"
+
+test poetry-club-door-policy-3.6 "back door response handles whitespace-only line" -body {
+    backDoorResponse "   \t\n"
+} -returnCodes ok -result ""
 
 test poetry-club-door-policy-4.1 "back door password from lowercase word" -body {
     backDoorPassword "horse"

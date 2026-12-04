@@ -3,7 +3,7 @@
 ## General
 
 - Tcl strings are immutable, so `string` subcommands always return a new string rather than modifying a variable in place.
-- See the [Strings concept](https://exercism.org/tracks/tcl/concepts/strings) and the official Tcl 9.0 manual page for [`string`](https://www.tcl-lang.org/man/tcl9.0/TclCmd/string.html).
+- See the [Strings concept][strings-concept] and the official Tcl 9.0 manual page for [`string`][tcl-string].
 
 ## 1. Get the first letter of a sentence
 
@@ -24,3 +24,6 @@
 
 - You can reuse `frontDoorPassword` to format the capitalized word.
 - Use `string cat` (or double-quoted string interpolation) to append `", please"` to the capitalized word.
+
+[strings-concept]: https://exercism.org/tracks/tcl/concepts/strings
+[tcl-string]: https://www.tcl-lang.org/man/tcl9.0/TclCmd/string.html
