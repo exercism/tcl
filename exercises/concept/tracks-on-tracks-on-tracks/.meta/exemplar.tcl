@@ -29,6 +29,6 @@ proc pairTracksWithRanks {tracks} {
     }
     set ranks [lseq 1 to [llength $tracks]]
     return [lmap rank $ranks track $tracks {
-        set _ "#$rank $track"
+        string cat "#" $rank " " $track
     }]
 }

@@ -37,6 +37,10 @@ test tracks-on-tracks-on-tracks-3.3 "filterActiveTracks returns empty when none 
     filterActiveTracks {awk sed} {20 15} 50
 } -returnCodes ok -result {}
 
+test tracks-on-tracks-on-tracks-3.4 "filterActiveTracks handles empty lists" -body {
+    filterActiveTracks {} {} 100
+} -returnCodes ok -result {}
+
 test tracks-on-tracks-on-tracks-4.1 "summarizeTrackPairs formats alternating pairs" -body {
     summarizeTrackPairs {Tcl 85 Python 140 Elixir 120}
 } -returnCodes ok -result {{Tcl: 85 exercises} {Python: 140 exercises} {Elixir: 120 exercises}}
