@@ -41,8 +41,8 @@ Adopt this persona while reading:
    - If the user provides a concept slug, use it directly.
    - If the user says something contextual such as "review this", infer `<slug>` from the concept most recently created or discussed in the conversation (for example, via `create-concept-docs`).
    - Only ask the user to clarify `<slug>` if none was provided and none can be inferred from context.
-2. Read `docs/LEARNING_PATH_ROADMAP.md` to find `<slug>`, its **Prerequisites**, its **Teaches** list, and its **Concept Exercise Idea**.
-3. Trace the prerequisite graph in `docs/LEARNING_PATH_ROADMAP.md` (and check existing `concepts/<prereq>/introduction.md` or `about.md` files when needed) to establish what the learner already knows.
+2. Read `LEARNING_PATH_ROADMAP.md` to find `<slug>`, its **Prerequisites**, its **Teaches** list, and its **Concept Exercise Idea**.
+3. Trace the prerequisite graph in `LEARNING_PATH_ROADMAP.md` (and check existing `concepts/<prereq>/introduction.md` or `about.md` files when needed) to establish what the learner already knows.
 
 ### 2. Read the Concept Documents
 

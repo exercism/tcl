@@ -11,7 +11,7 @@ description: >-
 # Add a Concept Exercise (Tcl track)
 
 This track is building out its concept exercises under `exercises/concept/<slug>/`.
-This skill walks through adding one cleanly, using `docs/LEARNING_PATH_ROADMAP.md` and `concepts/<slug>/` as the starting point.
+This skill walks through adding one cleanly, using `LEARNING_PATH_ROADMAP.md` and `concepts/<slug>/` as the starting point.
 
 ## Inputs
 
@@ -23,7 +23,7 @@ Collect these before starting (ask the user for anything missing):
 - **story/theme**: a short narrative framing the tasks.
 - **author handle**: the user's GitHub/Exercism handle for `.meta/config.json` (check `git config user.name` or existing `.meta/config.json` files and confirm if ambiguous).
 
-Check `docs/LEARNING_PATH_ROADMAP.md` for the concept slug's **Prerequisites**, **Teaches** list, and **Concept Exercise Idea**.
+Check `LEARNING_PATH_ROADMAP.md` for the concept slug's **Prerequisites**, **Teaches** list, and **Concept Exercise Idea**.
 Prefer reusing an existing Exercism story when one fits the concept: it comes with a ready-made exercise icon and cross-track familiarity.
 The canonical story list is at <https://exercism.org/docs/building/tracks/stories>.
 A novel story works too, but the exercise will need an icon eventually (see "Follow-ups" below).
@@ -32,7 +32,7 @@ A novel story works too, but the exercise will need an icon eventually (see "Fol
 
 1. Verify that `concepts/<concept-slug>/` exists and is registered in `config.json`.
    If it does not exist, stop and suggest running the `create-concept-docs` skill first.
-2. Read `docs/LEARNING_PATH_ROADMAP.md` and the target concept's `concepts/<concept-slug>/introduction.md` and `about.md` before writing anything.
+2. Read `LEARNING_PATH_ROADMAP.md` and the target concept's `concepts/<concept-slug>/introduction.md` and `about.md` before writing anything.
 3. Read [docs/track_topics/tcl-conventions.md](../../../docs/track_topics/tcl-conventions.md) and [docs/track_topics/validation.md](../../../docs/track_topics/validation.md).
 4. Treat `concepts/<concept-slug>/` as fixed unless the user instructs you to edit it.
    In the Tcl track, `introduction.md` is concise for the exercise while `about.md` is the full post-exercise reference, so they are intentionally different.
@@ -40,7 +40,7 @@ A novel story works too, but the exercise will need an icon eventually (see "Fol
 ## Choose the topics
 
 The exercise does not need to cover every topic in the concept `about.md`.
-Before writing any files, decide which topics from `docs/LEARNING_PATH_ROADMAP.md` and `concepts/<concept-slug>/introduction.md` the tasks will cover and which are out of scope.
+Before writing any files, decide which topics from `LEARNING_PATH_ROADMAP.md` and `concepts/<concept-slug>/introduction.md` the tasks will cover and which are out of scope.
 If in doubt about whether to include or exclude a topic, ask the user.
 
 ## Step 1: Scaffold the exercise directory
@@ -260,7 +260,7 @@ Run these in order and report the results honestly (see [docs/track_topics/valid
 
 ## Follow-ups (mention these to the user; do only if asked)
 
-- Update `docs/LEARNING_PATH_ROADMAP.md` if the chosen story or scope differs from the roadmap note.
+- Update `LEARNING_PATH_ROADMAP.md` if the chosen story or scope differs from the roadmap note.
 - If the story is novel (not forked from another track), the exercise needs an icon: open an issue in the `exercism/website-icons` repository.
 - When the exercise (and enough of the syllabus) is ready for students, change its status from `wip` to `beta` and set top-level `status.concept_exercises` to `true`.
 

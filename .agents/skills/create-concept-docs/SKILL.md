@@ -3,7 +3,7 @@ name: create-concept-docs
 description: >-
   Create Exercism concept documentation (concepts/<slug>/about.md,
   introduction.md, links.json, .meta/config.json) and register the concept in
-  config.json based on docs/LEARNING_PATH_ROADMAP.md. Use when asked to create,
+  config.json based on LEARNING_PATH_ROADMAP.md. Use when asked to create,
   draft, or scaffold concept docs for a topic in the Tcl track learning path.
 ---
 
@@ -40,10 +40,10 @@ If you are on `main`, suggest creating a new branch named `concept-<slug>` befor
 
 ### 1. Look up the concept in the roadmap
 
-1. Read `docs/LEARNING_PATH_ROADMAP.md` to locate the requested concept slug.
+1. Read `LEARNING_PATH_ROADMAP.md` to locate the requested concept slug.
 2. Note its **Prerequisites**, **Teaches** list (including Tcl 9.x features),
    and **Concept Exercise Idea**.
-3. If the topic is not in `docs/LEARNING_PATH_ROADMAP.md`, stop and confirm the
+3. If the topic is not in `LEARNING_PATH_ROADMAP.md`, stop and confirm the
    slug, prerequisites, and scope with the user before writing files.
 4. Check whether `concepts/<slug>/` already exists so you do not overwrite
    existing work unintentionally.
@@ -74,7 +74,7 @@ If you are on `main`, suggest creating a new branch named `concept-<slug>` befor
 `about.md` is shown to learners after completing the Concept Exercise as a
 lasting reference.
 
-- Cover the full scope listed in `docs/LEARNING_PATH_ROADMAP.md` for `<slug>`,
+- Cover the full scope listed in `LEARNING_PATH_ROADMAP.md` for `<slug>`,
   including nuances, edge cases, common pitfalls, and Tcl 9.x features.
 - Stay at the Tcl scripting layer (do not dive into the C API unless a concept
   explicitly calls for it).
