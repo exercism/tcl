@@ -1,0 +1,143 @@
+#!/usr/bin/env tclsh
+package require tcltest
+namespace import ::tcltest::*
+source testHelpers.tcl
+
+# Uncomment next line to view test durations.
+#configure -verbose {body error usec}
+
+############################################################
+source "uri-inspector.tcl"
+
+
+# 1. Locate the scheme separator
+
+test uri-inspector-1.1 "locate https scheme separator" -body {
+    schemeSeparatorIndex "https://example.com/api"
+} -returnCodes ok -result 5
+
+test uri-inspector-1.2 "locate http scheme separator" -body {
+    schemeSeparatorIndex "http://localhost:8080"
+} -returnCodes ok -result 4
+
+test uri-inspector-1.3 "scheme separator at start of string returns 0" -body {
+    schemeSeparatorIndex "://example.com"
+} -returnCodes ok -result 0
+
+test uri-inspector-1.4 "missing scheme separator returns -1" -body {
+    schemeSeparatorIndex "/relative/path"
+} -returnCodes ok -result -1
+
+test uri-inspector-1.5 "empty uri returns -1" -body {
+    schemeSeparatorIndex ""
+} -returnCodes ok -result -1
+
+
+# 2. Find a delimiter from a starting offset
+
+test uri-inspector-2.1 "find first path slash after scheme" -body {
+    findDelimiterFrom "https://example.com/api/v1" "/" 8
+} -returnCodes ok -result 19
+
+test uri-inspector-2.2 "match right at startIndex" -body {
+    findDelimiterFrom "https://example.com/api/v1" "/" 19
+} -returnCodes ok -result 19
+
+test uri-inspector-2.3 "delimiter not found after startIndex returns -1" -body {
+    findDelimiterFrom "https://example.com" "/" 8
+} -returnCodes ok -result -1
+
+test uri-inspector-2.4 "missing delimiter from start returns -1" -body {
+    findDelimiterFrom "https://example.com/api/v1" "?" 0
+} -returnCodes ok -result -1
+
+test uri-inspector-2.5 "empty delimiter returns -1" -body {
+    findDelimiterFrom "https://example.com" "" 0
+} -returnCodes ok -result -1
+
+test uri-inspector-2.6 "codepoint index with Unicode path segment" -body {
+    findDelimiterFrom "https://example.com/café/v1" "/" 20
+} -returnCodes ok -result 24
+
+
+# 3. Find the last slash within a bound
+
+test uri-inspector-3.1 "find last slash across entire uri" -body {
+    lastSlashAtOrBefore "https://example.com/api/v1" end
+} -returnCodes ok -result 23
+
+test uri-inspector-3.2 "find last slash before an explicit index" -body {
+    lastSlashAtOrBefore "https://example.com/api/v1" 22
+} -returnCodes ok -result 19
+
+test uri-inspector-3.3 "match at exact lastIndex" -body {
+    lastSlashAtOrBefore "https://example.com/api/v1" 23
+} -returnCodes ok -result 23
+
+test uri-inspector-3.4 "no slash before bound returns -1" -body {
+    lastSlashAtOrBefore "https://example.com/api/v1" 5
+} -returnCodes ok -result -1
+
+test uri-inspector-3.5 "relative path with no slash returns -1" -body {
+    lastSlashAtOrBefore "index.html" end
+} -returnCodes ok -result -1
+
+
+# 4. Replace a span in a URI
+
+test uri-inspector-4.1 "replace version segment in path" -body {
+    replaceSpan "https://example.com/v1/users" 20 21 "v2"
+} -returnCodes ok -result "https://example.com/v2/users"
+
+test uri-inspector-4.2 "replace scheme up to end-relative bound" -body {
+    replaceSpan "http://example.com" 0 3 "https"
+} -returnCodes ok -result "https://example.com"
+
+test uri-inspector-4.3 "replace trailing segment using end" -body {
+    replaceSpan "https://example.com/api/v1" 24 end "v2-beta"
+} -returnCodes ok -result "https://example.com/api/v2-beta"
+
+test uri-inspector-4.4 "inverted range leaves uri unchanged" -body {
+    replaceSpan "https://example.com" 10 5 "x"
+} -returnCodes ok -result "https://example.com"
+
+
+# 5. Remove a span from a URI
+
+test uri-inspector-5.1 "remove query string from end" -body {
+    deleteSpan "https://example.com/v1/users?debug=1" 28 end
+} -returnCodes ok -result "https://example.com/v1/users"
+
+test uri-inspector-5.2 "remove port from authority" -body {
+    deleteSpan "http://localhost:8080/health" 16 20
+} -returnCodes ok -result "http://localhost/health"
+
+test uri-inspector-5.3 "remove leading prefix" -body {
+    deleteSpan "https://example.com" 0 7
+} -returnCodes ok -result "example.com"
+
+
+# 6. Insert a fragment at an offset
+
+test uri-inspector-6.1 "prepend scheme at index 0" -body {
+    insertAt "example.com/api" 0 "https://"
+} -returnCodes ok -result "https://example.com/api"
+
+test uri-inspector-6.2 "insert subdomain at offset" -body {
+    insertAt "https://example.com/api" 8 "api."
+} -returnCodes ok -result "https://api.example.com/api"
+
+test uri-inspector-6.3 "append query string at end" -body {
+    insertAt "https://example.com/api" end "?v=2"
+} -returnCodes ok -result "https://example.com/api?v=2"
+
+test uri-inspector-6.4 "insert before last character using end-1" -body {
+    insertAt "https://example.com/v1" end-1 "0."
+} -returnCodes ok -result "https://example.com/v0.1"
+
+test uri-inspector-6.5 "insert into empty uri" -body {
+    insertAt "" 0 "https://example.com"
+} -returnCodes ok -result "https://example.com"
+
+
+cleanupTests

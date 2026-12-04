@@ -181,7 +181,7 @@ This branch teaches Tcl's value-based collections and functional idioms.
 - **Teaches**: The `{*}` expansion operator, passing lists as individual arguments, and avoiding `eval` injection/shimmering bugs.
 - **Concept Exercise Idea**: *Command Dispatcher* (new story) — forward dynamically assembled argument lists safely using `{*}`.
 
-### 15. `dictionaries`
+### 15. `dictionaries` ✅
 
 - **Prerequisites**: `lists`
 - **Teaches**: `dict create`, `get`, `getwithdefault` (Tcl 9), `set`, `unset`, `incr`, `exists`, `keys`, `values`, `for`, `map`, and nested dictionaries.
@@ -209,7 +209,7 @@ This branch focuses on formatted text, binary protocols, dates and times, and pa
 - **Teaches**: `string equal` and `string compare` (`-nocase`, `-length`), string comparison operators in `expr` (`eq`, `ne`, `lt`, `gt`, `le`, `ge`), and `string is` character classes (`alpha`, `digit`, `alnum`, `wordchar`, `space`, `ascii`, `-strict`, `-failindex`).
 - **Concept Exercise Idea**: *Identifier Validator* (new story) -- validate character classes, check prefixes, and compare normalized identifiers case-insensitively.
 
-### 19. `substrings`
+### 19. `substrings` ✅
 
 - **Prerequisites**: `strings`
 - **Teaches**: Substring lookup (`string first`, `string last`), `string replace`, and Tcl 9 `string insert`.
