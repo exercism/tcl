@@ -4,7 +4,7 @@
 
 - Wrap every expression in braces (`expr {...}`) to avoid double substitution and allow bytecode compilation.
 - Avoid comparing boolean variables with `==` (such as `$knightIsAwake == false` or `$knightIsAwake == 0`), which fails when inputs use different boolean words like `yes` or `true`; apply `!`, `&&`, and `||` directly.
-- See the [Booleans concept](https://exercism.org/tracks/tcl/concepts/booleans) and the official Tcl 9.0 manual pages for [`expr`](https://www.tcl-lang.org/man/tcl9.0/TclCmd/expr.html), [`string`](https://www.tcl-lang.org/man/tcl9.0/TclCmd/string.html), and [`mathfunc`](https://www.tcl-lang.org/man/tcl9.0/TclCmd/mathfunc.html).
+- See the [Booleans concept][booleans-concept] and the official Tcl 9.0 manual pages for [`expr`][tcl-expr], [`string`][tcl-string], and [`mathfunc`][tcl-mathfunc].
 
 ## 1. Check if a fast attack can be made
 
@@ -28,3 +28,8 @@
 
 - Check each argument using `[string is boolean -strict ...]` so empty strings (`""`), invalid words, and general integers like `42` return `0`.
 - Combine the four command substitutions inside `expr {...}` with `&&`.
+
+[booleans-concept]: https://exercism.org/tracks/tcl/concepts/booleans
+[tcl-expr]: https://www.tcl-lang.org/man/tcl9.0/TclCmd/expr.html
+[tcl-string]: https://www.tcl-lang.org/man/tcl9.0/TclCmd/string.html
+[tcl-mathfunc]: https://www.tcl-lang.org/man/tcl9.0/TclCmd/mathfunc.html

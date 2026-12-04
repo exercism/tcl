@@ -90,6 +90,14 @@ test annalyns-infiltration-4.7 "cannot free prisoner without dog when archer and
     canFreePrisoner off on on off
 } -returnCodes ok -result 0
 
+test annalyns-infiltration-4.8 "cannot free prisoner when only archer is awake and dog is absent" -body {
+    canFreePrisoner false true false false
+} -returnCodes ok -result 0
+
+test annalyns-infiltration-4.9 "cannot free prisoner with dog when both knight and archer are awake" -body {
+    canFreePrisoner true true false true
+} -returnCodes ok -result 0
+
 test annalyns-infiltration-5.1 "valid report with true, false, 1, and 0" -body {
     isValidReport true false 1 0
 } -returnCodes ok -result 1
@@ -109,6 +117,10 @@ test annalyns-infiltration-5.4 "invalid report with empty string" -body {
 test annalyns-infiltration-5.5 "invalid report with non-boolean integer" -body {
     isValidReport 1 0 42 0
 } -returnCodes ok -result 0
+
+test annalyns-infiltration-5.6 "invalid report when first or fourth entry is invalid" -body {
+    list [isValidReport "bad" 0 1 0] [isValidReport 1 0 1 " "]
+} -returnCodes ok -result {0 0}
 
 
 cleanupTests
