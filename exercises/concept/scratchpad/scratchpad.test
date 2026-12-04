@@ -26,6 +26,10 @@ test scratchpad-2.2 "build line preserves spacing and punctuation" -body {
     buildLine "todo" "read docs" "write tests"
 } -returnCodes ok -result "todo: read docs, write tests"
 
+test scratchpad-2.3 "build line with empty items" -body {
+    buildLine "empty" "" ""
+} -returnCodes ok -result "empty: , "
+
 test scratchpad-3.1 "lookup short preset" -body {
     lookupPreset "short"
 } -returnCodes ok -result "1 line"

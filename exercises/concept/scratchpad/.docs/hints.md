@@ -3,7 +3,7 @@
 ## General
 
 - Write `var` (without `$`) when a command needs the **name** of a variable (`set`, `append`, `unset`, `const`), and `$var` when it needs the **value**.
-- See the [Variables concept](https://exercism.org/tracks/tcl/concepts/variables) and the official Tcl 9.0 manual pages for [`set`](https://www.tcl-lang.org/man/tcl9.0/TclCmd/set.html), [`append`](https://www.tcl-lang.org/man/tcl9.0/TclCmd/append.html), [`unset`](https://www.tcl-lang.org/man/tcl9.0/TclCmd/unset.html), and [`const`](https://www.tcl-lang.org/man/tcl9.0/TclCmd/const.html).
+- See the [Variables concept][concept-variables] and the official Tcl 9.0 manual pages for [`set`][man-set], [`append`][man-append], [`unset`][man-unset], and [`const`][man-const].
 
 ## 1. Format a labeled note
 
@@ -24,3 +24,9 @@
 
 - Pass the variable name (not `$scratch`) to `unset` to delete the existing binding.
 - Because `scratch` no longer exists and `stale_cache` was never created, calling plain `unset` raises an error -- pass the `-nocomplain` option before the variable names to suppress missing-variable errors.
+
+[concept-variables]: https://exercism.org/tracks/tcl/concepts/variables
+[man-set]: https://www.tcl-lang.org/man/tcl9.0/TclCmd/set.html
+[man-append]: https://www.tcl-lang.org/man/tcl9.0/TclCmd/append.html
+[man-unset]: https://www.tcl-lang.org/man/tcl9.0/TclCmd/unset.html
+[man-const]: https://www.tcl-lang.org/man/tcl9.0/TclCmd/const.html
