@@ -2009,6 +2009,11 @@
       "uuid": "209a2fbe-be22-4d8c-aeb7-d9c363b56a18",
       "slug": "substrings",
       "name": "Substrings"
+    },
+    {
+      "uuid": "1ccff14b-5cda-4ea9-bbba-a854a79a86bc",
+      "slug": "strings-and-lists",
+      "name": "Strings and Lists"
     }
   ],
   "key_features": [
