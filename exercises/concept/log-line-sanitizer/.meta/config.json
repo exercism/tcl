@@ -1,0 +1,17 @@
+{
+  "authors": [
+    "glennj"
+  ],
+  "files": {
+    "solution": [
+      "log-line-sanitizer.tcl"
+    ],
+    "test": [
+      "log-line-sanitizer.test"
+    ],
+    "exemplar": [
+      ".meta/exemplar.tcl"
+    ]
+  },
+  "blurb": "Split delimited log lines into lists, sanitize tokens with string map, and join normalized output."
+}
