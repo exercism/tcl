@@ -66,12 +66,12 @@ Pass `-glob` for wildcard matching (`*`, `?`, `[abc]`) or `-regexp` for regular 
 ```tcl
 set code "ERR_404"
 
-set category [switch -glob -- $code {
-    OK_*    { string cat "success" }
-    WARN_*  { string cat "warning" }
-    ERR_*   { string cat "error" }
-    default { string cat "unknown" }
-}]
+switch -glob -- $code {
+    OK_*    { set category "success" }
+    WARN_*  { set category "warning" }
+    ERR_*   { set category "error" }
+    default { set category "unknown" }
+}
 
 puts $category
 # => error
