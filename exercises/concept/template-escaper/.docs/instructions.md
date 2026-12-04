@@ -16,7 +16,7 @@ literalTemplate
 
 ## 2. Format a personalized greeting
 
-Define the `formatGreeting` procedure that takes a `name` argument and returns a greeting stating the name and its character count.
+Define the `formatGreeting` procedure that takes a `name` argument and returns `Hello, <name>! Your name has <length> characters.` (always using plural `characters`).
 
 ```tcl
 formatGreeting "Ada"
@@ -37,7 +37,7 @@ backupFilename "config"
 Define the `formatReceipt` procedure that takes an `item` and a `price`, and returns a two-line receipt where:
 
 - The first line is `Item: "<item>"` with literal double quotes around the item name.
-- The second line starts with `Cost:` followed by a tab character (`\t`), a literal dollar sign (`$`), the price, and a literal `[paid]` tag.
+- The second line starts with `Cost:` followed by a tab character (`\t`), a literal dollar sign (`$`), the price, a space, and a literal `[paid]` tag (with no trailing newline).
 
 ```tcl
 formatReceipt "Widget" 12

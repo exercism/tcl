@@ -3,7 +3,7 @@
 ## General
 
 - In Tcl, braces (`{}`) and double quotes (`""`) both group words into a single argument, but only double quotes perform substitution.
-- See the [Tcl Dodekalogue](https://www.tcl-lang.org/man/tcl9.0/TclCmd/Tcl.html) for the complete syntax rules.
+- See the [Tcl Dodekalogue][tcl-dodekalogue] for the complete syntax rules.
 
 ## 1. Return a literal placeholder template
 
@@ -12,7 +12,7 @@
 ## 2. Format a personalized greeting
 
 - Wrap the template in double quotes (`"..."`) so `$name` and `[...]` are substituted.
-- Use [`string length`](https://www.tcl-lang.org/man/tcl9.0/TclCmd/string.html) inside square brackets (`[...]`) to compute the character count.
+- Use [`string length`][tcl-string] inside square brackets (`[...]`) to compute the character count.
 
 ## 3. Build a backup filename
 
@@ -26,5 +26,8 @@
 
 ## 5. Format an uppercase badge
 
-- Use [`string toupper`](https://www.tcl-lang.org/man/tcl9.0/TclCmd/string.html) inside `[...]` to convert `$label` to uppercase.
+- Use [`string toupper`][tcl-string] inside `[...]` to convert `$label` to uppercase.
 - Escape the outer square brackets with `\[` and `\]` inside double quotes so Tcl treats them as literal characters rather than command substitution.
+
+[tcl-dodekalogue]: https://www.tcl-lang.org/man/tcl9.0/TclCmd/Tcl.html
+[tcl-string]: https://www.tcl-lang.org/man/tcl9.0/TclCmd/string.html

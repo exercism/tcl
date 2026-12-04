@@ -34,6 +34,10 @@ test template-escaper-3.2 "backup filename with hyphenated prefix" -body {
     backupFilename "user-data"
 } -returnCodes ok -result "user-data_backup.txt"
 
+test template-escaper-3.3 "backup filename with underscored prefix" -body {
+    backupFilename "my_app"
+} -returnCodes ok -result "my_app_backup.txt"
+
 test template-escaper-4.1 "format receipt with escapes and control characters" -body {
     formatReceipt "Widget" 12
 } -returnCodes ok -result "Item: \"Widget\"\nCost:\t\$12 \[paid\]"
@@ -42,6 +46,10 @@ test template-escaper-4.2 "format receipt with multi-word item" -body {
     formatReceipt "Copper Coil" 45
 } -returnCodes ok -result "Item: \"Copper Coil\"\nCost:\t\$45 \[paid\]"
 
+test template-escaper-4.3 "format receipt with decimal price" -body {
+    formatReceipt "Cable" 9.99
+} -returnCodes ok -result "Item: \"Cable\"\nCost:\t\$9.99 \[paid\]"
+
 test template-escaper-5.1 "format badge in uppercase with literal brackets" -body {
     formatBadge "urgent"
 } -returnCodes ok -result {[URGENT]}
@@ -49,6 +57,14 @@ test template-escaper-5.1 "format badge in uppercase with literal brackets" -bod
 test template-escaper-5.2 "format badge preserves spaces while uppercasing" -body {
     formatBadge "in review"
 } -returnCodes ok -result {[IN REVIEW]}
+
+test template-escaper-5.3 "format badge with empty string" -body {
+    formatBadge ""
+} -returnCodes ok -result {[]}
+
+test template-escaper-5.4 "format badge with mixed digits and symbols" -body {
+    formatBadge "v2.0"
+} -returnCodes ok -result {[V2.0]}
 
 
 cleanupTests
