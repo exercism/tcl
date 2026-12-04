@@ -75,9 +75,10 @@ Look for issues in four categories:
 Organize your report clearly by document (`introduction.md` first, then `about.md` if reviewed) and by category:
 
 - **Summary**: Overall impression from the junior developer's perspective and whether the document fits its role in the Exercism workflow.
-- **Hard-to-Understand Sections**: Quote or reference the section/line numbers and explain what felt confusing and why.
-- **Untaught Ideas**: List each unintroduced command, syntax, or concept, where it appears, and whether it belongs in a prerequisite concept or needs a brief inline explanation.
-- **Hard-to-Read Sentences**: Quote the sentence (with line numbers) and explain what makes it hard to read, optionally suggesting a simpler phrasing in your report (without editing the file).
+- **Hard-to-Understand Sections**: Quote or reference the section/line numbers, explain what felt confusing and why, and suggest a concrete change to improve it.
+- **Untaught Ideas**: List each unintroduced command, syntax, or concept, where it appears, whether it belongs in a prerequisite concept or needs a brief inline explanation, and suggest how to revise the text.
+- **Hard-to-Read Sentences**: Quote the sentence (with line numbers), explain what makes it hard to read, and suggest a simpler phrasing.
 - **Too Much Information**: Note if the concept or document covers too many commands, subcommands, or ideas at once, and suggest what could be split into another concept or moved from `introduction.md` to `about.md`.
 
+For every finding, include a concrete suggested edit or rewrite in the report (without modifying any files unless the user asks you to apply the changes).
 If a document has no issues in a category, state that explicitly.
