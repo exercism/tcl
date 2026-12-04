@@ -169,7 +169,7 @@ This branch teaches Tcl's value-based collections and functional idioms.
 - **Teaches**: `list`, `lindex`, `lrange`, `llength`, `lappend`, `linsert`, `lreplace`, `lset`, `lsort`, `lsearch`, `lreverse`, and `lassign`.
 - **Concept Exercise Idea**: *Language List* (existing story: `language-list`) — create, append, index, and filter a list of programming languages using pure list commands and `lassign`.
 
-### 13. `list-iteration`
+### 13. `list-iteration` ✅
 
 - **Prerequisites**: `lists`, `loops`
 - **Teaches**: `foreach` (multi-variable and multi-list iteration), `lmap`, Tcl 9.1 `lfilter`, and Tcl 9 `lseq`.
