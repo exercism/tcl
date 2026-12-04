@@ -5,7 +5,7 @@
 - Always brace `for` and `while` condition expressions (`for {set i 0} {$i < $len} {incr i}` and `while {$days < $len}`), and do not wrap subexpressions inside conditions in `[expr {...}]`.
 - Prefer `foreach` when visiting every element of a list in order, and `for` when working with specific index bounds or custom step sizes.
 - Tcl loop commands return `""`, so initialize an accumulator variable before the loop and return it afterward.
-- See the [Loops concept](https://exercism.org/tracks/tcl/concepts/loops), the [Lists concept](https://exercism.org/tracks/tcl/concepts/lists), and the official Tcl 9.0 manual pages for [`foreach`](https://www.tcl-lang.org/man/tcl9.0/TclCmd/foreach.html), [`for`](https://www.tcl-lang.org/man/tcl9.0/TclCmd/for.html), [`while`](https://www.tcl-lang.org/man/tcl9.0/TclCmd/while.html), [`break`](https://www.tcl-lang.org/man/tcl9.0/TclCmd/break.html), and [`continue`](https://www.tcl-lang.org/man/tcl9.0/TclCmd/continue.html).
+- See the [Loops concept][loops], the [Lists concept][lists], and the official Tcl 9.0 manual pages for [`foreach`][tcl-foreach], [`for`][tcl-for], [`while`][tcl-while], [`break`][tcl-break], and [`continue`][tcl-continue].
 
 ## 1. Calculate the total number of visiting birds
 
@@ -33,3 +33,11 @@
 - Iterate over `$birdsPerDay` with `foreach` to inspect each day's count.
 - If the count is `-1`, exit the loop immediately with `break`.
 - If the count is less than `5`, skip the rest of the iteration with `continue` before adding to your busy-day total.
+
+[loops]: https://exercism.org/tracks/tcl/concepts/loops
+[lists]: https://exercism.org/tracks/tcl/concepts/lists
+[tcl-foreach]: https://www.tcl-lang.org/man/tcl9.0/TclCmd/foreach.html
+[tcl-for]: https://www.tcl-lang.org/man/tcl9.0/TclCmd/for.html
+[tcl-while]: https://www.tcl-lang.org/man/tcl9.0/TclCmd/while.html
+[tcl-break]: https://www.tcl-lang.org/man/tcl9.0/TclCmd/break.html
+[tcl-continue]: https://www.tcl-lang.org/man/tcl9.0/TclCmd/continue.html
