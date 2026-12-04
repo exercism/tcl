@@ -5,7 +5,7 @@ Most string operations live under the `string` command and return a new string w
 
 ## Unicode and String Length (`string length`)
 
-Tcl 9 represents every character -- including supplementary-plane symbols and emoji -- as a single Unicode codepoint.
+Tcl 9 represents every character -- including accented letters, symbols, and emoji -- as a single Unicode codepoint.
 You can write Unicode characters directly in UTF-8 source files, or escape them with `\uXXXX` (up to 4 hex digits) and `\UXXXXXXXX` (up to 8 hex digits) inside double quotes or unbraced words:
 
 ```tcl
@@ -61,7 +61,7 @@ puts [string trim "---title---" "-"]
 
 ## Changing Case (`string toupper`, `tolower`, `totitle`)
 
-`string toupper`, `string tolower`, and `string totitle` convert case across the entire string, or within an optional `first`..`last` index range:
+`string toupper`, `string tolower`, and `string totitle` convert case across the entire string, or within an optional `first` and `last` index range:
 
 ```tcl
 puts [string toupper "café"]
