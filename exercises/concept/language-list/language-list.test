@@ -35,6 +35,10 @@ test language-list-3.3 "removeLanguage treats glob metacharacters literally" -bo
     removeLanguage {C C++ C* Python} "C*"
 } -returnCodes ok -result {C C++ Python}
 
+test language-list-3.4 "removeLanguage removes all occurrences of a language" -body {
+    removeLanguage {Tcl Python Tcl Elixir Tcl} "Tcl"
+} -returnCodes ok -result {Python Elixir}
+
 test language-list-4.1 "firstLanguage returns the first element" -body {
     firstLanguage {Tcl Elixir Rust}
 } -returnCodes ok -result "Tcl"
@@ -59,6 +63,10 @@ test language-list-4.6 "sliceLanguages supports end index" -body {
     sliceLanguages {Tcl Python Elixir Rust} 2 end
 } -returnCodes ok -result {Elixir Rust}
 
+test language-list-4.7 "sliceLanguages returns empty list for empty input" -body {
+    sliceLanguages {} 0 2
+} -returnCodes ok -result {}
+
 test language-list-5.1 "insertLanguage inserts before the given index" -body {
     insertLanguage {Tcl Elixir Rust} 1 "Python"
 } -returnCodes ok -result {Tcl Python Elixir Rust}
@@ -66,6 +74,14 @@ test language-list-5.1 "insertLanguage inserts before the given index" -body {
 test language-list-5.2 "replaceLanguage replaces the element at the given index" -body {
     replaceLanguage {Tcl Python Rust} 1 "Elixir"
 } -returnCodes ok -result {Tcl Elixir Rust}
+
+test language-list-5.3 "insertLanguage inserts into an empty list" -body {
+    insertLanguage {} 0 "Tcl"
+} -returnCodes ok -result {Tcl}
+
+test language-list-5.4 "replaceLanguage replaces with a multi-word language at end" -body {
+    replaceLanguage {Tcl Python Rust} end "Common Lisp"
+} -returnCodes ok -result {Tcl Python {Common Lisp}}
 
 test language-list-6.1 "countLanguages returns the number of elements" -body {
     countLanguages {Tcl Python Elixir Rust}
@@ -82,6 +98,14 @@ test language-list-6.3 "sortLanguages returns an alphabetically sorted list" -bo
 test language-list-6.4 "reverseLanguages returns the list in reverse order" -body {
     reverseLanguages {Tcl Python Elixir Rust}
 } -returnCodes ok -result {Rust Elixir Python Tcl}
+
+test language-list-6.5 "sortLanguages handles an empty list" -body {
+    sortLanguages {}
+} -returnCodes ok -result {}
+
+test language-list-6.6 "reverseLanguages handles an empty list" -body {
+    reverseLanguages {}
+} -returnCodes ok -result {}
 
 test language-list-7.1 "splitFirstLanguage returns the first language and the remaining list" -body {
     splitFirstLanguage {Tcl Python Elixir}
