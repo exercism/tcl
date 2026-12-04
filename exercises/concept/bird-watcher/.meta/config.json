@@ -1,0 +1,17 @@
+{
+  "authors": [
+    "glennj"
+  ],
+  "files": {
+    "solution": [
+      "bird-watcher.tcl"
+    ],
+    "test": [
+      "bird-watcher.test"
+    ],
+    "exemplar": [
+      ".meta/exemplar.tcl"
+    ]
+  },
+  "blurb": "Track and analyze daily garden bird counts using Tcl foreach, for, and while loops with break and continue."
+}
