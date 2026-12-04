@@ -33,6 +33,11 @@ concept in the Tcl track learning path.
 
 ## Workflow
 
+### 0. Check the current branch
+
+Before starting, check the current git branch (e.g., `git branch --show-current`).
+If you are on `main`, suggest creating a new branch named `concept-<slug>` before making any changes.
+
 ### 1. Look up the concept in the roadmap
 
 1. Read `docs/LEARNING_PATH_ROADMAP.md` to locate the requested concept slug.
