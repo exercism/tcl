@@ -46,6 +46,10 @@ test lasagna-master-3.3 "quantities with no layers" -body {
     quantities
 } -returnCodes ok -result {0 0.0}
 
+test lasagna-master-3.4 "quantities with only noodles" -body {
+    quantities noodles noodles
+} -returnCodes ok -result {100 0.0}
+
 test lasagna-master-4.1 "scale recipe for 4 portions" -body {
     scaleRecipe 4 100 0.4 200
 } -returnCodes ok -result {200.0 0.8 400.0}
@@ -60,6 +64,10 @@ test lasagna-master-4.3 "scale recipe with no amounts" -body {
 
 test lasagna-master-4.4 "scale recipe with zero portions" -body {
     scaleRecipe 0 100 0.4
+} -returnCodes ok -result {}
+
+test lasagna-master-4.5 "scale recipe with negative portions" -body {
+    scaleRecipe -2 100 0.4
 } -returnCodes ok -result {}
 
 test lasagna-master-5.1 "optionalParams for cookingStatus" -body {
@@ -77,6 +85,14 @@ test lasagna-master-5.3 "optionalParams for variadic procedure without defaults"
 test lasagna-master-5.4 "optionalParams for procedure with required and variadic params" -body {
     optionalParams scaleRecipe
 } -returnCodes ok -result {}
+
+test lasagna-master-5.5 "optionalParams preserves declaration order for multiple defaults" -setup {
+    proc _lasagnaHelper {a {b 1} {c 2} args} {}
+} -body {
+    optionalParams _lasagnaHelper
+} -cleanup {
+    rename _lasagnaHelper ""
+} -returnCodes ok -result {b c}
 
 
 cleanupTests

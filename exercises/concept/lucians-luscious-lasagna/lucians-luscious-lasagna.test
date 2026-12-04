@@ -34,6 +34,14 @@ test lucians-luscious-lasagna-3.2 "preparation time for multiple layers" -body {
     preparationTimeInMinutes 4
 } -returnCodes ok -result 8
 
+test lucians-luscious-lasagna-3.3 "preparation time for example layers" -body {
+    preparationTimeInMinutes 3
+} -returnCodes ok -result 6
+
+test lucians-luscious-lasagna-3.4 "preparation time for zero layers" -body {
+    preparationTimeInMinutes 0
+} -returnCodes ok -result 0
+
 test lucians-luscious-lasagna-4.1 "total time for one layer" -body {
     totalTimeInMinutes 1 30
 } -returnCodes ok -result 32
@@ -41,6 +49,10 @@ test lucians-luscious-lasagna-4.1 "total time for one layer" -body {
 test lucians-luscious-lasagna-4.2 "total time for multiple layers" -body {
     totalTimeInMinutes 4 8
 } -returnCodes ok -result 16
+
+test lucians-luscious-lasagna-4.3 "total time for example case" -body {
+    totalTimeInMinutes 3 20
+} -returnCodes ok -result 26
 
 
 cleanupTests

@@ -59,11 +59,15 @@ test identifier-validator-2.4 "identifier before lower bound" -body {
     inRange "field_0" "field_a" "field_z"
 } -returnCodes ok -result 0
 
-test identifier-validator-2.5 "uppercase sorts before lowercase in codepoint order" -body {
+test identifier-validator-2.5 "identifier after upper bound" -body {
+    inRange "field_zz" "field_a" "field_z"
+} -returnCodes ok -result 0
+
+test identifier-validator-2.6 "uppercase sorts before lowercase in codepoint order" -body {
     inRange "Field_m" "field_a" "field_z"
 } -returnCodes ok -result 0
 
-test identifier-validator-2.6 "digits compare lexicographically rather than numerically" -body {
+test identifier-validator-2.7 "digits compare lexicographically rather than numerically" -body {
     inRange "item_10" "item_1" "item_2"
 } -returnCodes ok -result 1
 

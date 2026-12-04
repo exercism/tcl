@@ -11,7 +11,7 @@ You have five tasks to implement.
 
 ## 1. Calculate the production rate per hour
 
-Define the `productionRatePerHour` procedure to calculate the assembly line's production rate per hour, taking into account its success rate:
+Define the `productionRatePerHour` procedure that takes an integer `speed` (from `0` to `10`) and calculates the assembly line's production rate per hour, taking into account its success rate:
 
 - `0`: `0.0` cars produced per hour.
 - `1` to `4`: `100%` success rate (`1.0`).
@@ -28,7 +28,7 @@ productionRatePerHour 6
 
 ## 2. Calculate the number of working items produced per minute
 
-Define the `workingItemsPerMinute` procedure to calculate how many working cars are produced per minute.
+Define the `workingItemsPerMinute` procedure that takes an integer `speed` and calculates how many working cars are produced per minute.
 Note that the value returned is an integer (truncated toward zero).
 
 ```tcl

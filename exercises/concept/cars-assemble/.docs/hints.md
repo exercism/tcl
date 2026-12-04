@@ -4,7 +4,7 @@
 
 - Keep `} elseif {...} {` and `} else {` on the same line so Tcl does not end the `if` command early.
 - Always brace `if` and `elseif` conditions (`if {$speed == 0}`), and never wrap subexpressions in `[expr {...}]` inside a condition.
-- See the [Conditionals concept](https://exercism.org/tracks/tcl/concepts/conditionals) and the official Tcl 9.0 manual pages for [`if`](https://www.tcl-lang.org/man/tcl9.0/TclCmd/if.html), [`switch`](https://www.tcl-lang.org/man/tcl9.0/TclCmd/switch.html), and [`expr`](https://www.tcl-lang.org/man/tcl9.0/TclCmd/expr.html).
+- See the [Conditionals concept][conditionals] and the official Tcl 9.0 manual pages for [`if`][tcl-if], [`switch`][tcl-switch], and [`expr`][tcl-expr].
 
 ## 1. Calculate the production rate per hour
 
@@ -29,3 +29,8 @@
 
 - Pass `-glob` and `--` to `switch` (`switch -glob -- $code { ... }`).
 - Match prefixes with `*` (such as `OK_*`) and include a final `default` branch for `"unknown"`.
+
+[conditionals]: https://exercism.org/tracks/tcl/concepts/conditionals
+[tcl-if]: https://www.tcl-lang.org/man/tcl9.0/TclCmd/if.html
+[tcl-switch]: https://www.tcl-lang.org/man/tcl9.0/TclCmd/switch.html
+[tcl-expr]: https://www.tcl-lang.org/man/tcl9.0/TclCmd/expr.html

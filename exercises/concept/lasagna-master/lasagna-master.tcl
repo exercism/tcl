@@ -1,4 +1,5 @@
-# Implement the procedures for Lasagna Master below.
+# Define each `proc` for Lasagna Master yourself below, keeping the exact
+# procedure and parameter names shown (Task 5 inspects parameter names).
 #
 # Use `proc` with default parameter values (`{param default}`), variadic
 # `args`, early `return`, and `info args` / `info default`.

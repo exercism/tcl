@@ -78,15 +78,3 @@ A `#` starts a comment, but only where Tcl expects a command name -- at the star
 # This is a valid comment.
 set x 42 ;# This inline comment works because of the semicolon.
 ```
-
-## Arithmetic (`expr`)
-
-Tcl does not evaluate math expressions automatically -- use the `expr` command with braces `{...}` to perform arithmetic.
-The usual C-style operators (`+`, `-`, `*`, `/`, etc.) are available, and variables can be used directly as operands inside the expression:
-
-```tcl
-set x 2
-set sum [expr {$x + 3}]
-```
-
-We will learn more about `expr` in later chapters.
