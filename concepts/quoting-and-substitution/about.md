@@ -1,7 +1,8 @@
 # Quoting and Substitution
 
-Tcl's entire syntax is governed by a small set of 12 rules known as the **Dodekalogue**.
-Unlike languages with keywords, operators, and separate string-literal syntax, Tcl parses every script into commands made of words, applies quoting and substitution rules in a single left-to-right pass, and hands the resulting words to the command.
+Tcl's entire syntax is governed by a small set of 12 rules known as the [**Dodekalogue**][dodekalogue].
+Most languages use separate syntax rules for keywords, operators, and string literals.
+Tcl instead parses every script into commands made of words, applies quoting and substitution on those words in a single left-to-right pass, and passes the resulting words to each command.
 
 ## Words and Quoting Boundaries
 
@@ -53,16 +54,19 @@ Unlike braces, double quotes allow variable substitution (`$`), command substitu
 set lang "Tcl"
 set msg "Welcome to $lang!\nVersion: [info patchlevel]"
 puts $msg
+# => Welcome to Tcl!
+# => Version: 9.0.1
 ```
+
+Your exact version number may differ depending on the Tcl installation.
 
 ## Variable Substitution (`$`)
 
 When Tcl encounters `$`, it reads the variable name and substitutes its value.
-There are three forms:
+There are two forms:
 
-- `$name`: Reads a scalar variable made of ASCII letters, digits, and underscores (or namespace separators `::`).
-- `$name(index)`: Reads an element from an associative array.
-- `${name}`: Reads a variable whose name contains characters outside `[A-Za-z0-9_:]`, or separates the name from adjacent characters.
+- `$name`: Reads a variable made of ASCII letters, digits, and underscores.
+- `${name}`: Reads a variable whose name contains characters outside `[A-Za-z0-9_]`, or separates the name from adjacent characters.
 
 ```tcl
 set prefix "log"
@@ -79,7 +83,7 @@ puts ${weird name}
 Square brackets `[...]` invoke a nested Tcl script and substitute the return value of its last command in place of the bracketed expression:
 
 ```tcl
-set items "apple banana cherry"
+set items {apple banana cherry}
 puts "Count: [llength $items]"
 # => Count: 3
 ```
@@ -125,28 +129,10 @@ puts $filename
 # Passes one argument: "my report.txt"
 ```
 
-## Argument Expansion (`{*}`)
-
-When you *do* want a list stored in a variable or returned by a command to be expanded into separate arguments, prefix the word with `{*}`:
-
-```tcl
-proc format_name {first last} {
-    return "$last, $first"
-}
-
-set person {Ada Lovelace}
-format_name $person
-# => error: wrong # args: should be "format_name first last"
-
-format_name {*}$person
-# => Lovelace, Ada
-```
-
-`{*}` must appear at the very start of the word with no space between `{*}` and the expression.
-
 ## Common Pitfalls
 
 - **Putting quotes or braces in the middle of a word**: `set x hello"world"` keeps the quotes as literal characters; put quotes around the entire word (`"helloworld"`).
 - **Forgetting `\` before literal `$` or `[` in double quotes**: Use braces `{...}` when no substitution is needed, or escape with `\$` and `\[` inside `"..."`.
 - **Unbalanced braces in comments inside `proc` bodies**: Because a `proc` body is a braced word, an unmatched `{` or `}` even inside a `#` comment breaks parsing unless escaped.
-- **Unintended spaces around `{*}`**: `{*} $list` passes `{*}` as a literal first argument; `{*}$list` expands the list.
+
+[dodekalogue]: https://www.tcl-lang.org/man/tcl9.1/TclCmd/Tcl.html
