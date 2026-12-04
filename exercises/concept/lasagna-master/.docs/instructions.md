@@ -1,6 +1,7 @@
 # Instructions
 
 In this exercise, you will write helper procedures to prepare Lucian's lasagna -- handling optional arguments, variadic layer lists, early returns, and signature inspection.
+No `proc` skeletons are provided in `lasagna-master.tcl`, so define each procedure yourself using the exact procedure and parameter names given in each task (Task 5 inspects parameter names directly).
 
 You have five tasks.
 

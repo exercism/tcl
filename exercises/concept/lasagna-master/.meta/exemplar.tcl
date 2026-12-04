@@ -17,10 +17,9 @@ proc quantities {args} {
     set sauce 0.0
 
     foreach layer $args {
-        if {$layer eq "noodles"} {
-            incr noodles 50
-        } elseif {$layer eq "sauce"} {
-            set sauce [expr {$sauce + 0.2}]
+        switch -- $layer {
+            noodles { incr noodles 50 }
+            sauce   { set sauce [expr {$sauce + 0.2}] }
         }
     }
 
