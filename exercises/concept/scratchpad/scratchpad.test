@@ -10,6 +10,8 @@ source testHelpers.tcl
 source "scratchpad.tcl"
 
 
+# 1. Format a labeled note
+
 test scratchpad-1.1 "format label prepends NOTE tag" -body {
     formatLabel "buy milk"
 } -returnCodes ok -result {[NOTE] buy milk}
@@ -17,6 +19,8 @@ test scratchpad-1.1 "format label prepends NOTE tag" -body {
 test scratchpad-1.2 "format label with empty text" -body {
     formatLabel ""
 } -returnCodes ok -result {[NOTE] }
+
+# 2. Build a summary line in place
 
 test scratchpad-2.1 "build line concatenates prefix and two items" -body {
     buildLine "tags" "tcl" "variables"
@@ -30,6 +34,8 @@ test scratchpad-2.3 "build line with empty items" -body {
     buildLine "empty" "" ""
 } -returnCodes ok -result "empty: , "
 
+# 3. Look up a display preset
+
 test scratchpad-3.1 "lookup short preset" -body {
     lookupPreset "short"
 } -returnCodes ok -result "1 line"
@@ -41,6 +47,8 @@ test scratchpad-3.2 "lookup medium preset" -body {
 test scratchpad-3.3 "lookup long preset" -body {
     lookupPreset "long"
 } -returnCodes ok -result "20 lines"
+
+# 4. Clean up temporary scratch variables
 
 test scratchpad-4.1 "clear scratch cleans temporary bindings and preserves label" -body {
     clearScratch "draft-1"

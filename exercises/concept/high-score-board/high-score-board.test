@@ -10,9 +10,13 @@ source testHelpers.tcl
 source "high-score-board.tcl"
 
 
+# 1. Create a new high score board
+
 test high-score-board-1.1 "createScoreBoard creates the initial board" -body {
     createScoreBoard
 } -returnCodes ok -result {{The Best Ever} 1000000}
+
+# 2. Add players to the score board
 
 test high-score-board-2.1 "addPlayer adds a new player to the board" -body {
     set board [createScoreBoard]
@@ -24,6 +28,8 @@ test high-score-board-2.2 "addPlayer overwrites an existing player's score" -bod
     addPlayer $board "Ada" 3000
 } -returnCodes ok -result {{The Best Ever} 1000000 Ada 3000}
 
+# 3. Remove players from the score board
+
 test high-score-board-3.1 "removePlayer removes an existing player" -body {
     set board [addPlayer [createScoreBoard] "Ada" 2500]
     removePlayer $board "The Best Ever"
@@ -33,6 +39,8 @@ test high-score-board-3.2 "removePlayer leaves board unchanged when player is ab
     set board [createScoreBoard]
     removePlayer $board "Unknown"
 } -returnCodes ok -result {{The Best Ever} 1000000}
+
+# 4. Update a player's score
 
 test high-score-board-4.1 "updateScore adds points to an existing player" -body {
     set board [addPlayer [createScoreBoard] "Ada" 2500]
@@ -48,6 +56,8 @@ test high-score-board-4.3 "updateScore handles negative points" -body {
     set board [addPlayer [createScoreBoard] "Ada" 2500]
     updateScore $board "Ada" -500
 } -returnCodes ok -result {{The Best Ever} 1000000 Ada 2000}
+
+# 5. Read a score and check if a player exists
 
 test high-score-board-5.1 "getScore returns an existing player's score" -body {
     getScore [createScoreBoard] "The Best Ever"
@@ -70,6 +80,8 @@ test high-score-board-5.5 "hasPlayer returns 1 when player has a score of 0" -bo
     hasPlayer $board "Zero"
 } -returnCodes ok -result 1
 
+# 6. List players and scores
+
 test high-score-board-6.1 "listPlayers returns all player names in order" -body {
     set board [addPlayer [createScoreBoard] "Ada" 2500]
     listPlayers $board
@@ -88,6 +100,8 @@ test high-score-board-6.4 "listScores returns an empty list for an empty board" 
     listScores [dict create]
 } -returnCodes ok -result {}
 
+# 7. Apply a Monday bonus
+
 test high-score-board-7.1 "applyMondayBonus adds 100 to every score" -body {
     set board [addPlayer [createScoreBoard] "Ada" 2500]
     applyMondayBonus $board
@@ -97,6 +111,8 @@ test high-score-board-7.2 "applyMondayBonus handles an empty board" -body {
     applyMondayBonus [dict create]
 } -returnCodes ok -result {}
 
+# 8. Format the score board
+
 test high-score-board-8.1 "formatBoard returns formatted lines in insertion order" -body {
     set board [addPlayer [createScoreBoard] "Ada" 2500]
     formatBoard $board
@@ -105,6 +121,8 @@ test high-score-board-8.1 "formatBoard returns formatted lines in insertion orde
 test high-score-board-8.2 "formatBoard returns an empty list for an empty board" -body {
     formatBoard [dict create]
 } -returnCodes ok -result {}
+
+# 9. Track best scores per game
 
 test high-score-board-9.1 "recordBestScore stores a score in a nested dictionary" -body {
     set board [dict create]

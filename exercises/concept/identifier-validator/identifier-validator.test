@@ -10,7 +10,7 @@ source testHelpers.tcl
 source "identifier-validator.tcl"
 
 
-# 1. isExactToken
+# 1. Match an exact token
 
 test identifier-validator-1.1 "exact matching identifier tokens" -body {
     isExactToken "schema_v2" "schema_v2"
@@ -41,7 +41,7 @@ test identifier-validator-1.7 "empty candidate is rejected even when expected is
 } -returnCodes ok -result 0
 
 
-# 2. inRange
+# 2. Check lexicographical bounds
 
 test identifier-validator-2.1 "identifier strictly inside bounds" -body {
     inRange "field_m" "field_a" "field_z"
@@ -72,7 +72,7 @@ test identifier-validator-2.7 "digits compare lexicographically rather than nume
 } -returnCodes ok -result 1
 
 
-# 3. hasReservedPrefix
+# 3. Detect a reserved prefix
 
 test identifier-validator-3.1 "exact lowercase prefix match" -body {
     hasReservedPrefix "sys_table" "sys_"
@@ -99,7 +99,7 @@ test identifier-validator-3.6 "empty prefix is rejected" -body {
 } -returnCodes ok -result 0
 
 
-# 4. compareIdentifiers
+# 4. Order two identifiers case-insensitively
 
 test identifier-validator-4.1 "equal identifiers with different casing return 0" -body {
     compareIdentifiers "User_Profile" "user_profile"
@@ -118,7 +118,7 @@ test identifier-validator-4.4 "unicode accented letters compare case-insensitive
 } -returnCodes ok -result 0
 
 
-# 5. isValidIdentifier
+# 5. Validate an ASCII identifier
 
 test identifier-validator-5.1 "valid ASCII identifier with letters, digits, and underscores" -body {
     isValidIdentifier "user_id_2"
@@ -157,7 +157,7 @@ test identifier-validator-5.9 "non-ASCII digit is rejected" -body {
 } -returnCodes ok -result 0
 
 
-# 6. firstNonWordIndex
+# 6. Locate the first invalid word character
 
 test identifier-validator-6.1 "valid ASCII word characters return -1" -body {
     firstNonWordIndex "valid_name_99"

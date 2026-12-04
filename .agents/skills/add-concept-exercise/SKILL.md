@@ -70,6 +70,7 @@ Filenames use kebab-case matching `config.json` (`<slug>.tcl`, `<slug>.test`).
 - **Concept exercise tests have NO `skip` directives.**
   `bin/test_one_exercise` skips the unskipped-test check automatically for `exercises/concept/`.
 - Use `test <slug>-1 "..." -body { ... } -returnCodes ok -result ...` and keep test order aligned with the numbered tasks in `.docs/instructions.md`.
+- Add a comment with the task ID and title before the first test of each task, matching the numbered task headings in `.docs/instructions.md` (e.g., `# 1. <Task Title>`), with a blank line before and after the comment.
 - End the file with `cleanupTests` (required by `bin/test_one_exercise`).
 - Tests are hand-written: concept exercises have no `.meta/generator.tmpl` or `.meta/tests.toml`, and `bin/generate-tests` does not apply.
 
