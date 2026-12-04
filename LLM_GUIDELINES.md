@@ -7,7 +7,7 @@ This page tells maintainers what information belongs in which file, so each fact
 
 | Location | Holds | Audience |
 | --- | --- | --- |
-| `AGENTS.md` | Rules that apply to _any_ Exercism track: how to behave, scope, finishing checklist, an index of the topic docs | Agents |
+| `AGENTS.md` | Rules that apply to _any_ Exercism track: how to behave, scope, markdown style, and finishing checklist | Agents |
 | `docs/track_topics/*.md` | Facts about _this_ track: layout, conventions, commands, workflows | Maintainers, contributors, agents |
 | `.agents/skills/<name>/SKILL.md` | A repeatable, multi-step procedure with inputs and a defined outcome | Agents |
 | `docs/*.md` (existing) | Exercism-facing track docs (syllabus, student guides, maintainer welcome) | Students, maintainers |
@@ -25,7 +25,7 @@ Quick test:
 
 ## Keeping `AGENTS.md` track-agnostic
 
-- Keep it short; link to topic docs instead of restating them.
+- Keep it short; put track-specific details in topic docs rather than in `AGENTS.md`.
 - Do not name track tools, languages, file extensions, or directories there.
 - When a general rule needs a track-specific detail, state the rule in `AGENTS.md` and the detail in a topic doc.
 
@@ -37,7 +37,7 @@ Quick test:
 - Prefer exact, runnable commands in fenced code blocks, and say what prerequisites they need.
 - State what is true now; do not describe aspirations.
 - Link to existing docs rather than copying them.
-- Add the new doc to the table in [docs/track_topics/README.md](docs/track_topics/README.md) with a "read it when you are..." entry.
+- Add the new doc to the table in [docs/track_topics/README.md][topic-docs-readme] with a "read it when you are..." entry.
 
 ## Writing a skill
 
@@ -48,7 +48,7 @@ Facts and conventions belong in a topic doc; a skill should link to them rather 
 - Agents discover skills by scanning `.agents/skills/*/SKILL.md` and reading the `name` and `description` in each file's frontmatter.
   That is the catalog; do not add a README or an index of skills, because agents will not read it and it would drift out of date.
 - Do not list individual skills in `AGENTS.md`.
-  It only says that skills live in `.agents/skills/` and should be used when their description matches the task.
+  Agents discover skills from `.agents/skills/*/SKILL.md` directly.
 - Make `description` say both what the skill does and when to use it, in one or two sentences.
   The agent decides whether to load the skill from the description alone.
 - Make `name` match the directory name.
@@ -61,7 +61,7 @@ Facts and conventions belong in a topic doc; a skill should link to them rather 
 ## Changing the docs
 
 - When a tool, script, or convention changes, update the topic doc in the same PR.
-- When you split or rename a doc, fix links in `README.md`, other topic docs, and `AGENTS.md`.
+- When you split or rename a doc, fix links in `docs/track_topics/README.md`, other topic docs, and any skills that reference it.
 - Delete facts that are no longer true instead of leaving them with caveats.
 
 ## Using this layout in another track
@@ -70,3 +70,5 @@ Facts and conventions belong in a topic doc; a skill should link to them rather 
 2. Add this file at the repository root.
 3. Create `docs/track_topics/` with a `README.md` index and topic docs for that track's layout, conventions, validation, and exercise maintenance.
 4. Keep the same file names where the topic is the same, so agents find them predictably.
+
+[topic-docs-readme]: docs/track_topics/README.md
