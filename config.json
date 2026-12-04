@@ -165,6 +165,19 @@
           "conditionals"
         ],
         "status": "wip"
+      },
+      {
+        "slug": "tracks-on-tracks-on-tracks",
+        "name": "Tracks on Tracks on Tracks",
+        "uuid": "2d6e91fc-aa3c-42cc-92dc-bd7374610f32",
+        "concepts": [
+          "list-iteration"
+        ],
+        "prerequisites": [
+          "lists",
+          "loops"
+        ],
+        "status": "wip"
       }
     ],
     "practice": [
@@ -1940,6 +1953,11 @@
       "uuid": "43fdc725-14c6-4005-b371-0e1bc4fe9bef",
       "slug": "procedures",
       "name": "Procedures"
+    },
+    {
+      "uuid": "4e4234c2-7f28-4849-9967-ee429861e243",
+      "slug": "list-iteration",
+      "name": "List Iteration"
     }
   ],
   "key_features": [

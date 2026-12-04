@@ -1,0 +1,17 @@
+{
+  "authors": [
+    "glennj"
+  ],
+  "files": {
+    "solution": [
+      "tracks-on-tracks-on-tracks.tcl"
+    ],
+    "test": [
+      "tracks-on-tracks-on-tracks.test"
+    ],
+    "exemplar": [
+      ".meta/exemplar.tcl"
+    ]
+  },
+  "blurb": "Learn how to iterate, transform, filter, and generate lists using multi-variable and multi-list foreach, lmap, lfilter, and lseq."
+}

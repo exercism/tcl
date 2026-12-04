@@ -1,0 +1,7 @@
+{
+  "authors": [
+    "glennj"
+  ],
+  "contributors": [],
+  "blurb": "Learn how to iterate, transform, filter, and generate lists using multi-variable and multi-list foreach, lmap, lfilter, and lseq."
+}

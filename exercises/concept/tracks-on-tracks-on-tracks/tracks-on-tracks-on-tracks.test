@@ -1,0 +1,56 @@
+#!/usr/bin/env tclsh
+package require tcltest
+namespace import ::tcltest::*
+source testHelpers.tcl
+
+source "tracks-on-tracks-on-tracks.tcl"
+
+test tracks-on-tracks-on-tracks-1.1 "generateTrackIds for positive count" -body {
+    generateTrackIds 5
+} -returnCodes ok -result {1 2 3 4 5}
+
+test tracks-on-tracks-on-tracks-1.2 "generateTrackIds for count of 1" -body {
+    generateTrackIds 1
+} -returnCodes ok -result {1}
+
+test tracks-on-tracks-on-tracks-1.3 "generateTrackIds for zero or negative count" -body {
+    list [generateTrackIds 0] [generateTrackIds -3]
+} -returnCodes ok -result {{} {}}
+
+test tracks-on-tracks-on-tracks-2.1 "formatTrackTitles converts slugs to title case" -body {
+    formatTrackTitles {tcl python elixir rust}
+} -returnCodes ok -result {Tcl Python Elixir Rust}
+
+test tracks-on-tracks-on-tracks-2.2 "formatTrackTitles handles empty list" -body {
+    formatTrackTitles {}
+} -returnCodes ok -result {}
+
+test tracks-on-tracks-on-tracks-3.1 "filterActiveTracks keeps tracks meeting threshold" -body {
+    filterActiveTracks {tcl python elixir rust} {85 140 120 95} 100
+} -returnCodes ok -result {python elixir}
+
+test tracks-on-tracks-on-tracks-3.2 "filterActiveTracks includes exact threshold" -body {
+    filterActiveTracks {go zig awk} {100 40 100} 100
+} -returnCodes ok -result {go awk}
+
+test tracks-on-tracks-on-tracks-3.3 "filterActiveTracks returns empty when none qualify" -body {
+    filterActiveTracks {awk sed} {20 15} 50
+} -returnCodes ok -result {}
+
+test tracks-on-tracks-on-tracks-4.1 "summarizeTrackPairs formats alternating pairs" -body {
+    summarizeTrackPairs {Tcl 85 Python 140 Elixir 120}
+} -returnCodes ok -result {{Tcl: 85 exercises} {Python: 140 exercises} {Elixir: 120 exercises}}
+
+test tracks-on-tracks-on-tracks-4.2 "summarizeTrackPairs handles empty list" -body {
+    summarizeTrackPairs {}
+} -returnCodes ok -result {}
+
+test tracks-on-tracks-on-tracks-5.1 "pairTracksWithRanks pairs 1-based ranks with tracks" -body {
+    pairTracksWithRanks {Tcl Elixir Python}
+} -returnCodes ok -result {{#1 Tcl} {#2 Elixir} {#3 Python}}
+
+test tracks-on-tracks-on-tracks-5.2 "pairTracksWithRanks handles empty list" -body {
+    pairTracksWithRanks {}
+} -returnCodes ok -result {}
+
+cleanupTests

@@ -1,0 +1,18 @@
+[
+  {
+    "url": "https://www.tcl-lang.org/man/tcl9.0/TclCmd/foreach.html",
+    "description": "Official Tcl 9.0 manual page for foreach, including multi-variable and multi-list iteration."
+  },
+  {
+    "url": "https://www.tcl-lang.org/man/tcl9.0/TclCmd/lmap.html",
+    "description": "Official Tcl 9.0 manual page for lmap, used to transform lists and collect results."
+  },
+  {
+    "url": "https://www.tcl-lang.org/man/tcl9.1/TclCmd/lfilter.html",
+    "description": "Official Tcl 9.1 manual page for lfilter, used to filter list elements by a predicate script."
+  },
+  {
+    "url": "https://www.tcl-lang.org/man/tcl9.0/TclCmd/lseq.html",
+    "description": "Official Tcl 9.0 manual page for lseq, used to generate numeric sequence lists."
+  }
+]
