@@ -62,7 +62,8 @@ hasPlayer [createScoreBoard] "The Best Ever"
 
 ## 6. List players and scores
 
-Implement `listPlayers`, which returns a list of all player names on the board, and `listScores`, which returns a list of all scores on the board.
+Implement `listPlayers`, which takes a `board` and returns a list of all player names on the board.
+Also implement `listScores`, which takes a `board` and returns a list of all scores on the board.
 
 ```tcl
 set board [addPlayer [createScoreBoard] "Ada" 2500]

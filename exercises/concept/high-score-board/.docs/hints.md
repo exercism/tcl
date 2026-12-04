@@ -42,8 +42,8 @@
 
 ## 8. Format the score board
 
-- Start with an empty list (`set lines {}`), then use `dict for` to iterate over `$board`.
-- Inside the loop body, use `lappend` to append `"$player: $score"` to `lines`, then return `$lines`.
+- Start with an empty list, then use `dict for` to iterate over `$board`.
+- Inside the loop body, use `lappend` to add each formatted `"player: score"` string to your list, then return it.
 
 ## 9. Track best scores per game
 
