@@ -1,0 +1,17 @@
+{
+  "authors": [
+    "glennj"
+  ],
+  "files": {
+    "solution": [
+      "booking-up-for-beauty.tcl"
+    ],
+    "test": [
+      "booking-up-for-beauty.test"
+    ],
+    "exemplar": [
+      ".meta/exemplar.tcl"
+    ]
+  },
+  "blurb": "Learn how to parse, format, and shift appointment timestamps and timezones using Tcl's clock command."
+}

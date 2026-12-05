@@ -240,6 +240,19 @@
           "numbers"
         ],
         "status": "wip"
+      },
+      {
+        "slug": "booking-up-for-beauty",
+        "name": "Booking Up for Beauty",
+        "uuid": "c9485847-6c12-45b4-8b12-4a0c4bd83814",
+        "concepts": [
+          "time-and-dates"
+        ],
+        "prerequisites": [
+          "strings",
+          "numbers"
+        ],
+        "status": "wip"
       }
     ],
     "practice": [
