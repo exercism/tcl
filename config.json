@@ -328,6 +328,18 @@
           "procedures"
         ],
         "status": "wip"
+      },
+      {
+        "slug": "need-for-speed",
+        "name": "Need for Speed",
+        "uuid": "978cf9dc-a7f0-4788-a5d9-9d9030de4d90",
+        "concepts": [
+          "tcloo-state-and-encapsulation"
+        ],
+        "prerequisites": [
+          "tcloo-basics"
+        ],
+        "status": "wip"
       }
     ],
     "practice": [
@@ -2168,6 +2180,11 @@
       "uuid": "0c8f3bb6-0ac2-49dc-9c48-8c4b54ce1d03",
       "slug": "tcloo-basics",
       "name": "TclOO Basics"
+    },
+    {
+      "uuid": "d84d3124-e5a5-47f3-9786-05def52db273",
+      "slug": "tcloo-state-and-encapsulation",
+      "name": "TclOO State and Encapsulation"
     }
   ],
   "key_features": [

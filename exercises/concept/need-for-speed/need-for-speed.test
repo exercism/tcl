@@ -1,0 +1,117 @@
+#!/usr/bin/env tclsh
+package require tcltest
+namespace import ::tcltest::*
+source testHelpers.tcl
+
+source "need-for-speed.tcl"
+
+# 1. Define the Car class with class-level instance variables
+
+test need-for-speed-1.1 "new car has driven 0 meters and battery is not drained" -body {
+    set car [Car new 5 2]
+    set result [list [$car distanceDriven] [$car batteryDrained]]
+    $car destroy
+    set result
+} -returnCodes ok -result {0 0}
+
+test need-for-speed-1.2 "driving updates distance and battery" -body {
+    set car [Car new 5 2]
+    $car drive
+    set result [list [$car distanceDriven] [$car batteryDrained]]
+    $car destroy
+    set result
+} -returnCodes ok -result {5 0}
+
+test need-for-speed-1.3 "car stops when battery is drained" -body {
+    set car [Car new 5 60]
+    $car drive
+    set first [list [$car distanceDriven] [$car batteryDrained]]
+    $car drive
+    set second [list [$car distanceDriven] [$car batteryDrained]]
+    $car destroy
+    list $first $second
+} -returnCodes ok -result {{5 1} {5 1}}
+
+# 2. Encapsulate internal helper with unexport
+
+test need-for-speed-2.1 "canDrive is unexported on Car" -body {
+    set exported [info class methods Car]
+    expr {"canDrive" ni $exported}
+} -returnCodes ok -result 1
+
+# 3. Define the RaceTrack class
+
+test need-for-speed-3.1 "car can finish a short race track" -body {
+    set car [Car new 5 2]
+    set track [RaceTrack new 100]
+    set result [$track tryFinishCar $car]
+    $car destroy
+    $track destroy
+    set result
+} -returnCodes ok -result 1
+
+test need-for-speed-3.2 "car cannot finish a track that is too long" -body {
+    set car [Car new 5 10]
+    set track [RaceTrack new 100]
+    set result [$track tryFinishCar $car]
+    $car destroy
+    $track destroy
+    set result
+} -returnCodes ok -result 0
+
+test need-for-speed-3.3 "car can finish when battery drains on the exact finish line" -body {
+    set car [Car new 5 5]
+    set track [RaceTrack new 100]
+    set result [$track tryFinishCar $car]
+    $car destroy
+    $track destroy
+    set result
+} -returnCodes ok -result 1
+
+# 4. Customize a nitro car using oo::objdefine
+
+test need-for-speed-4.1 "nitro car drives at double speed" -body {
+    set nitro [makeNitroCar 5 2]
+    $nitro drive
+    set result [$nitro distanceDriven]
+    $nitro destroy
+    set result
+} -returnCodes ok -result 10
+
+test need-for-speed-4.2 "oo::objdefine on nitro car does not affect regular Car instances" -body {
+    set nitro [makeNitroCar 5 2]
+    set regular [Car new 5 2]
+    $nitro drive
+    $regular drive
+    set result [list [$nitro distanceDriven] [$regular distanceDriven]]
+    $nitro destroy
+    $regular destroy
+    set result
+} -returnCodes ok -result {10 5}
+
+test need-for-speed-4.3 "nitro car can finish a track that a regular car cannot" -body {
+    set nitro [makeNitroCar 5 10]
+    set track [RaceTrack new 100]
+    set result [$track tryFinishCar $nitro]
+    $nitro destroy
+    $track destroy
+    set result
+} -returnCodes ok -result 1
+
+# 5. Handle unknown method calls on Car
+
+test need-for-speed-5.1 "unknown method returns descriptive message" -body {
+    set car [Car new 5 2]
+    set result [$car honk]
+    $car destroy
+    set result
+} -returnCodes ok -result "Unknown command: honk"
+
+test need-for-speed-5.2 "calling unexported canDrive triggers unknown" -body {
+    set car [Car new 5 2]
+    set result [$car canDrive]
+    $car destroy
+    set result
+} -returnCodes ok -result "Unknown command: canDrive"
+
+cleanupTests

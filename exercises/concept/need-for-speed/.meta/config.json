@@ -1,0 +1,17 @@
+{
+  "authors": [
+    "glennj"
+  ],
+  "files": {
+    "solution": [
+      "need-for-speed.tcl"
+    ],
+    "test": [
+      "need-for-speed.test"
+    ],
+    "exemplar": [
+      ".meta/exemplar.tcl"
+    ]
+  },
+  "blurb": "Encapsulate car and race-track state in TclOO and customize per-object behavior with oo::objdefine."
+}

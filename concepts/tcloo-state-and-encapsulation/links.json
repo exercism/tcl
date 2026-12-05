@@ -1,0 +1,14 @@
+[
+  {
+    "url": "https://www.tcl-lang.org/man/tcl9.0/TclCmd/define.html",
+    "description": "Official Tcl 9.0 manual page for oo::define and oo::objdefine, covering variable, export, unexport, and method."
+  },
+  {
+    "url": "https://www.tcl-lang.org/man/tcl9.0/TclCmd/class.html",
+    "description": "Official Tcl 9.0 manual page for oo::class."
+  },
+  {
+    "url": "https://www.tcl-lang.org/man/tcl9.0/TclCmd/object.html",
+    "description": "Official Tcl 9.0 manual page for oo::object, including unknown method dispatch."
+  }
+]
