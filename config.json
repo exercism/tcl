@@ -425,6 +425,19 @@
           "lambdas-and-apply"
         ],
         "status": "wip"
+      },
+      {
+        "slug": "take-a-number",
+        "name": "Take-a-Number",
+        "uuid": "2b244408-77e9-4fb9-bc18-014516a3e93b",
+        "concepts": [
+          "coroutines"
+        ],
+        "prerequisites": [
+          "procedures",
+          "uplevel-and-control-structures"
+        ],
+        "status": "wip"
       }
     ],
     "practice": [
@@ -2305,6 +2318,11 @@
       "uuid": "6f4e1fd2-f739-401d-920a-30ad78743962",
       "slug": "event-loop",
       "name": "Event Loop"
+    },
+    {
+      "uuid": "f979f1ee-3981-4120-8ed6-fc2a20383b66",
+      "slug": "coroutines",
+      "name": "Coroutines"
     }
   ],
   "key_features": [
