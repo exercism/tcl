@@ -175,7 +175,7 @@ This branch teaches Tcl's value-based collections and functional idioms.
 - **Teaches**: `foreach` (multi-variable and multi-list iteration), `lmap`, Tcl 9.1 `lfilter`, and Tcl 9 `lseq`.
 - **Concept Exercise Idea**: *Tracks on Tracks on Tracks* (existing story: `tracks-on-tracks-on-tracks`) -- iterate, transform, filter, and generate track lists using multi-variable/multi-list `foreach`, `lmap`, `lfilter`, and `lseq`.
 
-### 14. `argument-expansion`
+### 14. `argument-expansion` ✅
 
 - **Prerequisites**: `lists`, `quoting-and-substitution`
 - **Teaches**: The `{*}` expansion operator, passing lists as individual arguments, and avoiding `eval` injection/shimmering bugs.

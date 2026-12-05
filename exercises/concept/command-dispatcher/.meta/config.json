@@ -1,0 +1,17 @@
+{
+  "authors": [
+    "glennj"
+  ],
+  "files": {
+    "solution": [
+      "command-dispatcher.tcl"
+    ],
+    "test": [
+      "command-dispatcher.test"
+    ],
+    "exemplar": [
+      ".meta/exemplar.tcl"
+    ]
+  },
+  "blurb": "Forward dynamically assembled argument lists safely using Tcl's {*} expansion operator."
+}
