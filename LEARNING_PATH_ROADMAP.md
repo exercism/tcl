@@ -305,7 +305,7 @@ This branch covers filesystem operations, Tcl's channel abstraction, and subproc
 - **Teaches**: `socket` (client TCP connections and `-server` accept callbacks), `-myaddr`/`-myport`/`-async`, socket `chan configure` options (`-peername`, `-sockname`, `-buffering`, `-blocking`), `chan pending`/`chan copy` over sockets, and event-driven request/response handling.
 - **Concept Exercise Idea**: *KV Store Server* (new story) -- build a local loopback TCP server supporting `GET`/`SET`/`DEL` commands over ephemeral ports.
 
-### `virtual-channels`
+### `virtual-channels` ✅
 
 - **Prerequisites**: `file-io`, `tcloo-basics`
 - **Teaches**: `chan create` (reflected channels with `initialize`, `read`, `write`, `finalize`) and `chan push` (stacked channel transforms).
