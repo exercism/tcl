@@ -1,0 +1,70 @@
+#!/usr/bin/env tclsh
+package require tcltest
+namespace import ::tcltest::*
+source testHelpers.tcl
+
+source "inventory-management.tcl"
+
+# 1. Create an inventory from key-value pairs
+
+test inventory-management-1.1 "create inventory from pairs" -body {
+    lsort -stride 2 [createInventory {cherry 15 apple 10 banana 25}]
+} -returnCodes ok -result {apple 10 banana 25 cherry 15}
+
+test inventory-management-1.2 "create empty inventory" -body {
+    createInventory {}
+} -returnCodes ok -result {}
+
+# 2. Add or update an item in the inventory
+
+test inventory-management-2.1 "add a new item to the inventory" -body {
+    lsort -stride 2 [setItem {apple 10} banana 5]
+} -returnCodes ok -result {apple 10 banana 5}
+
+test inventory-management-2.2 "update an existing item quantity" -body {
+    lsort -stride 2 [setItem {apple 10 banana 5} apple 20]
+} -returnCodes ok -result {apple 20 banana 5}
+
+test inventory-management-2.3 "set an item with spaces in its name" -body {
+    lsort -stride 2 [setItem {} "red apple" 8]
+} -returnCodes ok -result {{red apple} 8}
+
+# 3. Check whether an item exists
+
+test inventory-management-3.1 "hasItem returns 1 when present" -body {
+    hasItem {apple 10 banana 5} banana
+} -returnCodes ok -result 1
+
+test inventory-management-3.2 "hasItem returns 0 when absent" -body {
+    hasItem {apple 10 banana 5} cherry
+} -returnCodes ok -result 0
+
+test inventory-management-3.3 "hasItem returns 0 on empty inventory" -body {
+    hasItem {} apple
+} -returnCodes ok -result 0
+
+# 4. Remove an item from the inventory
+
+test inventory-management-4.1 "remove an existing item" -body {
+    lsort -stride 2 [removeItem {apple 10 banana 5 cherry 15} banana]
+} -returnCodes ok -result {apple 10 cherry 15}
+
+test inventory-management-4.2 "remove an absent item is a no-op" -body {
+    lsort -stride 2 [removeItem {apple 10} pear]
+} -returnCodes ok -result {apple 10}
+
+# 5. List sorted item names and count items
+
+test inventory-management-5.1 "sortedNames returns keys in alphabetical order" -body {
+    sortedNames {cherry 15 apple 10 banana 25}
+} -returnCodes ok -result {apple banana cherry}
+
+test inventory-management-5.2 "sortedNames on empty inventory returns empty list" -body {
+    sortedNames {}
+} -returnCodes ok -result {}
+
+test inventory-management-5.3 "inventorySize returns number of distinct items" -body {
+    list [inventorySize {apple 10 banana 5 cherry 15}] [inventorySize {}]
+} -returnCodes ok -result {3 0}
+
+cleanupTests

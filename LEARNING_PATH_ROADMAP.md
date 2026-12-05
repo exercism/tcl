@@ -187,7 +187,7 @@ This branch teaches Tcl's value-based collections and functional idioms.
 - **Teaches**: `dict create`, `get`, `getwithdefault` (Tcl 9), `set`, `unset`, `incr`, `exists`, `keys`, `values`, `for`, `map`, and nested dictionaries.
 - **Concept Exercise Idea**: *High Score Board* (existing story: `high-score-board`) -- manage player scores and updates using `dict incr`, `dict map`, and `dict getwithdefault`.
 
-### 16. `arrays`
+### 16. `arrays` ✅
 
 - **Prerequisites**: `lists`
 - **Teaches**: Associative arrays (`array set`, `get`, `exists`, `names`), `$arr(key)`, `parray`, the global `env` array, and when to choose `array` (mutable, variable-backed) vs `dict` (pass-by-value).
