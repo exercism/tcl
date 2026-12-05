@@ -239,7 +239,7 @@ This branch focuses on formatted text, binary protocols, dates and times, and pa
 - **Teaches**: Glob patterns (`*`, `?`, `[abc]`, `\`) in `string match`, `lsearch -glob`, `switch -glob`, and `glob`.
 - **Concept Exercise Idea**: *Route Matcher* (new story) — match path and tag patterns efficiently using glob rules without reaching for regex.
 
-### 24. `regular-expressions`
+### 24. `regular-expressions` ✅
 
 - **Prerequisites**: `strings`, `lists`
 - **Teaches**: `regexp`, `regsub`, `-all`, `-inline`, capture groups, non-capturing groups, Advanced Regular Expressions (ARE), and `--`.
