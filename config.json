@@ -303,6 +303,18 @@
           "lists"
         ],
         "status": "wip"
+      },
+      {
+        "slug": "kitchen-calculator",
+        "name": "Kitchen Calculator",
+        "uuid": "50d6d75f-7df2-43d4-a4a4-4980c4680d09",
+        "concepts": [
+          "namespaces"
+        ],
+        "prerequisites": [
+          "variable-scope"
+        ],
+        "status": "wip"
       }
     ],
     "practice": [
