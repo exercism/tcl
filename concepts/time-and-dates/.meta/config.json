@@ -1,0 +1,7 @@
+{
+  "authors": [
+    "glennj"
+  ],
+  "contributors": [],
+  "blurb": "Learn how to read system time, parse and format timestamps, perform calendar arithmetic, and handle timezones with Tcl's clock command."
+}
