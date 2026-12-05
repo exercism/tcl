@@ -474,6 +474,19 @@
           "file-io"
         ],
         "status": "wip"
+      },
+      {
+        "slug": "in-memory-channel",
+        "name": "In-Memory Channel",
+        "uuid": "a8cef25f-2c5d-4be8-a7a2-2e4dae3fca5a",
+        "concepts": [
+          "virtual-channels"
+        ],
+        "prerequisites": [
+          "file-io",
+          "tcloo-basics"
+        ],
+        "status": "wip"
       }
     ],
     "practice": [

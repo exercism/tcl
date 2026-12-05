@@ -1,0 +1,17 @@
+{
+  "authors": [
+    "glennj"
+  ],
+  "files": {
+    "solution": [
+      "in-memory-channel.tcl"
+    ],
+    "test": [
+      "in-memory-channel.test"
+    ],
+    "exemplar": [
+      ".meta/exemplar.tcl"
+    ]
+  },
+  "blurb": "Build a seekable in-memory reflected channel with chan create and a stacked transform with chan push and chan pop."
+}
