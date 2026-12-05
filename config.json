@@ -2252,6 +2252,11 @@
       "uuid": "6d7bd7c7-e336-48ba-8f8a-71346f119b27",
       "slug": "dynamic-evaluation",
       "name": "Dynamic Evaluation"
+    },
+    {
+      "uuid": "e5a97791-15a1-4f90-af5b-d3514d692f57",
+      "slug": "files-and-paths",
+      "name": "Files and Paths"
     }
   ],
   "key_features": [
