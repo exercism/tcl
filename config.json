@@ -315,6 +315,19 @@
           "variable-scope"
         ],
         "status": "wip"
+      },
+      {
+        "slug": "elons-toys",
+        "name": "Elon's Toys",
+        "uuid": "a5ba7a63-0fc2-4d82-8b75-4aed7ed3fb4f",
+        "concepts": [
+          "tcloo-basics"
+        ],
+        "prerequisites": [
+          "namespaces",
+          "procedures"
+        ],
+        "status": "wip"
       }
     ],
     "practice": [
