@@ -450,6 +450,18 @@
           "tcloo-state-and-encapsulation"
         ],
         "status": "wip"
+      },
+      {
+        "slug": "kv-store-server",
+        "name": "KV Store Server",
+        "uuid": "5daab0a2-40d1-4b6e-beec-bdd746eabd60",
+        "concepts": [
+          "network-io"
+        ],
+        "prerequisites": [
+          "event-loop"
+        ],
+        "status": "wip"
       }
     ],
     "practice": [
