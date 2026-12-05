@@ -378,6 +378,19 @@
           "list-iteration"
         ],
         "status": "wip"
+      },
+      {
+        "slug": "safe-macro-expander",
+        "name": "Safe Macro Expander",
+        "uuid": "3e2dda7e-113d-4a47-bc79-a29c369ff354",
+        "concepts": [
+          "dynamic-evaluation"
+        ],
+        "prerequisites": [
+          "argument-expansion",
+          "uplevel-and-control-structures"
+        ],
+        "status": "wip"
       }
     ],
     "practice": [
