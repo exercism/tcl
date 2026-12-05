@@ -1,0 +1,17 @@
+{
+  "authors": [
+    "glennj"
+  ],
+  "files": {
+    "solution": [
+      "debounced-timer.tcl"
+    ],
+    "test": [
+      "debounced-timer.test"
+    ],
+    "exemplar": [
+      ".meta/exemplar.tcl"
+    ]
+  },
+  "blurb": "Learn how to schedule and cancel timers with after, coordinate events with vwait, and read non-blocking channels with chan event."
+}

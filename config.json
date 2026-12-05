@@ -412,6 +412,19 @@
           "error-handling"
         ],
         "status": "wip"
+      },
+      {
+        "slug": "debounced-timer",
+        "name": "Debounced Timer",
+        "uuid": "24397f12-11d5-4931-a8ab-f27cc5abc660",
+        "concepts": [
+          "event-loop"
+        ],
+        "prerequisites": [
+          "file-io",
+          "lambdas-and-apply"
+        ],
+        "status": "wip"
       }
     ],
     "practice": [
