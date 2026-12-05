@@ -299,7 +299,7 @@ This branch covers filesystem operations, Tcl's channel abstraction, and subproc
 - **Teaches**: Tcl's channel abstraction (`stdin`, `stdout`, `stderr`, `open`, `close`), reading/writing (`gets`, `read`, `puts`, `eof`, `flush`), and `chan` (`configure`, `seek`, `tell`, `copy`, `-encoding`, `-translation`, Tcl 9 `-profile`).
 - **Concept Exercise Idea**: *CSV Streamer* (new story) -- stream and transform line-oriented files with explicit encoding and `try`/`finally` cleanup.
 
-### `network-io`
+### `network-io` ✅
 
 - **Prerequisites**: `event-loop`
 - **Teaches**: `socket` (client TCP connections and `-server` accept callbacks), `-myaddr`/`-myport`/`-async`, socket `chan configure` options (`-peername`, `-sockname`, `-buffering`, `-blocking`), `chan pending`/`chan copy` over sockets, and event-driven request/response handling.

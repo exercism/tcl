@@ -1,0 +1,76 @@
+#!/usr/bin/env tclsh
+package require tcltest
+namespace import ::tcltest::*
+source testHelpers.tcl
+
+source "kv-store-server.tcl"
+
+# 1. Start and stop server on ephemeral port
+
+test kv-store-server-1.1 "startServer binds an ephemeral port on 127.0.0.1" -setup {
+    lassign [startServer] srv port
+} -body {
+    list [expr {$port > 0}] [lindex [chan configure $srv -sockname] 0]
+} -cleanup {
+    stopServer $srv
+} -returnCodes ok -result [list 1 "127.0.0.1"]
+
+# 2. Single-command SET, GET, DEL, and error handling
+
+test kv-store-server-2.1 "SET and GET store and retrieve values" -setup {
+    lassign [startServer] srv port
+} -body {
+    set r1 [sendCommand $port "SET lang tcl"]
+    set r2 [sendCommand $port "GET lang"]
+    list $r1 $r2
+} -cleanup {
+    stopServer $srv
+} -returnCodes ok -result [list "OK" "VALUE tcl"]
+
+test kv-store-server-2.2 "GET returns NOT_FOUND for missing keys" -setup {
+    lassign [startServer] srv port
+} -body {
+    sendCommand $port "GET missing"
+} -cleanup {
+    stopServer $srv
+} -returnCodes ok -result "NOT_FOUND"
+
+test kv-store-server-2.3 "DEL removes an existing key and returns NOT_FOUND if absent" -setup {
+    lassign [startServer] srv port
+} -body {
+    sendCommand $port "SET color blue"
+    set d1 [sendCommand $port "DEL color"]
+    set g1 [sendCommand $port "GET color"]
+    set d2 [sendCommand $port "DEL color"]
+    list $d1 $g1 $d2
+} -cleanup {
+    stopServer $srv
+} -returnCodes ok -result [list "DELETED" "NOT_FOUND" "NOT_FOUND"]
+
+test kv-store-server-2.4 "unknown commands return an ERR response" -setup {
+    lassign [startServer] srv port
+} -body {
+    sendCommand $port "PING"
+} -cleanup {
+    stopServer $srv
+} -returnCodes ok -result "ERR unknown command"
+
+# 3. Persistent batch connection
+
+test kv-store-server-3.1 "sendBatch pipelines multiple commands over one connection" -setup {
+    lassign [startServer] srv port
+} -body {
+    sendBatch $port [list "SET a 1" "SET b 2" "GET a" "DEL b" "GET b"]
+} -cleanup {
+    stopServer $srv
+} -returnCodes ok -result [list "OK" "OK" "VALUE 1" "DELETED" "NOT_FOUND"]
+
+test kv-store-server-3.2 "sendBatch returns empty list for empty command list" -setup {
+    lassign [startServer] srv port
+} -body {
+    sendBatch $port [list]
+} -cleanup {
+    stopServer $srv
+} -returnCodes ok -result [list]
+
+cleanupTests

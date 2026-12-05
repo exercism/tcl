@@ -1,0 +1,17 @@
+{
+  "authors": [
+    "glennj"
+  ],
+  "files": {
+    "solution": [
+      "kv-store-server.tcl"
+    ],
+    "test": [
+      "kv-store-server.test"
+    ],
+    "exemplar": [
+      ".meta/exemplar.tcl"
+    ]
+  },
+  "blurb": "Build an event-driven loopback TCP key-value server and client using socket, chan configure, chan event, and vwait."
+}

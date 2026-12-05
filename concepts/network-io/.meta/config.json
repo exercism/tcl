@@ -1,0 +1,7 @@
+{
+  "authors": [
+    "glennj"
+  ],
+  "contributors": [],
+  "blurb": "Build event-driven TCP clients and servers using socket, chan configure, chan pending, chan copy, and chan event."
+}
