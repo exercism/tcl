@@ -307,7 +307,7 @@ This branch covers filesystem operations, Tcl's channel abstraction, and subproc
 - **Teaches**: `file` subcommands (`join`, `split`, `dirname`, `tail`, `exists`, `isdirectory`, `normalize`, `mkdir`, `delete`) and `glob`.
 - **Concept Exercise Idea**: *Directory Indexer* (new story) — walk and normalize cross-platform file paths using `file join` and `glob`.
 
-### 34. `file-io`
+### 34. `file-io` ✅
 
 - **Prerequisites**: `files-and-paths`, `error-handling`
 - **Teaches**: Tcl's channel abstraction (`stdin`, `stdout`, `stderr`, `open`, `close`), reading/writing (`gets`, `read`, `puts`, `eof`, `flush`), and `chan` (`configure`, `seek`, `tell`, `copy`, `-encoding`, `-translation`, Tcl 9 `-profile`).
