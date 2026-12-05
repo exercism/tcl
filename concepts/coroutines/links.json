@@ -1,0 +1,10 @@
+[
+  {
+    "url": "https://www.tcl-lang.org/man/tcl9.0/TclCmd/coroutine.html",
+    "description": "Official Tcl 9.0 manual page for coroutine, yield, and yieldto."
+  },
+  {
+    "url": "https://www.tcl-lang.org/man/tcl9.0/TclCmd/info.html",
+    "description": "Official Tcl 9.0 manual page for info, including info coroutine."
+  }
+]

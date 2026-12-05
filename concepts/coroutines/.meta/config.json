@@ -1,0 +1,7 @@
+{
+  "authors": [
+    "glennj"
+  ],
+  "contributors": [],
+  "blurb": "Create lightweight generators and cooperative state machines using coroutine, yield, yieldto, and info coroutine."
+}

@@ -2305,6 +2305,11 @@
       "uuid": "6f4e1fd2-f739-401d-920a-30ad78743962",
       "slug": "event-loop",
       "name": "Event Loop"
+    },
+    {
+      "uuid": "f979f1ee-3981-4120-8ed6-fc2a20383b66",
+      "slug": "coroutines",
+      "name": "Coroutines"
     }
   ],
   "key_features": [
