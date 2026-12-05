@@ -399,6 +399,19 @@
           "glob-matching"
         ],
         "status": "wip"
+      },
+      {
+        "slug": "csv-streamer",
+        "name": "CSV Streamer",
+        "uuid": "f9effd0e-a66d-49ec-b534-fd21fe8089a5",
+        "concepts": [
+          "file-io"
+        ],
+        "prerequisites": [
+          "files-and-paths",
+          "error-handling"
+        ],
+        "status": "wip"
       }
     ],
     "practice": [
