@@ -1,6 +1,6 @@
 # TclOO State and Encapsulation
 
-In `tcloo-basics`, each method linked to object state by repeating `variable name` inside its body.
+In [TclOO Basics][tcloo-basics], each method linked to object state by repeating `variable name` inside its body.
 TclOO lets you declare instance variables once at the class level, control which methods are public or private, customize classes and individual objects after creation, and intercept unknown method calls.
 
 ## Class-Level Instance Variables (`variable`)
@@ -110,3 +110,5 @@ $e destroy
 ```
 
 The `unknown` method receives the requested `methodName` followed by any arguments in `args`.
+
+[tcloo-basics]: https://exercism.org/tracks/tcl/concepts/tcloo-basics

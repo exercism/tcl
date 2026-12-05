@@ -123,7 +123,7 @@ puts [string insert $word end "X"]
 
 ## Combining Lookup and Splicing
 
-`string first` and `string last` pair naturally with `string range`, `string replace`, and `string insert` for structured text edits (using `if`, covered in `conditionals`, to branch on `-1`):
+`string first` and `string last` pair naturally with `string range`, `string replace`, and `string insert` for structured text edits (using `if`, covered in [Conditionals][conditionals], to branch on `-1`):
 
 ```tcl
 proc swap_extension {filename new_ext} {
@@ -140,3 +140,5 @@ puts [swap_extension "archive.tar.gz" "zip"]
 puts [swap_extension "Makefile" "bak"]
 # => Makefile.bak
 ```
+
+[conditionals]: https://exercism.org/tracks/tcl/concepts/conditionals

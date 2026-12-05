@@ -2,7 +2,7 @@
 
 ## List Iteration
 
-Tcl's `loops` concept introduced single-variable `foreach` for visiting each element of a list.
+Tcl's [Loops][loops] concept introduced single-variable `foreach` for visiting each element of a list.
 Beyond basic `foreach`, Tcl provides multi-variable and multi-list iteration, `lmap` for transforming lists, `lfilter` (Tcl 9.1) for selecting elements, and `lseq` (Tcl 9.0) for generating numeric sequences.
 
 ### Multi-Variable and Multi-List `foreach`
@@ -98,3 +98,5 @@ puts [lseq 10 .. 2 by -2]
 ```
 
 Because `lseq` returns an ordinary Tcl list, you can pass its result directly to `foreach`, `lmap`, or `lfilter`.
+
+[loops]: https://exercism.org/tracks/tcl/concepts/loops

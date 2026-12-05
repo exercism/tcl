@@ -16,13 +16,14 @@ error message ?info? ?code?
 
 ```tcl
 proc require_non_empty {text} {
-    # `eq` compares strings (covered in `string-comparison` later)
     if {$text eq ""} {
         error "input cannot be empty"
     }
     return $text
 }
 ```
+
+In this example, `eq` compares strings, which is covered in the [String Comparison][string-comparison] concept.
 
 When `code` is omitted, Tcl sets `-errorcode` to `NONE`.
 
@@ -127,11 +128,12 @@ try {
 } on ok {result} {
     puts "Result: $result"
 } on error {msg opts} {
-    # `dict get` looks up a key in a dictionary (discussed in `dictionaries` later)
     puts "Failed ([dict get $opts -errorcode]): $msg"
 }
 # => Failed (ARITH DIVZERO {Divide by zero}): divide by zero
 ```
+
+In this example, `dict get` looks up a key in a dictionary, which is covered in the [Dictionaries][dictionaries] concept.
 
 You can share a handler body across multiple clauses using `-` (with `\` continuing the `try` command onto the next line):
 
@@ -150,7 +152,6 @@ The `finally` clause runs after the `try` body and any matching handler, regardl
 
 ```tcl
 proc read_first_line {path} {
-    # `open`, `gets`, and `close` are file I/O commands (discussed in `channels-and-io` later)
     set ch [open $path r]
     try {
         return [gets $ch]
@@ -159,6 +160,8 @@ proc read_first_line {path} {
     }
 }
 ```
+
+In this example, `open`, `gets`, and `close` are file I/O commands covered in the [File I/O][file-io] concept.
 
 Even when the `try` body executes `return`, `finally` runs before the procedure returns to its caller.
 If the `finally` body itself raises an error, that new error replaces the original result or error from `try`.
@@ -209,3 +212,7 @@ Whenever an error occurs, Tcl also updates two global variables:
 
 Inside a procedure, `errorCode` and `errorInfo` are not automatically in scope unless you declare `global errorCode errorInfo` or use `$::errorCode` / `$::errorInfo` (variable scope and `::` namespaces are discussed in later concepts).
 Because global variables are overwritten by any subsequent error, reading `-errorcode` and `-errorinfo` from the `opts` dictionary bound by `try` or `catch` is safer and cleaner.
+
+[file-io]: https://exercism.org/tracks/tcl/concepts/file-io
+[string-comparison]: https://exercism.org/tracks/tcl/concepts/string-comparison
+[dictionaries]: https://exercism.org/tracks/tcl/concepts/dictionaries

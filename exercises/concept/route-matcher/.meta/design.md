@@ -24,4 +24,5 @@ The Concepts this exercise unlocks are:
 
 ## Prerequisites
 
-- `strings`
+- `string-comparison`
+- `lists`

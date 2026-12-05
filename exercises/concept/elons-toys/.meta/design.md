@@ -26,4 +26,3 @@ The Concepts this exercise unlocks are:
 ## Prerequisites
 
 - `namespaces`
-- `procedures`
