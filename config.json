@@ -365,6 +365,19 @@
           "lists"
         ],
         "status": "wip"
+      },
+      {
+        "slug": "pipeline-filter",
+        "name": "Pipeline Filter",
+        "uuid": "967715c7-3984-4892-96a7-b953df858a12",
+        "concepts": [
+          "lambdas-and-apply"
+        ],
+        "prerequisites": [
+          "procedures",
+          "list-iteration"
+        ],
+        "status": "wip"
       }
     ],
     "practice": [
