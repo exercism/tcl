@@ -193,7 +193,7 @@ This branch teaches Tcl's value-based collections and functional idioms.
 - **Teaches**: Associative arrays (`array set`, `get`, `exists`, `names`), `$arr(key)`, `parray`, the global `env` array, and when to choose `array` (mutable, variable-backed) vs `dict` (pass-by-value).
 - **Concept Exercise Idea**: *Inventory Management* (existing story: `inventory-management`) — tally warehouse stock in a mutable array and export sorted summaries via `array get`.
 
-### 17. `lambdas-and-apply`
+### 17. `lambdas-and-apply` ✅
 
 - **Prerequisites**: `procedures`, `list-iteration`
 - **Teaches**: Anonymous functions with `apply`, passing lambdas to `lsort -command`, `lmap`, or `lfilter`, and `tcl::prefix`.

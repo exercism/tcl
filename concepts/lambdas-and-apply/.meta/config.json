@@ -1,0 +1,7 @@
+{
+  "authors": [
+    "glennj"
+  ],
+  "contributors": [],
+  "blurb": "Learn how to write and invoke anonymous functions with apply, pass lambdas to lmap, lfilter, and lsort -command, and match prefixes with tcl::prefix."
+}

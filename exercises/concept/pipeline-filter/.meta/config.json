@@ -1,0 +1,17 @@
+{
+  "authors": [
+    "glennj"
+  ],
+  "files": {
+    "solution": [
+      "pipeline-filter.tcl"
+    ],
+    "test": [
+      "pipeline-filter.test"
+    ],
+    "exemplar": [
+      ".meta/exemplar.tcl"
+    ]
+  },
+  "blurb": "Compose reusable filter, transform, and comparator lambdas using apply, lmap, lfilter, lsort -command, and tcl::prefix."
+}

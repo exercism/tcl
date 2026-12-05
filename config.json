@@ -365,6 +365,19 @@
           "lists"
         ],
         "status": "wip"
+      },
+      {
+        "slug": "pipeline-filter",
+        "name": "Pipeline Filter",
+        "uuid": "967715c7-3984-4892-96a7-b953df858a12",
+        "concepts": [
+          "lambdas-and-apply"
+        ],
+        "prerequisites": [
+          "procedures",
+          "list-iteration"
+        ],
+        "status": "wip"
       }
     ],
     "practice": [
@@ -2220,6 +2233,11 @@
       "uuid": "7033dac8-1887-4f60-a830-8a1054020d24",
       "slug": "arrays",
       "name": "Arrays"
+    },
+    {
+      "uuid": "2a894a1b-2aa9-4ad8-89ad-1a0643e87866",
+      "slug": "lambdas-and-apply",
+      "name": "Lambdas and Apply"
     }
   ],
   "key_features": [
