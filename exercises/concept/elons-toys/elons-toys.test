@@ -1,0 +1,112 @@
+#!/usr/bin/env tclsh
+package require tcltest
+namespace import ::tcltest::*
+source testHelpers.tcl
+
+source "elons-toys.tcl"
+
+# 1. Create a brand-new remote-controlled car
+
+test elons-toys-1.1 "create a car with new and destroy it" -body {
+    set car [RemoteControlCar new]
+    set result [info object isa object $car]
+    $car destroy
+    set result
+} -returnCodes ok -result 1
+
+test elons-toys-1.2 "create a named car with create" -body {
+    RemoteControlCar create racer
+    set result [racer distanceDisplay]
+    racer destroy
+    set result
+} -returnCodes ok -result "Driven 0 meters"
+
+# 2. Display the distance driven
+
+test elons-toys-2.1 "new car has driven 0 meters" -body {
+    set car [RemoteControlCar new]
+    set result [$car distanceDisplay]
+    $car destroy
+    set result
+} -returnCodes ok -result "Driven 0 meters"
+
+# 3. Display the battery percentage
+
+test elons-toys-3.1 "new car has 100% battery" -body {
+    set car [RemoteControlCar new]
+    set result [$car batteryDisplay]
+    $car destroy
+    set result
+} -returnCodes ok -result "Battery at 100%"
+
+# 4. Drive the car
+
+test elons-toys-4.1 "driving once updates distance and battery" -body {
+    set car [RemoteControlCar new]
+    $car drive
+    set result [list [$car distanceDisplay] [$car batteryDisplay]]
+    $car destroy
+    set result
+} -returnCodes ok -result {{Driven 20 meters} {Battery at 99%}}
+
+test elons-toys-4.2 "driving multiple times accumulates distance and drains battery" -body {
+    set car [RemoteControlCar new]
+    for {set i 0} {$i < 5} {incr i} {
+        $car drive
+    }
+    set result [list [$car distanceDisplay] [$car batteryDisplay]]
+    $car destroy
+    set result
+} -returnCodes ok -result {{Driven 100 meters} {Battery at 95%}}
+
+test elons-toys-4.3 "two car instances maintain independent state" -body {
+    set car1 [RemoteControlCar new]
+    set car2 [RemoteControlCar new]
+    $car1 drive
+    $car1 drive
+    $car2 drive
+    set result [list [$car1 distanceDisplay] [$car2 distanceDisplay]]
+    $car1 destroy
+    $car2 destroy
+    set result
+} -returnCodes ok -result {{Driven 40 meters} {Driven 20 meters}}
+
+test elons-toys-4.4 "driving when battery is empty does not move the car" -body {
+    set car [RemoteControlCar new]
+    for {set i 0} {$i < 105} {incr i} {
+        $car drive
+    }
+    set result [list [$car distanceDisplay] [$car batteryDisplay]]
+    $car destroy
+    set result
+} -returnCodes ok -result {{Driven 2000 meters} {Battery empty}}
+
+# 5. Report status and object identity
+
+test elons-toys-5.1 "status combines distance and battery displays" -body {
+    set car [RemoteControlCar new]
+    $car drive
+    set result [$car status]
+    $car destroy
+    set result
+} -returnCodes ok -result "Driven 20 meters; Battery at 99%"
+
+test elons-toys-5.2 "status reports empty battery after draining" -body {
+    set car [RemoteControlCar new]
+    for {set i 0} {$i < 100} {incr i} {
+        $car drive
+    }
+    set result [$car status]
+    $car destroy
+    set result
+} -returnCodes ok -result "Driven 2000 meters; Battery empty"
+
+test elons-toys-5.3 "carName returns the object command name" -body {
+    RemoteControlCar create speedster
+    set name [speedster carName]
+    set same [expr {$name eq "::speedster"}]
+    speedster destroy
+    set same
+} -returnCodes ok -result 1
+
+cleanupTests

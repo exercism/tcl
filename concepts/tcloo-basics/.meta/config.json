@@ -1,0 +1,7 @@
+{
+  "authors": [
+    "glennj"
+  ],
+  "contributors": [],
+  "blurb": "Learn object-oriented programming in Tcl with oo::class create, constructor, destructor, method, my, self, new, and create."
+}

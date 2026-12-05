@@ -1,0 +1,17 @@
+{
+  "authors": [
+    "glennj"
+  ],
+  "files": {
+    "solution": [
+      "elons-toys.tcl"
+    ],
+    "test": [
+      "elons-toys.test"
+    ],
+    "exemplar": [
+      ".meta/exemplar.tcl"
+    ]
+  },
+  "blurb": "Model remote-controlled cars with TclOO classes, constructors, methods, my, and self."
+}

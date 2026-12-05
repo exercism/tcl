@@ -283,7 +283,7 @@ This branch unlocks Tcl's signature stack-frame access, custom control structure
 
 This branch introduces Tcl's built-in object system.
 
-### 30. `tcloo-basics`
+### 30. `tcloo-basics` ✅
 
 - **Prerequisites**: `namespaces`, `procedures`
 - **Teaches**: `oo::class create`, `constructor`, `destructor`, `method`, `my`, `self`, and `new`/`create`.
