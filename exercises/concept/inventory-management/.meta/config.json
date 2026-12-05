@@ -1,0 +1,17 @@
+{
+  "authors": [
+    "glennj"
+  ],
+  "files": {
+    "solution": [
+      "inventory-management.tcl"
+    ],
+    "test": [
+      "inventory-management.test"
+    ],
+    "exemplar": [
+      ".meta/exemplar.tcl"
+    ]
+  },
+  "blurb": "Manage warehouse stock in a mutable Tcl array and export summaries with array get and array names."
+}

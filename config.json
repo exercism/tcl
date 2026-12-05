@@ -353,6 +353,18 @@
           "quoting-and-substitution"
         ],
         "status": "wip"
+      },
+      {
+        "slug": "inventory-management",
+        "name": "Inventory Management",
+        "uuid": "733e80af-d430-4995-a5d0-21626e6634b8",
+        "concepts": [
+          "arrays"
+        ],
+        "prerequisites": [
+          "lists"
+        ],
+        "status": "wip"
       }
     ],
     "practice": [
