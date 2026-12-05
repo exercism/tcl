@@ -1,0 +1,117 @@
+#!/usr/bin/env tclsh
+package require tcltest
+namespace import ::tcltest::*
+source testHelpers.tcl
+
+source "kitchen-calculator.tcl"
+
+proc resetCupSize {} {
+    kitchen setCupSize 240
+}
+
+# 1. Convert units to milliliters
+
+test kitchen-calculator-1.1 "convert cups to milliliters" -body {
+    resetCupSize
+    kitchen toMilliliter cup 2
+} -returnCodes ok -result 480
+
+test kitchen-calculator-1.2 "convert fluid ounces to milliliters" -body {
+    kitchen toMilliliter fluid_ounce 4
+} -returnCodes ok -result 120
+
+test kitchen-calculator-1.3 "convert teaspoons to milliliters" -body {
+    kitchen toMilliliter teaspoon 3
+} -returnCodes ok -result 15
+
+test kitchen-calculator-1.4 "convert tablespoons to milliliters" -body {
+    kitchen toMilliliter tablespoon 2
+} -returnCodes ok -result 30
+
+test kitchen-calculator-1.5 "convert milliliters to milliliters" -body {
+    kitchen toMilliliter milliliter 50
+} -returnCodes ok -result 50
+
+test kitchen-calculator-1.6 "convert fractional amount to milliliters" -body {
+    kitchen toMilliliter cup 0.5
+} -returnCodes ok -result 120.0
+
+test kitchen-calculator-1.7 "convert zero amount to milliliters" -body {
+    kitchen toMilliliter tablespoon 0
+} -returnCodes ok -result 0
+
+# 2. Convert milliliters to units
+
+test kitchen-calculator-2.1 "convert milliliters to cups" -body {
+    resetCupSize
+    kitchen fromMilliliter 480 cup
+} -returnCodes ok -result 2.0
+
+test kitchen-calculator-2.2 "convert milliliters to fluid ounces" -body {
+    kitchen fromMilliliter 100 fluid_ounce
+} -returnCodes ok -result [expr {100 / 30.0}]
+
+test kitchen-calculator-2.3 "convert milliliters to teaspoons" -body {
+    kitchen fromMilliliter 15 teaspoon
+} -returnCodes ok -result 3.0
+
+test kitchen-calculator-2.4 "convert milliliters to tablespoons" -body {
+    kitchen fromMilliliter 45 tablespoon
+} -returnCodes ok -result 3.0
+
+test kitchen-calculator-2.5 "convert milliliters to milliliters" -body {
+    kitchen fromMilliliter 250 milliliter
+} -returnCodes ok -result 250.0
+
+test kitchen-calculator-2.6 "convert zero milliliters to cups" -body {
+    kitchen fromMilliliter 0 cup
+} -returnCodes ok -result 0.0
+
+# 3. Convert between any two units
+
+test kitchen-calculator-3.1 "convert tablespoons to teaspoons" -body {
+    kitchen convert 2 tablespoon teaspoon
+} -returnCodes ok -result 6.0
+
+test kitchen-calculator-3.2 "convert cups to fluid ounces" -body {
+    resetCupSize
+    kitchen convert 1.5 cup fluid_ounce
+} -returnCodes ok -result 12.0
+
+test kitchen-calculator-3.3 "convert teaspoons to tablespoons" -body {
+    kitchen convert 9 teaspoon tablespoon
+} -returnCodes ok -result 3.0
+
+test kitchen-calculator-3.4 "convert fluid ounces to cups" -body {
+    resetCupSize
+    kitchen convert 4 fluid_ounce cup
+} -returnCodes ok -result 0.5
+
+test kitchen-calculator-3.5 "convert unit to itself" -body {
+    kitchen convert 5 tablespoon tablespoon
+} -returnCodes ok -result 5.0
+
+# 4. Configure cup size in the namespace
+
+test kitchen-calculator-4.1 "default cup size is 240 ml" -body {
+    resetCupSize
+    kitchen cupSize
+} -returnCodes ok -result 240
+
+test kitchen-calculator-4.2 "setCupSize updates cup size for conversions" -body {
+    kitchen setCupSize 250
+    list [kitchen cupSize] [kitchen toMilliliter cup 2] [kitchen fromMilliliter 500 cup]
+} -returnCodes ok -result {250 500 2.0}
+
+test kitchen-calculator-4.3 "setCupSize affects convert" -body {
+    kitchen setCupSize 200
+    kitchen convert 3 cup milliliter
+} -returnCodes ok -result 600.0
+
+# 5. Query the namespace identity
+
+test kitchen-calculator-5.1 "namespaceName returns ::kitchen" -body {
+    kitchen namespaceName
+} -returnCodes ok -result "::kitchen"
+
+cleanupTests

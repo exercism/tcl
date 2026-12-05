@@ -1,0 +1,17 @@
+{
+  "authors": [
+    "glennj"
+  ],
+  "files": {
+    "solution": [
+      "kitchen-calculator.tcl"
+    ],
+    "test": [
+      "kitchen-calculator.test"
+    ],
+    "exemplar": [
+      ".meta/exemplar.tcl"
+    ]
+  },
+  "blurb": "Organize kitchen unit conversions inside a namespace and expose a subcommand API via namespace ensemble."
+}

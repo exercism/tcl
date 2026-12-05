@@ -1,0 +1,10 @@
+[
+  {
+    "url": "https://www.tcl-lang.org/man/tcl9.0/TclCmd/namespace.html",
+    "description": "Official Tcl 9.0 manual page for the namespace command, covering eval, export, import, ensemble, path, and current."
+  },
+  {
+    "url": "https://www.tcl-lang.org/man/tcl9.0/TclCmd/variable.html",
+    "description": "Official Tcl 9.0 manual page for the variable command, used to declare and link namespace-scoped variables."
+  }
+]
