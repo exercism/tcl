@@ -474,6 +474,19 @@
           "file-io"
         ],
         "status": "wip"
+      },
+      {
+        "slug": "in-memory-channel",
+        "name": "In-Memory Channel",
+        "uuid": "a8cef25f-2c5d-4be8-a7a2-2e4dae3fca5a",
+        "concepts": [
+          "virtual-channels"
+        ],
+        "prerequisites": [
+          "file-io",
+          "tcloo-basics"
+        ],
+        "status": "wip"
       }
     ],
     "practice": [
@@ -2374,6 +2387,11 @@
       "uuid": "3e3d8a0d-9905-4e92-a9cb-68dacbc673de",
       "slug": "external-processes",
       "name": "External Processes"
+    },
+    {
+      "uuid": "438d5f3a-00bb-49fa-be8f-f1d7fd009cfc",
+      "slug": "virtual-channels",
+      "name": "Virtual Channels"
     }
   ],
   "key_features": [

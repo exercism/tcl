@@ -1,0 +1,14 @@
+[
+  {
+    "url": "https://www.tcl-lang.org/man/tcl9.0/TclCmd/chan.html",
+    "description": "Official Tcl 9.0 manual page for chan create, chan push, and chan pop."
+  },
+  {
+    "url": "https://www.tcl-lang.org/man/tcl9.0/TclCmd/refchan.html",
+    "description": "Official Tcl 9.0 manual page detailing the reflected channel handler protocol."
+  },
+  {
+    "url": "https://www.tcl-lang.org/man/tcl9.0/TclCmd/transchan.html",
+    "description": "Official Tcl 9.0 manual page detailing the stacked channel transform protocol."
+  }
+]
