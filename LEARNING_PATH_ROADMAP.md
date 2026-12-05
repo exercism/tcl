@@ -233,7 +233,7 @@ This branch focuses on formatted text, binary protocols, dates and times, and pa
 - **Teaches**: `clock seconds`, `clock milliseconds`, `clock format`, `clock scan`, `clock add`, and timezone handling.
 - **Concept Exercise Idea**: *Booking Up for Beauty* (existing story: `booking-up-for-beauty`) — parse appointment timestamps, format confirmations, and compute date offsets using `clock`.
 
-### 23. `glob-matching`
+### 23. `glob-matching` ✅
 
 - **Prerequisites**: `strings`
 - **Teaches**: Glob patterns (`*`, `?`, `[abc]`, `\`) in `string match`, `lsearch -glob`, `switch -glob`, and `glob`.

@@ -1,0 +1,7 @@
+{
+  "authors": [
+    "glennj"
+  ],
+  "contributors": [],
+  "blurb": "Match strings, list elements, switch branches, and file paths using Tcl glob patterns."
+}
