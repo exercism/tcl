@@ -227,6 +227,19 @@
           "lists"
         ],
         "status": "wip"
+      },
+      {
+        "slug": "logs-logs-logs",
+        "name": "Logs, Logs, Logs!",
+        "uuid": "699f1df2-9136-4f68-8477-110b04f8a506",
+        "concepts": [
+          "string-formatting"
+        ],
+        "prerequisites": [
+          "strings",
+          "numbers"
+        ],
+        "status": "wip"
       }
     ],
     "practice": [
