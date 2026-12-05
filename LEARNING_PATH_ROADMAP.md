@@ -301,7 +301,7 @@ This branch introduces Tcl's built-in object system.
 
 This branch covers filesystem operations, Tcl's channel abstraction, and subprocesses.
 
-### 33. `files-and-paths`
+### 33. `files-and-paths` ✅
 
 - **Prerequisites**: `glob-matching`
 - **Teaches**: `file` subcommands (`join`, `split`, `dirname`, `tail`, `exists`, `isdirectory`, `normalize`, `mkdir`, `delete`) and `glob`.

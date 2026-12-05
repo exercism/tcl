@@ -1,0 +1,7 @@
+{
+  "authors": [
+    "glennj"
+  ],
+  "contributors": [],
+  "blurb": "Manipulate cross-platform file paths, inspect and manage directories, and match files on disk with file and glob."
+}

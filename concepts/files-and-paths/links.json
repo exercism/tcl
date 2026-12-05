@@ -1,0 +1,10 @@
+[
+  {
+    "url": "https://www.tcl-lang.org/man/tcl9.0/TclCmd/file.html",
+    "description": "Official Tcl 9.0 manual page for the file command and all path and filesystem subcommands."
+  },
+  {
+    "url": "https://www.tcl-lang.org/man/tcl9.0/TclCmd/glob.html",
+    "description": "Official Tcl 9.0 manual page for the glob filename matching command."
+  }
+]
