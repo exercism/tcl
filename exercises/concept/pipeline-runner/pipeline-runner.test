@@ -1,0 +1,59 @@
+#!/usr/bin/env tclsh
+package require tcltest
+namespace import ::tcltest::*
+source testHelpers.tcl
+
+source "pipeline-runner.tcl"
+
+# 1. Run and capture stdout, stderr, and exit code
+
+test pipeline-runner-1.1 "runCapture captures stdout and exit code 0" -body {
+    runCapture {puts "hello world"}
+} -returnCodes ok -result [list 0 "hello world" ""]
+
+test pipeline-runner-1.2 "runCapture captures stderr without failing on exit 0" -body {
+    runCapture {puts "ok"; puts stderr "warning"}
+} -returnCodes ok -result [list 0 "ok" "warning"]
+
+test pipeline-runner-1.3 "runCapture captures non-zero exit code, stdout, and stderr" -body {
+    runCapture {puts "partial"; puts stderr "fatal error"; exit 7}
+} -returnCodes ok -result [list 7 "partial" "fatal error"]
+
+# 2. Stream a command pipeline
+
+test pipeline-runner-2.1 "streamPipeline reads lines from a pipeline channel" -body {
+    streamPipeline {puts "one"; puts "two"; puts "three"}
+} -returnCodes ok -result [list "one" "two" "three"]
+
+test pipeline-runner-2.2 "streamPipeline raises CHILDSTATUS on non-zero exit" -body {
+    streamPipeline {puts "before fail"; exit 4}
+} -returnCodes error -match glob -result "*"
+
+# 3. Inspect CLI argument globals
+
+test pipeline-runner-3.1 "cliSummary returns argv0, argc, and argv" -setup {
+    set savedArgv0 $::argv0
+    set savedArgc $::argc
+    set savedArgv $::argv
+    set ::argv0 "runner.tcl"
+    set ::argc 2
+    set ::argv [list "--verbose" "input.txt"]
+} -body {
+    cliSummary
+} -cleanup {
+    set ::argv0 $savedArgv0
+    set ::argc $savedArgc
+    set ::argv $savedArgv
+} -returnCodes ok -result [list "runner.tcl" 2 [list "--verbose" "input.txt"]]
+
+# 4. Run background processes with tcl::process
+
+test pipeline-runner-4.1 "runBackground waits for processes and returns exit codes in order" -body {
+    runBackground [list {exit 0} {exit 3} {exit 5}]
+} -returnCodes ok -result [list 0 3 5]
+
+test pipeline-runner-4.2 "runBackground returns empty list when given no scripts" -body {
+    runBackground [list]
+} -returnCodes ok -result [list]
+
+cleanupTests

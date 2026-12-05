@@ -1,0 +1,7 @@
+{
+  "authors": [
+    "glennj"
+  ],
+  "contributors": [],
+  "blurb": "Run external commands with exec, stream command pipelines with open, inspect CLI arguments, and manage child PIDs with tcl::process."
+}

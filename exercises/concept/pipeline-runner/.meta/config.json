@@ -1,0 +1,17 @@
+{
+  "authors": [
+    "glennj"
+  ],
+  "files": {
+    "solution": [
+      "pipeline-runner.tcl"
+    ],
+    "test": [
+      "pipeline-runner.test"
+    ],
+    "exemplar": [
+      ".meta/exemplar.tcl"
+    ]
+  },
+  "blurb": "Run external commands with exec, stream command pipelines with open, inspect CLI globals, and manage background PIDs with tcl::process."
+}

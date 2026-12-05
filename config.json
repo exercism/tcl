@@ -462,6 +462,18 @@
           "event-loop"
         ],
         "status": "wip"
+      },
+      {
+        "slug": "pipeline-runner",
+        "name": "Pipeline Runner",
+        "uuid": "dc1bfac7-3622-45de-93b6-b1435c3599f0",
+        "concepts": [
+          "external-processes"
+        ],
+        "prerequisites": [
+          "file-io"
+        ],
+        "status": "wip"
       }
     ],
     "practice": [
@@ -2357,6 +2369,11 @@
       "uuid": "00e6a813-cbea-436b-9adf-c628fdecf55d",
       "slug": "network-io",
       "name": "Network I/O"
+    },
+    {
+      "uuid": "3e3d8a0d-9905-4e92-a9cb-68dacbc673de",
+      "slug": "external-processes",
+      "name": "External Processes"
     }
   ],
   "key_features": [
