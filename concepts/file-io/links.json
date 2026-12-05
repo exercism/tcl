@@ -1,0 +1,26 @@
+[
+  {
+    "url": "https://www.tcl-lang.org/man/tcl9.0/TclCmd/open.html",
+    "description": "Official Tcl 9.0 manual page for opening file and pipeline channels."
+  },
+  {
+    "url": "https://www.tcl-lang.org/man/tcl9.0/TclCmd/chan.html",
+    "description": "Official Tcl 9.0 manual page for the chan command (configure, seek, tell, copy, and Tcl 9 -profile)."
+  },
+  {
+    "url": "https://www.tcl-lang.org/man/tcl9.0/TclCmd/gets.html",
+    "description": "Official Tcl 9.0 manual page for reading lines from a channel with gets."
+  },
+  {
+    "url": "https://www.tcl-lang.org/man/tcl9.0/TclCmd/read.html",
+    "description": "Official Tcl 9.0 manual page for reading characters or bytes from a channel with read."
+  },
+  {
+    "url": "https://www.tcl-lang.org/man/tcl9.0/TclCmd/puts.html",
+    "description": "Official Tcl 9.0 manual page for writing strings to a channel with puts."
+  },
+  {
+    "url": "https://www.tcl-lang.org/man/tcl9.0/TclCmd/close.html",
+    "description": "Official Tcl 9.0 manual page for closing a channel."
+  }
+]

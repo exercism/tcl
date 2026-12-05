@@ -2269,6 +2269,11 @@
       "uuid": "e5a97791-15a1-4f90-af5b-d3514d692f57",
       "slug": "files-and-paths",
       "name": "Files and Paths"
+    },
+    {
+      "uuid": "f815ac30-3e82-4af4-9bc8-517b5f418cc8",
+      "slug": "file-io",
+      "name": "File I/O"
     }
   ],
   "key_features": [

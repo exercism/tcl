@@ -1,0 +1,7 @@
+{
+  "authors": [
+    "glennj"
+  ],
+  "contributors": [],
+  "blurb": "Open, configure, read, write, and safely close file channels using open, close, gets, read, puts, and chan."
+}
