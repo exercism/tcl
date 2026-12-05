@@ -63,6 +63,6 @@ Because `argc`, `argv`, and `argv0` are global variables, access them inside pro
 Tcl 9 introduces the `tcl::process` command to track and reap child processes started with `exec ... &`:
 
 - `tcl::process list`: returns the list of tracked child PIDs.
-- `tcl::process status ?-wait? ?pid ...?`: returns a mapping of PIDs to exit status (`0` on normal exit, or `{pid status}` pairs; with `-wait`, blocks until those PIDs finish).
+- `tcl::process status ?-wait? ?pid ...?`: returns a mapping of PIDs to status entries (`0` on normal exit, or `{1 {child process exited abnormally} {CHILDSTATUS pid code}}` on non-zero exit; with `-wait`, blocks until those PIDs finish).
 - `tcl::process purge ?pid ...?`: removes terminated processes from the tracked list.
-- `tcl::process autopurge ?flag?`: enables or queries automatic cleanup of finished processes.
+- `tcl::process autopurge ?flag?`: enables or queries automatic cleanup of finished processes (enabled by default, so disable it with `tcl::process autopurge 0` or pass all PIDs in a single `tcl::process status -wait {*}$pids` call when inspecting multiple processes).

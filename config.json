@@ -462,6 +462,18 @@
           "event-loop"
         ],
         "status": "wip"
+      },
+      {
+        "slug": "pipeline-runner",
+        "name": "Pipeline Runner",
+        "uuid": "dc1bfac7-3622-45de-93b6-b1435c3599f0",
+        "concepts": [
+          "external-processes"
+        ],
+        "prerequisites": [
+          "file-io"
+        ],
+        "status": "wip"
       }
     ],
     "practice": [
