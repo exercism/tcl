@@ -1,0 +1,18 @@
+[
+  {
+    "url": "https://www.tcl-lang.org/man/tcl9.0/TclCmd/exec.html",
+    "description": "Official Tcl 9.0 manual page for exec, redirections, and switches."
+  },
+  {
+    "url": "https://www.tcl-lang.org/man/tcl9.0/TclCmd/open.html",
+    "description": "Official Tcl 9.0 manual page for open command pipelines."
+  },
+  {
+    "url": "https://www.tcl-lang.org/man/tcl9.0/TclCmd/process.html",
+    "description": "Official Tcl 9.0 manual page for tcl::process."
+  },
+  {
+    "url": "https://www.tcl-lang.org/man/tcl9.0/TclCmd/tclvars.html",
+    "description": "Official Tcl 9.0 manual page for argc, argv, argv0, and errorCode."
+  }
+]

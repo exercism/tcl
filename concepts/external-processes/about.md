@@ -1,0 +1,68 @@
+# External Processes
+
+Tcl integrates external OS processes cleanly into both its string-returning `exec` command and its channel-based `open` abstraction.
+
+## `exec` Redirections and Switches
+
+`exec` executes one or more commands (chained with `|` inside the `exec` arguments) without invoking a system shell, avoiding shell-injection hazards.
+
+Common `exec` switches:
+
+- `-keepnewline`: preserves the single trailing newline on `stdout` that `exec` normally strips.
+- `-ignorestderr`: stops `exec` from raising an error just because the child wrote to `stderr`.
+- `--`: ends switch parsing so subsequent arguments starting with `-` are passed to the child.
+
+Common redirections in `exec` arguments:
+
+- `<< $str`: feeds `$str` as standard input.
+- `< $file`: redirects standard input from `$file`.
+- `> $file` / `>> $file`: redirects/appends standard output to `$file`.
+- `2> $file`: redirects standard error to `$file` without triggering an error on non-empty `stderr`.
+- `2>@1`: merges standard error into standard output.
+- `&`: runs the command in the background and returns its PID (or list of PIDs for a pipeline).
+
+## Exit Status and `errorCode`
+
+If a child process fails, `exec` (or `close` on a pipeline channel) raises an error and populates `$::errorCode` with one of three POSIX codes:
+
+- `{CHILDSTATUS pid code}`: the child exited with non-zero status `code`.
+- `{CHILDKILLED pid sigName msg}`: the child was terminated by signal `sigName`.
+- `{CHILDSUSP pid sigName msg}`: the child was suspended by signal `sigName`.
+
+Because `exec` also raises an error when `stderr` is non-empty (and no `2>` redirection or `-ignorestderr` was given), `$::errorCode` is `{NONE}` in that case while the `stderr` text is in the error message.
+
+## Command Pipelines with `open |...`
+
+Opening a pipeline with `open [list | $cmd $arg1 ...] "r"` (or `"r+"` for bidirectional pipelines) lets you stream large outputs with `gets`, `read`, or `chan event` instead of buffering everything in memory:
+
+```tcl
+set pipe [open [list | [info nameofexecutable] << {puts "alpha"; puts "beta"}] "r"]
+try {
+    while {[gets $pipe line] >= 0} {
+        puts "Got: $line"
+    }
+} finally {
+    close $pipe
+}
+```
+
+Remember that `close $pipe` waits for the child to exit (unless the channel is non-blocking) and raises `CHILDSTATUS` if the child exited with a non-zero status.
+
+## Script Arguments (`argc`, `argv`, `argv0`)
+
+When `tclsh script.tcl foo bar` runs:
+
+- `$::argv0` is `"script.tcl"`.
+- `$::argc` is `2`.
+- `$::argv` is `{foo bar}`.
+
+Because `argc`, `argv`, and `argv0` are global variables, access them inside procedures via `::argc`, `::argv`, and `::argv0` (or `global`).
+
+## Tcl 9 `tcl::process`
+
+Tcl 9 introduces the `tcl::process` command to track and reap child processes started with `exec ... &`:
+
+- `tcl::process list`: returns the list of tracked child PIDs.
+- `tcl::process status ?-wait? ?pid ...?`: returns a mapping of PIDs to exit status (`0` on normal exit, or `{pid status}` pairs; with `-wait`, blocks until those PIDs finish).
+- `tcl::process purge ?pid ...?`: removes terminated processes from the tracked list.
+- `tcl::process autopurge ?flag?`: enables or queries automatic cleanup of finished processes.
