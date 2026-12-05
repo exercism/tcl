@@ -22,7 +22,7 @@
 ## 4. Filter and stream CSV rows
 
 - Read the first line with `if {[gets $in header] >= 0}` before starting the `while {[gets $in line] >= 0}` loop for data rows.
-- Use `string match "${prefix}*" $line` to check whether a row starts with `prefix`.
+- Use `string equal -length [string length $prefix] $prefix $line` to check whether a row starts with `prefix`.
 
 ## 5. Copy a binary stream
 

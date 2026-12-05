@@ -122,6 +122,18 @@ test csv-streamer-4.2 "filterCsvRows handles an empty input file" -setup {
     removeDirectory "csv_filter_empty"
 } -returnCodes ok -result [list 0 ""]
 
+test csv-streamer-4.3 "filterCsvRows writes only the header when no data rows match" -setup {
+    set tmpRoot [makeDirectory "csv_filter_header_only"]
+    set inPath [file join $tmpRoot "in.csv"]
+    set outPath [file join $tmpRoot "out.csv"]
+    writeCsvLines $inPath [list "dept,name" "sales,Bob" "ops,Eve"]
+} -body {
+    set count [filterCsvRows $inPath $outPath "eng,"]
+    list $count [readFileText $outPath]
+} -cleanup {
+    removeDirectory "csv_filter_header_only"
+} -returnCodes ok -result [list 1 "dept,name\n"]
+
 # 5. Copy a binary stream
 
 test csv-streamer-5.1 "copyStream copies raw bytes and returns byte count" -setup {

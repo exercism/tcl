@@ -51,9 +51,9 @@ proc filterCsvRows {inPath outPath prefix} {
             if {[gets $in header] >= 0} {
                 puts $out $header
                 incr written
-                set pattern "${prefix}*"
+                set prefixLen [string length $prefix]
                 while {[gets $in line] >= 0} {
-                    if {[string match $pattern $line]} {
+                    if {[string equal -length $prefixLen $prefix $line]} {
                         puts $out $line
                         incr written
                     }
