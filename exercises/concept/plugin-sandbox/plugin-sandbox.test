@@ -1,0 +1,60 @@
+#!/usr/bin/env tclsh
+package require tcltest
+namespace import ::tcltest::*
+source testHelpers.tcl
+
+source "plugin-sandbox.tcl"
+
+# 1. Sandboxed evaluation
+
+test plugin-sandbox-1.1 "evalSandboxed evaluates safe expressions and returns result" -body {
+    evalSandboxed {set a 6; set b 7; expr {$a * $b}}
+} -returnCodes ok -result 42
+
+test plugin-sandbox-1.2 "evalSandboxed blocks unsafe commands like open and exec" -body {
+    evalSandboxed {open "/etc/passwd" "r"}
+} -returnCodes error -match glob -result "*invalid command name*"
+
+test plugin-sandbox-1.3 "evalSandboxed enforces commandLimit on runaway loops" -body {
+    evalSandboxed {while {1} {incr x}} 50
+} -returnCodes error -match glob -result "*command*limit*"
+
+test plugin-sandbox-1.4 "evalSandboxed cleans up child interpreters after evaluation" -body {
+    set before [interp slaves]
+    evalSandboxed {expr {1 + 1}}
+    catch {evalSandboxed {error "boom"}}
+    set after [interp slaves]
+    expr {$before eq $after}
+} -returnCodes ok -result 1
+
+# 2. Controlled alias API
+
+test plugin-sandbox-2.1 "runPluginWithApi exposes config_get and emit aliases" -body {
+    runPluginWithApi {
+        set host [config_get "host"]
+        set port [config_get "port"]
+        emit "connecting to $host:$port"
+        emit "ready"
+        return "$host:$port"
+    } [list "host" "localhost" "port" 8080]
+} -returnCodes ok -result [list "localhost:8080" [list "connecting to localhost:8080" "ready"]]
+
+test plugin-sandbox-2.2 "config_get raises error for unknown key" -body {
+    runPluginWithApi {config_get "missing"} [list "host" "localhost"]
+} -returnCodes error -result "unknown config key: missing"
+
+# 3. Channel transfer into sandbox
+
+test plugin-sandbox-3.1 "runPluginWithPipe transfers write channel to sandbox and captures output" -body {
+    runPluginWithPipe {
+        puts $out "line one"
+        puts $out "line two"
+        flush $out
+    }
+} -returnCodes ok -result "line one\nline two"
+
+test plugin-sandbox-3.2 "runPluginWithPipe blocks direct open while allowing transferred channel" -body {
+    runPluginWithPipe {open "/tmp/nope" "w"}
+} -returnCodes error -match glob -result "*invalid command name*"
+
+cleanupTests
