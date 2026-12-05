@@ -253,6 +253,18 @@
           "numbers"
         ],
         "status": "wip"
+      },
+      {
+        "slug": "in-place-mutator",
+        "name": "In-Place Mutator",
+        "uuid": "f0cab196-f0b5-42f8-99ba-152a8d4edba8",
+        "concepts": [
+          "variable-scope"
+        ],
+        "prerequisites": [
+          "procedures"
+        ],
+        "status": "wip"
       }
     ],
     "practice": [

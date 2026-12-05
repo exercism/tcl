@@ -1,0 +1,3 @@
+# Introduction
+
+%{concept:variable-scope}
