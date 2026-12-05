@@ -2220,6 +2220,11 @@
       "uuid": "7033dac8-1887-4f60-a830-8a1054020d24",
       "slug": "arrays",
       "name": "Arrays"
+    },
+    {
+      "uuid": "2a894a1b-2aa9-4ad8-89ad-1a0643e87866",
+      "slug": "lambdas-and-apply",
+      "name": "Lambdas and Apply"
     }
   ],
   "key_features": [

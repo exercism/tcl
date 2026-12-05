@@ -1,0 +1,18 @@
+[
+  {
+    "url": "https://www.tcl-lang.org/man/tcl9.0/TclCmd/apply.html",
+    "description": "Official Tcl 9.0 manual page for the apply command and anonymous lambda expressions."
+  },
+  {
+    "url": "https://www.tcl-lang.org/man/tcl9.0/TclCmd/lsort.html",
+    "description": "Official Tcl 9.0 manual page for lsort, including the -command option."
+  },
+  {
+    "url": "https://www.tcl-lang.org/man/tcl9.1/TclCmd/lfilter.html",
+    "description": "Official Tcl 9.1 manual page for lfilter."
+  },
+  {
+    "url": "https://www.tcl-lang.org/man/tcl9.0/TclCmd/prefix.html",
+    "description": "Official Tcl 9.0 manual page for tcl::prefix (match, all, longest)."
+  }
+]
