@@ -358,3 +358,22 @@ This branch covers Tcl's event-driven concurrency, coroutines, and interpreter s
 - **Prerequisites**: `namespaces`, `dynamic-evaluation`
 - **Teaches**: `interp create`, `interp eval`, `interp alias`, `interp share`/`transfer`, and `-safe` interpreters for sandboxing untrusted code.
 - **Concept Exercise Idea**: *Plugin Sandbox* (new story) — execute untrusted expressions inside a `-safe` child interpreter with a controlled `interp alias` API.
+
+## Potential future concepts
+
+- threads
+- sqlite / tdbc
+- incrTcl
+- Tk would be cool, but no
+
+## Cleanup Tasks
+
+After all the concepts/exercises are complete:
+
+- scan the practice exercises to determine which concepts they practice, and populate the practices array for the concept exercises
+    - "practices" exercises should be difficulty 6 or less
+    - keep the practices array size less than 10: only the most relevant should be there
+    - try to keep the duplication to a minimum
+- review the instructions.append.md files to check if they have been superceded by concept documentation.
+- update any docs that say the track does _not_ have a learning path
+- point the tcl tutorial page to the current one.
