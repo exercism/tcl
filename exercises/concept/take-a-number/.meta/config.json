@@ -1,0 +1,17 @@
+{
+  "authors": [
+    "glennj"
+  ],
+  "files": {
+    "solution": [
+      "take-a-number.tcl"
+    ],
+    "test": [
+      "take-a-number.test"
+    ],
+    "exemplar": [
+      ".meta/exemplar.tcl"
+    ]
+  },
+  "blurb": "Build stateful ticket-dispenser coroutines and multi-argument generators using coroutine, yield, yieldto, and info coroutine."
+}

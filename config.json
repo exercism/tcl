@@ -425,6 +425,19 @@
           "lambdas-and-apply"
         ],
         "status": "wip"
+      },
+      {
+        "slug": "take-a-number",
+        "name": "Take-a-Number",
+        "uuid": "2b244408-77e9-4fb9-bc18-014516a3e93b",
+        "concepts": [
+          "coroutines"
+        ],
+        "prerequisites": [
+          "procedures",
+          "uplevel-and-control-structures"
+        ],
+        "status": "wip"
       }
     ],
     "practice": [

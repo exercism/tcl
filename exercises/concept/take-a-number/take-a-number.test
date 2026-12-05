@@ -1,0 +1,83 @@
+#!/usr/bin/env tclsh
+package require tcltest
+namespace import ::tcltest::*
+source testHelpers.tcl
+
+source "take-a-number.tcl"
+
+# 1. Start a ticket-dispenser machine
+
+test take-a-number-1.1 "createMachine returns the coroutine name and starts at 0" -body {
+    set m [createMachine "desk1"]
+    list $m [reportState $m]
+} -cleanup {
+    catch {rename desk1 ""}
+} -returnCodes ok -result [list "desk1" 0]
+
+test take-a-number-1.2 "machine reports its own coroutine name for who" -body {
+    createMachine "deskWho"
+    deskWho "who"
+} -cleanup {
+    catch {rename deskWho ""}
+} -returnCodes ok -result "::deskWho"
+
+test take-a-number-1.3 "machine ignores unknown messages without changing state" -body {
+    createMachine "deskUnknown"
+    takeNumber "deskUnknown"
+    list [deskUnknown "unexpected"] [reportState "deskUnknown"]
+} -cleanup {
+    catch {rename deskUnknown ""}
+} -returnCodes ok -result [list 1 1]
+
+# 2. Report state and dispense tickets
+
+test take-a-number-2.1 "takeNumber increments state sequentially" -body {
+    createMachine "deskSeq"
+    set first [takeNumber "deskSeq"]
+    set second [takeNumber "deskSeq"]
+    set state [reportState "deskSeq"]
+    list $first $second $state
+} -cleanup {
+    catch {rename deskSeq ""}
+} -returnCodes ok -result [list 1 2 2]
+
+test take-a-number-2.2 "multiple machines maintain independent state" -body {
+    createMachine "machineA"
+    createMachine "machineB"
+    takeNumber "machineA"
+    takeNumber "machineA"
+    takeNumber "machineB"
+    list [reportState "machineA"] [reportState "machineB"]
+} -cleanup {
+    catch {rename machineA ""}
+    catch {rename machineB ""}
+} -returnCodes ok -result [list 2 1]
+
+# 3. Stop the machine
+
+test take-a-number-3.1 "stopMachine ends the coroutine and deletes its command" -body {
+    createMachine "deskStop"
+    takeNumber "deskStop"
+    set res [stopMachine "deskStop"]
+    list $res [info commands "deskStop"]
+} -returnCodes ok -result [list "stopped" ""]
+
+test take-a-number-3.2 "calling a stopped machine raises an error" -body {
+    createMachine "deskDone"
+    stopMachine "deskDone"
+    reportState "deskDone"
+} -returnCodes error -match glob -result "*invalid command name*"
+
+# 4. Batch dispenser with yieldto
+
+test take-a-number-4.1 "createBatchDispenser accepts multiple ticket counts per call" -body {
+    createBatchDispenser "batch1"
+    set r1 [batch1 2 3]
+    set r2 [batch1 4]
+    set r3 [batch1]
+    list $r1 $r2 $r3
+} -cleanup {
+    catch {rename batch1 ""}
+} -returnCodes ok -result [list 5 9 9]
+
+cleanupTests
