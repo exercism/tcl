@@ -2340,6 +2340,11 @@
       "uuid": "0a5b1a80-d634-44c6-9ff0-df73c8068b28",
       "slug": "tcloo-inheritance-and-mixins",
       "name": "TclOO Inheritance and Mixins"
+    },
+    {
+      "uuid": "00e6a813-cbea-436b-9adf-c628fdecf55d",
+      "slug": "network-io",
+      "name": "Network I/O"
     }
   ],
   "key_features": [

@@ -1,0 +1,10 @@
+[
+  {
+    "url": "https://www.tcl-lang.org/man/tcl9.0/TclCmd/socket.html",
+    "description": "Official Tcl 9.0 manual page for TCP client and server sockets."
+  },
+  {
+    "url": "https://www.tcl-lang.org/man/tcl9.0/TclCmd/chan.html",
+    "description": "Official Tcl 9.0 manual page for chan configure, chan pending, chan copy, and chan event."
+  }
+]
