@@ -1,0 +1,7 @@
+{
+  "authors": [
+    "glennj"
+  ],
+  "contributors": [],
+  "blurb": "Isolate and sandbox untrusted Tcl code using interp create -safe, interp eval, interp alias, and interp share/transfer."
+}

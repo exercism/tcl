@@ -2392,6 +2392,11 @@
       "uuid": "438d5f3a-00bb-49fa-be8f-f1d7fd009cfc",
       "slug": "virtual-channels",
       "name": "Virtual Channels"
+    },
+    {
+      "uuid": "b1b08100-7caf-4546-8a1a-5432821e2822",
+      "slug": "child-interpreters",
+      "name": "Child Interpreters"
     }
   ],
   "key_features": [
