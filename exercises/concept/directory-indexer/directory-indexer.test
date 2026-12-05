@@ -1,0 +1,122 @@
+#!/usr/bin/env tclsh
+package require tcltest
+namespace import ::tcltest::*
+source testHelpers.tcl
+
+source "directory-indexer.tcl"
+
+# 1. Build a path from components
+
+test directory-indexer-1.1 "buildPath joins three relative segments" -body {
+    buildPath "docs" "guides" "intro.md"
+} -returnCodes ok -result "docs/guides/intro.md"
+
+test directory-indexer-1.2 "buildPath joins an absolute root with subdirectories" -body {
+    buildPath "/var/log" "app" "server.log"
+} -returnCodes ok -result "/var/log/app/server.log"
+
+test directory-indexer-1.3 "buildPath resets earlier segments when a later segment is absolute" -body {
+    buildPath "projects" "/etc" "hosts"
+} -returnCodes ok -result "/etc/hosts"
+
+# 2. Inspect path components
+
+test directory-indexer-2.1 "splitPath splits an absolute path into components" -body {
+    splitPath "/var/log/app/server.log"
+} -returnCodes ok -result [list "/" "var" "log" "app" "server.log"]
+
+test directory-indexer-2.2 "splitPath splits a relative path into components" -body {
+    splitPath "src/lib/helper.tcl"
+} -returnCodes ok -result [list "src" "lib" "helper.tcl"]
+
+test directory-indexer-2.3 "pathLocation returns dirname and tail for a nested path" -body {
+    pathLocation "/var/log/app/server.log"
+} -returnCodes ok -result [list "/var/log/app" "server.log"]
+
+test directory-indexer-2.4 "pathLocation returns dot as dirname for a bare filename" -body {
+    pathLocation "README.md"
+} -returnCodes ok -result [list "." "README.md"]
+
+# 3. Normalize paths
+
+test directory-indexer-3.1 "normalizePath resolves parent directory references" -body {
+    normalizePath "/tmp/workspace/src" "../lib/helper.tcl"
+} -returnCodes ok -result [file normalize "/tmp/workspace/lib/helper.tcl"]
+
+test directory-indexer-3.2 "normalizePath resolves current directory dots" -body {
+    normalizePath "/tmp/workspace" "./notes/./todo.txt"
+} -returnCodes ok -result [file normalize "/tmp/workspace/notes/todo.txt"]
+
+# 4. Prepare and remove a staging directory
+
+test directory-indexer-4.1 "prepareStagingDir creates nested directories and returns 1" -setup {
+    set tmpRoot [makeDirectory "indexer_stage_test"]
+    set nested [file join $tmpRoot "a" "b" "c"]
+} -body {
+    list [prepareStagingDir $nested] [file isdirectory $nested]
+} -cleanup {
+    removeDirectory "indexer_stage_test"
+} -returnCodes ok -result [list 1 1]
+
+test directory-indexer-4.2 "prepareStagingDir succeeds when directory already exists" -setup {
+    set tmpRoot [makeDirectory "indexer_existing_test"]
+} -body {
+    prepareStagingDir $tmpRoot
+} -cleanup {
+    removeDirectory "indexer_existing_test"
+} -returnCodes ok -result 1
+
+test directory-indexer-4.3 "removeStagingDir deletes a non-empty directory tree and returns 0" -setup {
+    set tmpRoot [makeDirectory "indexer_remove_test"]
+    set target [file join $tmpRoot "staging"]
+    file mkdir [file join $target "sub"]
+    makeFile "hello" "note.txt" [file join $target "sub"]
+} -body {
+    list [removeStagingDir $target] [file exists $target]
+} -cleanup {
+    removeDirectory "indexer_remove_test"
+} -returnCodes ok -result [list 0 0]
+
+test directory-indexer-4.4 "removeStagingDir returns 0 when path does not exist" -setup {
+    set tmpRoot [makeDirectory "indexer_missing_test"]
+    set missing [file join $tmpRoot "nonexistent"]
+} -body {
+    removeStagingDir $missing
+} -cleanup {
+    removeDirectory "indexer_missing_test"
+} -returnCodes ok -result 0
+
+# 5. List matching files
+
+test directory-indexer-5.1 "listMatchingFiles returns sorted filenames matching a pattern" -setup {
+    set tmpRoot [makeDirectory "indexer_glob_test"]
+    makeFile "" "zebra.tcl" $tmpRoot
+    makeFile "" "alpha.tcl" $tmpRoot
+    makeFile "" "notes.txt" $tmpRoot
+    makeDirectory "subdir.tcl" $tmpRoot
+} -body {
+    listMatchingFiles $tmpRoot "*.tcl"
+} -cleanup {
+    removeDirectory "indexer_glob_test"
+} -returnCodes ok -result [list "alpha.tcl" "zebra.tcl"]
+
+test directory-indexer-5.2 "listMatchingFiles returns an empty list when nothing matches" -setup {
+    set tmpRoot [makeDirectory "indexer_empty_glob_test"]
+    makeFile "" "readme.md" $tmpRoot
+} -body {
+    listMatchingFiles $tmpRoot "*.tcl"
+} -cleanup {
+    removeDirectory "indexer_empty_glob_test"
+} -returnCodes ok -result [list]
+
+test directory-indexer-5.3 "listMatchingFiles handles patterns starting with a hyphen" -setup {
+    set tmpRoot [makeDirectory "indexer_dash_glob_test"]
+    makeFile "" "-flag.tcl" $tmpRoot
+    makeFile "" "normal.tcl" $tmpRoot
+} -body {
+    listMatchingFiles $tmpRoot "-*.tcl"
+} -cleanup {
+    removeDirectory "indexer_dash_glob_test"
+} -returnCodes ok -result [list "-flag.tcl"]
+
+cleanupTests

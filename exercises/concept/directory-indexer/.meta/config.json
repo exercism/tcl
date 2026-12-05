@@ -1,0 +1,17 @@
+{
+  "authors": [
+    "glennj"
+  ],
+  "files": {
+    "solution": [
+      "directory-indexer.tcl"
+    ],
+    "test": [
+      "directory-indexer.test"
+    ],
+    "exemplar": [
+      ".meta/exemplar.tcl"
+    ]
+  },
+  "blurb": "Learn how to build, split, normalize, and manage cross-platform file paths and match files on disk using file and glob."
+}
