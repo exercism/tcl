@@ -27,5 +27,4 @@ The Concepts this exercise unlocks are:
 
 ## Prerequisites
 
-- `strings`
-- `numbers`
+- `string-formatting`

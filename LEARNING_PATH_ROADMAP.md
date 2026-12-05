@@ -31,12 +31,10 @@ flowchart TD
     procs --> errors["error-handling"]
     errors --> tcltest["testing-with-tcltest"]
 
-    lists --> list_iter["list-iteration"]
-    loops --> list_iter
+    loops --> list_iter["list-iteration"]
     lists --> expansion["argument-expansion"]
-    quoting --> expansion
     lists --> dicts["dictionaries"]
-    lists --> arrays["arrays"]
+    dicts --> arrays["arrays"]
     procs --> lambdas["lambdas-and-apply"]
     list_iter --> lambdas
 
@@ -47,11 +45,10 @@ flowchart TD
     lists --> str_lists
     strings --> formatting["string-formatting"]
     numbers --> formatting
-    strings --> time["time-and-dates"]
-    numbers --> time
-    strings --> glob["glob-matching"]
-    strings --> regex["regular-expressions"]
-    lists --> regex
+    formatting --> time["time-and-dates"]
+    str_cmp --> glob["glob-matching"]
+    lists --> glob
+    glob --> regex["regular-expressions"]
 
     procs --> scope["variable-scope"]
     scope --> uplevel["uplevel-and-control-structures"]
@@ -62,12 +59,10 @@ flowchart TD
     namespaces --> packages["packages-and-modules"]
 
     namespaces --> oo_basics["tcloo-basics"]
-    procs --> oo_basics
     oo_basics --> oo_state["tcloo-state-and-encapsulation"]
     oo_state --> oo_inherit["tcloo-inheritance-and-mixins"]
 
-    strings --> files["files-and-paths"]
-    lists --> files
+    glob --> files["files-and-paths"]
     files --> file_io["file-io"]
     errors --> file_io
     file_io --> vchannels["virtual-channels"]
@@ -76,8 +71,7 @@ flowchart TD
 
     file_io --> event_loop["event-loop"]
     lambdas --> event_loop
-    file_io --> network_io["network-io"]
-    event_loop --> network_io
+    event_loop --> network_io["network-io"]
     procs --> coroutines["coroutines"]
     uplevel --> coroutines
     coroutines --> async_coro["async-coroutines"]
@@ -173,13 +167,13 @@ This branch teaches Tcl's value-based collections and functional idioms.
 
 ### 13. `list-iteration` ✅
 
-- **Prerequisites**: `lists`, `loops`
+- **Prerequisites**: `loops`
 - **Teaches**: `foreach` (multi-variable and multi-list iteration), `lmap`, Tcl 9.1 `lfilter`, and Tcl 9 `lseq`.
 - **Concept Exercise Idea**: *Tracks on Tracks on Tracks* (existing story: `tracks-on-tracks-on-tracks`) -- iterate, transform, filter, and generate track lists using multi-variable/multi-list `foreach`, `lmap`, `lfilter`, and `lseq`.
 
 ### 14. `argument-expansion` ✅
 
-- **Prerequisites**: `lists`, `quoting-and-substitution`
+- **Prerequisites**: `lists`
 - **Teaches**: The `{*}` expansion operator, passing lists as individual arguments, and avoiding `eval` injection/shimmering bugs.
 - **Concept Exercise Idea**: *Command Dispatcher* (new story) — forward dynamically assembled argument lists safely using `{*}`.
 
@@ -191,7 +185,7 @@ This branch teaches Tcl's value-based collections and functional idioms.
 
 ### 16. `arrays` ✅
 
-- **Prerequisites**: `lists`
+- **Prerequisites**: `dictionaries`
 - **Teaches**: Associative arrays (`array set`, `get`, `exists`, `names`), `$arr(key)`, `parray`, the global `env` array, and when to choose `array` (mutable, variable-backed) vs `dict` (pass-by-value).
 - **Concept Exercise Idea**: *Inventory Management* (existing story: `inventory-management`) — tally warehouse stock in a mutable array and export sorted summaries via `array get`.
 
@@ -231,19 +225,19 @@ This branch focuses on formatted text, binary protocols, dates and times, and pa
 
 ### 22. `time-and-dates` ✅
 
-- **Prerequisites**: `strings`, `numbers`
+- **Prerequisites**: `string-formatting`
 - **Teaches**: `clock seconds`, `clock milliseconds`, `clock format`, `clock scan`, `clock add`, and timezone handling.
 - **Concept Exercise Idea**: *Booking Up for Beauty* (existing story: `booking-up-for-beauty`) — parse appointment timestamps, format confirmations, and compute date offsets using `clock`.
 
 ### 23. `glob-matching` ✅
 
-- **Prerequisites**: `strings`
+- **Prerequisites**: `string-comparison`, `lists`
 - **Teaches**: Glob patterns (`*`, `?`, `[abc]`, `\`) in `string match`, `lsearch -glob`, `switch -glob`, and `glob`.
 - **Concept Exercise Idea**: *Route Matcher* (new story) — match path and tag patterns efficiently using glob rules without reaching for regex.
 
 ### 24. `regular-expressions` ✅
 
-- **Prerequisites**: `strings`, `lists`
+- **Prerequisites**: `glob-matching`
 - **Teaches**: `regexp`, `regsub`, `-all`, `-inline`, capture groups, non-capturing groups, Advanced Regular Expressions (ARE), and `--`.
 - **Concept Exercise Idea**: *Parsing Log Files* (existing story: `parsing-log-files`) — validate log prefixes, split lines, and redact tokens using `regexp -all -inline` and `regsub`.
 
@@ -287,7 +281,7 @@ This branch introduces Tcl's built-in object system.
 
 ### 30. `tcloo-basics` ✅
 
-- **Prerequisites**: `namespaces`, `procedures`
+- **Prerequisites**: `namespaces`
 - **Teaches**: `oo::class create`, `constructor`, `destructor`, `method`, `my`, `self`, and `new`/`create`.
 - **Concept Exercise Idea**: *Elon's Toys* (existing story: `elons-toys`) — model remote-controlled cars with constructors, methods, and battery/distance state.
 
@@ -309,7 +303,7 @@ This branch covers filesystem operations, Tcl's channel abstraction, and subproc
 
 ### 33. `files-and-paths`
 
-- **Prerequisites**: `strings`, `lists`
+- **Prerequisites**: `glob-matching`
 - **Teaches**: `file` subcommands (`join`, `split`, `dirname`, `tail`, `exists`, `isdirectory`, `normalize`, `mkdir`, `delete`) and `glob`.
 - **Concept Exercise Idea**: *Directory Indexer* (new story) — walk and normalize cross-platform file paths using `file join` and `glob`.
 
@@ -321,7 +315,7 @@ This branch covers filesystem operations, Tcl's channel abstraction, and subproc
 
 ### 35. `network-io`
 
-- **Prerequisites**: `file-io`, `event-loop`
+- **Prerequisites**: `event-loop`
 - **Teaches**: `socket` (client TCP connections and `-server` accept callbacks), `-myaddr`/`-myport`/`-async`, socket `chan configure` options (`-peername`, `-sockname`, `-buffering`, `-blocking`), `chan pending`/`chan copy` over sockets, and event-driven request/response handling.
 - **Concept Exercise Idea**: *KV Store Server* (new story) -- build a local loopback TCP server supporting `GET`/`SET`/`DEL` commands over ephemeral ports.
 

@@ -26,5 +26,4 @@ The Concepts this exercise unlocks are:
 
 ## Prerequisites
 
-- `strings`
-- `lists`
+- `glob-matching`

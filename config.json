@@ -174,7 +174,6 @@
           "list-iteration"
         ],
         "prerequisites": [
-          "lists",
           "loops"
         ],
         "status": "wip"
@@ -249,8 +248,7 @@
           "time-and-dates"
         ],
         "prerequisites": [
-          "strings",
-          "numbers"
+          "string-formatting"
         ],
         "status": "wip"
       },
@@ -287,7 +285,8 @@
           "glob-matching"
         ],
         "prerequisites": [
-          "strings"
+          "string-comparison",
+          "lists"
         ],
         "status": "wip"
       },
@@ -299,8 +298,7 @@
           "regular-expressions"
         ],
         "prerequisites": [
-          "strings",
-          "lists"
+          "glob-matching"
         ],
         "status": "wip"
       },
@@ -324,8 +322,7 @@
           "tcloo-basics"
         ],
         "prerequisites": [
-          "namespaces",
-          "procedures"
+          "namespaces"
         ],
         "status": "wip"
       },
@@ -349,8 +346,7 @@
           "argument-expansion"
         ],
         "prerequisites": [
-          "lists",
-          "quoting-and-substitution"
+          "lists"
         ],
         "status": "wip"
       },
@@ -362,7 +358,7 @@
           "arrays"
         ],
         "prerequisites": [
-          "lists"
+          "dictionaries"
         ],
         "status": "wip"
       },
