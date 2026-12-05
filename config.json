@@ -378,6 +378,19 @@
           "list-iteration"
         ],
         "status": "wip"
+      },
+      {
+        "slug": "safe-macro-expander",
+        "name": "Safe Macro Expander",
+        "uuid": "3e2dda7e-113d-4a47-bc79-a29c369ff354",
+        "concepts": [
+          "dynamic-evaluation"
+        ],
+        "prerequisites": [
+          "argument-expansion",
+          "uplevel-and-control-structures"
+        ],
+        "status": "wip"
       }
     ],
     "practice": [
@@ -2238,6 +2251,11 @@
       "uuid": "2a894a1b-2aa9-4ad8-89ad-1a0643e87866",
       "slug": "lambdas-and-apply",
       "name": "Lambdas and Apply"
+    },
+    {
+      "uuid": "6d7bd7c7-e336-48ba-8f8a-71346f119b27",
+      "slug": "dynamic-evaluation",
+      "name": "Dynamic Evaluation"
     }
   ],
   "key_features": [

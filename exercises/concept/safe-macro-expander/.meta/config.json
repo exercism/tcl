@@ -1,0 +1,17 @@
+{
+  "authors": [
+    "glennj"
+  ],
+  "files": {
+    "solution": [
+      "safe-macro-expander.tcl"
+    ],
+    "test": [
+      "safe-macro-expander.test"
+    ],
+    "exemplar": [
+      ".meta/exemplar.tcl"
+    ]
+  },
+  "blurb": "Evaluate templates and dynamic commands safely with subst -nocommands, list, eval, and {*}."
+}

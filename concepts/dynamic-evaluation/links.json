@@ -1,0 +1,14 @@
+[
+  {
+    "url": "https://www.tcl-lang.org/man/tcl9.0/TclCmd/subst.html",
+    "description": "Official Tcl 9.0 manual page for the subst command and its -nocommands, -novariables, and -nobackslashes flags."
+  },
+  {
+    "url": "https://www.tcl-lang.org/man/tcl9.0/TclCmd/eval.html",
+    "description": "Official Tcl 9.0 manual page for the eval command."
+  },
+  {
+    "url": "https://www.tcl-lang.org/man/tcl9.0/TclCmd/list.html",
+    "description": "Official Tcl 9.0 manual page for list, used for safe command construction."
+  }
+]
