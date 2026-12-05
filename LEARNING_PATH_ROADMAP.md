@@ -289,7 +289,7 @@ This branch introduces Tcl's built-in object system.
 - **Teaches**: `oo::class create`, `constructor`, `destructor`, `method`, `my`, `self`, and `new`/`create`.
 - **Concept Exercise Idea**: *Elon's Toys* (existing story: `elons-toys`) — model remote-controlled cars with constructors, methods, and battery/distance state.
 
-### 31. `tcloo-state-and-encapsulation`
+### 31. `tcloo-state-and-encapsulation` ✅
 
 - **Prerequisites**: `tcloo-basics`
 - **Teaches**: Instance variables (`variable`), exported vs unexported methods, `oo::define`, `oo::objdefine`, and `unknown` method dispatch.
