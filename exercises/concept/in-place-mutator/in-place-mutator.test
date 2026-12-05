@@ -1,0 +1,97 @@
+#!/usr/bin/env tclsh
+package require tcltest
+namespace import ::tcltest::*
+source testHelpers.tcl
+
+# Uncomment next line to view test durations.
+#configure -verbose {body error usec}
+
+############################################################
+source "in-place-mutator.tcl"
+
+
+# 1. Increment a caller's variable in place
+
+test in-place-mutator-1.1 "increment by default amount of 1" -body {
+    set score 10
+    set result [incrementBy score]
+    set out "$result:$score"
+} -returnCodes ok -result "11:11"
+
+test in-place-mutator-1.2 "increment by explicit positive and negative amounts" -body {
+    set balance 100
+    incrementBy balance 25
+    incrementBy balance -10
+    set balance
+} -returnCodes ok -result 115
+
+
+# 2. Swap two caller variables
+
+test in-place-mutator-2.1 "swap two variables in caller scope" -body {
+    set first "alpha"
+    set second "beta"
+    swapVars first second
+    set out "$first,$second"
+} -returnCodes ok -result "beta,alpha"
+
+test in-place-mutator-2.2 "swap variable with itself leaves value unchanged" -body {
+    set same 42
+    swapVars same same
+    set same
+} -returnCodes ok -result 42
+
+
+# 3. Ensure a default value for a caller variable
+
+test in-place-mutator-3.1 "initialize unset caller variable with default" -body {
+    unset -nocomplain retries
+    set val [ensureDefault retries 3]
+    set out "$val:$retries"
+} -returnCodes ok -result "3:3"
+
+test in-place-mutator-3.2 "preserve existing caller variable value" -body {
+    set retries 7
+    set val [ensureDefault retries 3]
+    set out "$val:$retries"
+} -returnCodes ok -result "7:7"
+
+test in-place-mutator-3.3 "preserve empty string when variable already exists" -body {
+    set label ""
+    set val [ensureDefault label "fallback"]
+    set out "($val):($label)"
+} -returnCodes ok -result "():()"
+
+
+# 4. Update a global counter
+
+test in-place-mutator-4.1 "initialize and increment global callCounter" -body {
+    unset -nocomplain ::callCounter
+    set a [bumpGlobalCounter]
+    set b [bumpGlobalCounter 4]
+    set out "$a:$b:$::callCounter"
+} -returnCodes ok -result "1:5:5"
+
+
+# 5. Check whether a command exists
+
+test in-place-mutator-5.1 "detect built-in and user-defined commands" -body {
+    set hasSet [commandExists "set"]
+    set hasInc [commandExists "incrementBy"]
+    set hasMissing [commandExists "noSuchCommandXYZ"]
+    set out "$hasSet:$hasInc:$hasMissing"
+} -returnCodes ok -result "1:1:0"
+
+
+# 6. Inspect the current call stack depth
+
+test in-place-mutator-6.1 "stack depth increases with nested procedure calls" -body {
+    proc nestedDepth {} {
+        stackDepth
+    }
+    set d1 [stackDepth]
+    set d2 [nestedDepth]
+    expr {$d2 - $d1}
+} -returnCodes ok -result 1
+
+cleanupTests

@@ -249,7 +249,7 @@ This branch focuses on formatted text, binary protocols, dates and times, and pa
 
 This branch unlocks Tcl's signature stack-frame access, custom control structures, and modularization.
 
-### 25. `variable-scope`
+### 25. `variable-scope` ✅
 
 - **Prerequisites**: `procedures`
 - **Teaches**: `global`, `variable`, `upvar` (call-by-reference), and interpreter introspection (`info level`, `info exists`, `info commands`, `info vars`).

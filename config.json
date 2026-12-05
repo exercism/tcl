@@ -253,6 +253,18 @@
           "numbers"
         ],
         "status": "wip"
+      },
+      {
+        "slug": "in-place-mutator",
+        "name": "In-Place Mutator",
+        "uuid": "f0cab196-f0b5-42f8-99ba-152a8d4edba8",
+        "concepts": [
+          "variable-scope"
+        ],
+        "prerequisites": [
+          "procedures"
+        ],
+        "status": "wip"
       }
     ],
     "practice": [
@@ -2063,6 +2075,11 @@
       "uuid": "5e9d70e9-1b19-4279-8125-6fab712b51a9",
       "slug": "time-and-dates",
       "name": "Time and Dates"
+    },
+    {
+      "uuid": "d22d6111-5e43-4abb-b8c5-44a2d3e5b845",
+      "slug": "variable-scope",
+      "name": "Variable Scope"
     }
   ],
   "key_features": [

@@ -1,0 +1,17 @@
+{
+  "authors": [
+    "glennj"
+  ],
+  "files": {
+    "solution": [
+      "in-place-mutator.tcl"
+    ],
+    "test": [
+      "in-place-mutator.test"
+    ],
+    "exemplar": [
+      ".meta/exemplar.tcl"
+    ]
+  },
+  "blurb": "Learn how to mutate caller variables via upvar, access global state with global, and inspect runtime scope with info."
+}
