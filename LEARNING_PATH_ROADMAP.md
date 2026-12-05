@@ -227,7 +227,7 @@ This branch focuses on formatted text, binary protocols, dates and times, and pa
 - **Teaches**: `format` (`%s`, `%d`, `%0.2f`, positional specifiers), `scan`, `binary format`, and `binary scan`.
 - **Concept Exercise Idea**: *Logs, Logs, Logs!* (existing story: `logs-logs-logs`, adapted for `format`/`scan`) — parse structured log records with `scan` and format normalized entries, plus compact binary log headers with `binary format`/`binary scan`.
 
-### 22. `time-and-dates`
+### 22. `time-and-dates` ✅
 
 - **Prerequisites**: `strings`, `numbers`
 - **Teaches**: `clock seconds`, `clock milliseconds`, `clock format`, `clock scan`, `clock add`, and timezone handling.
