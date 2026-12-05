@@ -1,0 +1,7 @@
+{
+  "authors": [
+    "glennj"
+  ],
+  "contributors": [],
+  "blurb": "Learn how to encapsulate state in TclOO with class-level variable declarations, export/unexport, oo::define, oo::objdefine, and unknown method dispatch."
+}
