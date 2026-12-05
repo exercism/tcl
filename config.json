@@ -2185,6 +2185,11 @@
       "uuid": "d84d3124-e5a5-47f3-9786-05def52db273",
       "slug": "tcloo-state-and-encapsulation",
       "name": "TclOO State and Encapsulation"
+    },
+    {
+      "uuid": "e3c100e5-1c2d-4549-b1aa-3ea6ea7d20d0",
+      "slug": "argument-expansion",
+      "name": "Argument Expansion"
     }
   ],
   "key_features": [

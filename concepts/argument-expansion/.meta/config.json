@@ -1,0 +1,7 @@
+{
+  "authors": [
+    "glennj"
+  ],
+  "contributors": [],
+  "blurb": "Learn how to expand lists into individual command arguments safely using Tcl's {*} operator."
+}
