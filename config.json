@@ -278,6 +278,18 @@
           "error-handling"
         ],
         "status": "wip"
+      },
+      {
+        "slug": "route-matcher",
+        "name": "Route Matcher",
+        "uuid": "c135a527-cf44-411d-b7ef-9176bc89d84a",
+        "concepts": [
+          "glob-matching"
+        ],
+        "prerequisites": [
+          "strings"
+        ],
+        "status": "wip"
       }
     ],
     "practice": [
