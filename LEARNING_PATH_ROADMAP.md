@@ -311,7 +311,7 @@ This branch covers filesystem operations, Tcl's channel abstraction, and subproc
 - **Teaches**: `chan create` (reflected channels with `initialize`, `read`, `write`, `finalize`) and `chan push` (stacked channel transforms).
 - **Concept Exercise Idea**: *In-Memory Channel* (new story) — implement a reflected channel handler that behaves like a standard Tcl I/O channel for testing.
 
-### `external-processes`
+### `external-processes` ✅
 
 - **Prerequisites**: `file-io`
 - **Teaches**: `exec`, `open |...` command pipelines, CLI arguments (`argc`, `argv`, `argv0`), Tcl 9 `tcl::process`, exit status checking, and stderr handling.
