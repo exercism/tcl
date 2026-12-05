@@ -328,6 +328,18 @@
           "procedures"
         ],
         "status": "wip"
+      },
+      {
+        "slug": "need-for-speed",
+        "name": "Need for Speed",
+        "uuid": "978cf9dc-a7f0-4788-a5d9-9d9030de4d90",
+        "concepts": [
+          "tcloo-state-and-encapsulation"
+        ],
+        "prerequisites": [
+          "tcloo-basics"
+        ],
+        "status": "wip"
       }
     ],
     "practice": [
