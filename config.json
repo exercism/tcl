@@ -290,6 +290,19 @@
           "strings"
         ],
         "status": "wip"
+      },
+      {
+        "slug": "parsing-log-files",
+        "name": "Parsing Log Files",
+        "uuid": "d8d455f2-3cb6-4996-b151-21acf79adbef",
+        "concepts": [
+          "regular-expressions"
+        ],
+        "prerequisites": [
+          "strings",
+          "lists"
+        ],
+        "status": "wip"
       }
     ],
     "practice": [

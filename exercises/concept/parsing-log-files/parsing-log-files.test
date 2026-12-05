@@ -1,0 +1,127 @@
+#!/usr/bin/env tclsh
+package require tcltest
+namespace import ::tcltest::*
+source testHelpers.tcl
+
+source "parsing-log-files.tcl"
+
+# 1. Check whether a log line is valid
+
+test parsing-log-files-1.1 "valid TRC line" -body {
+    isValidLine {[TRC] Tracing execution}
+} -returnCodes ok -result 1
+
+test parsing-log-files-1.2 "valid DBG line" -body {
+    isValidLine {[DBG] Debug variable x=42}
+} -returnCodes ok -result 1
+
+test parsing-log-files-1.3 "valid INF line" -body {
+    isValidLine {[INF] Server started}
+} -returnCodes ok -result 1
+
+test parsing-log-files-1.4 "valid WRN line" -body {
+    isValidLine {[WRN] Low disk space}
+} -returnCodes ok -result 1
+
+test parsing-log-files-1.5 "valid ERR line" -body {
+    isValidLine {[ERR] A problem occurred.}
+} -returnCodes ok -result 1
+
+test parsing-log-files-1.6 "valid FTL line" -body {
+    isValidLine {[FTL] Fatal crash}
+} -returnCodes ok -result 1
+
+test parsing-log-files-1.7 "invalid prefix" -body {
+    isValidLine {INFO: Starting up.}
+} -returnCodes ok -result 0
+
+test parsing-log-files-1.8 "valid tag not at start of line" -body {
+    isValidLine {Some text [ERR] occurred}
+} -returnCodes ok -result 0
+
+test parsing-log-files-1.9 "empty line is invalid" -body {
+    isValidLine ""
+} -returnCodes ok -result 0
+
+# 2. Split a log line on custom separators
+
+test parsing-log-files-2.1 "split on mixed separators" -body {
+    splitLogLine {section1<*>section2<~~~>section3}
+} -returnCodes ok -result {section1 section2 section3}
+
+test parsing-log-files-2.2 "split on empty angle brackets" -body {
+    splitLogLine {part1<>part2<--*==>part3}
+} -returnCodes ok -result {part1 part2 part3}
+
+test parsing-log-files-2.3 "line with no separator" -body {
+    splitLogLine {plain log line}
+} -returnCodes ok -result {{plain log line}}
+
+test parsing-log-files-2.4 "non-matching characters inside angle brackets" -body {
+    splitLogLine {a<abc>b}
+} -returnCodes ok -result {a<abc>b}
+
+test parsing-log-files-2.5 "empty string returns empty list" -body {
+    splitLogLine ""
+} -returnCodes ok -result {}
+
+# 3. Count lines with quoted passwords
+
+test parsing-log-files-3.1 "count quoted passwords case-insensitively" -body {
+    countQuotedPasswords {
+        {[INF] "passWord" field is required}
+        {[ERR] Missing password field}
+    }
+} -returnCodes ok -result 1
+
+test parsing-log-files-3.2 "quoted password with surrounding text" -body {
+    countQuotedPasswords {
+        {[INF] User entered "the PASSWORD is wrong"}
+        {[WRN] "password" must not be empty}
+        {[DBG] Unquoted password=123}
+    }
+} -returnCodes ok -result 2
+
+test parsing-log-files-3.3 "multiple quoted passwords on one line count once" -body {
+    countQuotedPasswords {
+        {[ERR] "password" and "PASSWORD"}
+    }
+} -returnCodes ok -result 1
+
+test parsing-log-files-3.4 "empty list returns zero" -body {
+    countQuotedPasswords {}
+} -returnCodes ok -result 0
+
+# 4. Remove end-of-line markers
+
+test parsing-log-files-4.1 "remove multiple end-of-line markers" -body {
+    removeEndOfLineText {end-of-line42 Warning: low disk end-of-line7}
+} -returnCodes ok -result { Warning: low disk }
+
+test parsing-log-files-4.2 "line without markers is unchanged" -body {
+    removeEndOfLineText {[INF] Normal log line}
+} -returnCodes ok -result {[INF] Normal log line}
+
+test parsing-log-files-4.3 "end-of-line without digits is not removed" -body {
+    removeEndOfLineText {reached end-of-line marker}
+} -returnCodes ok -result {reached end-of-line marker}
+
+# 5. Tag lines with user names
+
+test parsing-log-files-5.1 "tag line with user name" -body {
+    tagWithUserName {[WRN] User Alice logged in}
+} -returnCodes ok -result {[USR] Alice [WRN] User Alice logged in}
+
+test parsing-log-files-5.2 "tag line with multiple spaces after User" -body {
+    tagWithUserName "\[ERR\] User\t  Bob_42 failed auth"
+} -returnCodes ok -result "\[USR\] Bob_42 \[ERR\] User\t  Bob_42 failed auth"
+
+test parsing-log-files-5.3 "line without user mention is unchanged" -body {
+    tagWithUserName {[INF] System started}
+} -returnCodes ok -result {[INF] System started}
+
+test parsing-log-files-5.4 "SuperUser is not treated as User" -body {
+    tagWithUserName {[INF] SuperUser Charlie logged in}
+} -returnCodes ok -result {[INF] SuperUser Charlie logged in}
+
+cleanupTests
