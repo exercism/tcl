@@ -1,0 +1,99 @@
+#!/usr/bin/env tclsh
+package require tcltest
+namespace import ::tcltest::*
+source testHelpers.tcl
+
+source "middleware-chain.tcl"
+
+# 1. Abstract base and concrete service
+
+test middleware-chain-1.1 "BaseService cannot be instantiated directly" -body {
+    BaseService new "raw"
+} -returnCodes error -match glob -result "*"
+
+test middleware-chain-1.2 "EchoService inherits name and handles payloads" -setup {
+    set svc [EchoService new "echo"]
+} -body {
+    list [$svc name] [$svc handle "ping"]
+} -cleanup {
+    $svc destroy
+} -returnCodes ok -result [list "echo" "echo:ping"]
+
+# 2. Validation mixin
+
+test middleware-chain-2.1 "ValidateMixin trims whitespace and forwards to next" -setup {
+    set svc [EchoService new "api"]
+    oo::objdefine $svc mixin ValidateMixin
+} -body {
+    $svc handle "  hello  "
+} -cleanup {
+    $svc destroy
+} -returnCodes ok -result "api:hello"
+
+test middleware-chain-2.2 "ValidateMixin rejects empty or whitespace-only payloads" -setup {
+    set svc [EchoService new "api"]
+    oo::objdefine $svc mixin ValidateMixin
+} -body {
+    $svc handle "   "
+} -cleanup {
+    $svc destroy
+} -returnCodes error -result "empty payload"
+
+# 3. Logging mixin and composed middleware chain
+
+test middleware-chain-3.1 "LogMixin records handled payloads and returns empty list initially" -setup {
+    set svc [EchoService new "worker"]
+    oo::objdefine $svc mixin LogMixin
+} -body {
+    set initial [$svc logs]
+    $svc handle "job-1"
+    $svc handle "job-2"
+    list $initial [$svc logs]
+} -cleanup {
+    $svc destroy
+} -returnCodes ok -result [list [list] [list "job-1" "job-2"]]
+
+test middleware-chain-3.2 "ValidateMixin and LogMixin compose via next" -setup {
+    set svc [EchoService new "pipe"]
+    oo::objdefine $svc mixin ValidateMixin LogMixin
+} -body {
+    set out [$svc handle "  data  "]
+    list $out [$svc logs]
+} -cleanup {
+    $svc destroy
+} -returnCodes ok -result [list "pipe:data" [list "data"]]
+
+test middleware-chain-3.3 "LogMixin does not record failed calls when ValidateMixin errors" -setup {
+    set svc [EchoService new "pipe"]
+    oo::objdefine $svc mixin ValidateMixin LogMixin
+} -body {
+    catch {$svc handle "  "}
+    $svc logs
+} -cleanup {
+    $svc destroy
+} -returnCodes ok -result [list]
+
+# 4. AuditedService with filter
+
+test middleware-chain-4.1 "AuditedService counts handle calls via filter without counting other methods" -setup {
+    set svc [AuditedService new "audit"]
+} -body {
+    $svc name
+    $svc handle "a"
+    $svc handle "b"
+    $svc handleCount
+} -cleanup {
+    $svc destroy
+} -returnCodes ok -result 2
+
+# 5. ServiceRegistry singleton
+
+test middleware-chain-5.1 "ServiceRegistry always returns the same singleton instance" -body {
+    set r1 [ServiceRegistry new]
+    set r2 [ServiceRegistry new]
+    $r1 register "echo"
+    $r2 register "audit"
+    list [expr {$r1 eq $r2}] [$r1 services]
+} -returnCodes ok -result [list 1 [list "echo" "audit"]]
+
+cleanupTests

@@ -1,0 +1,17 @@
+{
+  "authors": [
+    "glennj"
+  ],
+  "files": {
+    "solution": [
+      "middleware-chain.tcl"
+    ],
+    "test": [
+      "middleware-chain.test"
+    ],
+    "exemplar": [
+      ".meta/exemplar.tcl"
+    ]
+  },
+  "blurb": "Compose TclOO services using superclass inheritance, next delegation, mixins, filters, oo::abstract, and oo::singleton."
+}

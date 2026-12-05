@@ -277,7 +277,7 @@ This branch introduces Tcl's built-in object system.
 - **Teaches**: Instance variables (`variable`), exported vs unexported methods, `oo::define`, `oo::objdefine`, and `unknown` method dispatch.
 - **Concept Exercise Idea**: *Need for Speed* (existing story: `need-for-speed`) — encapsulate car and race-track state and customize per-object behavior with `oo::objdefine`.
 
-### `tcloo-inheritance-and-mixins`
+### `tcloo-inheritance-and-mixins` ✅
 
 - **Prerequisites**: `tcloo-state-and-encapsulation`
 - **Teaches**: `superclass`, `next`, `mixin`, `filter`, and Tcl 9 `oo::singleton` / `oo::abstract`.
@@ -366,6 +366,7 @@ This branch covers Tcl's event-driven concurrency, coroutines, and interpreter s
 
 After all the concepts/exercises are complete:
 
+- compare the concepts with the tcl tutorial and other online sources to check for completeness
 - scan the practice exercises to determine which concepts they practice, and populate the practices array for the concept exercises
     - "practices" exercises should be difficulty 6 or less
     - keep the practices array size less than 10: only the most relevant should be there
