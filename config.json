@@ -2374,6 +2374,11 @@
       "uuid": "3e3d8a0d-9905-4e92-a9cb-68dacbc673de",
       "slug": "external-processes",
       "name": "External Processes"
+    },
+    {
+      "uuid": "438d5f3a-00bb-49fa-be8f-f1d7fd009cfc",
+      "slug": "virtual-channels",
+      "name": "Virtual Channels"
     }
   ],
   "key_features": [

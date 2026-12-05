@@ -1,0 +1,7 @@
+{
+  "authors": [
+    "glennj"
+  ],
+  "contributors": [],
+  "blurb": "Implement custom in-memory channels with chan create and stacked channel transforms with chan push and chan pop."
+}
