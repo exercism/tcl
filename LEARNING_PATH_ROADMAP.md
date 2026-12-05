@@ -327,7 +327,7 @@ This branch covers Tcl's event-driven concurrency, coroutines, and interpreter s
 - **Teaches**: `after` (milliseconds, `idle`, `cancel`), `vwait`, `chan event` (`readable`/`writable` on channels), and non-blocking I/O (`-blocking 0`, `chan blocked`).
 - **Concept Exercise Idea**: *Debounced Timer* (new story) — schedule, cancel, and coordinate timed callbacks using `after` and `vwait`.
 
-### `coroutines`
+### `coroutines` ✅
 
 - **Prerequisites**: `procedures`, `uplevel-and-control-structures`
 - **Teaches**: `coroutine`, `yield`, `yieldto`, `info coroutine`, generators, and cooperative state machines.
