@@ -2027,6 +2027,11 @@
       "uuid": "1ccff14b-5cda-4ea9-bbba-a854a79a86bc",
       "slug": "strings-and-lists",
       "name": "Strings and Lists"
+    },
+    {
+      "uuid": "6ed00e4c-7093-4b41-8996-8dd82135fee1",
+      "slug": "string-formatting",
+      "name": "String Formatting"
     }
   ],
   "key_features": [

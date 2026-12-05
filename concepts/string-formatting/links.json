@@ -1,0 +1,14 @@
+[
+  {
+    "url": "https://www.tcl-lang.org/man/tcl9.0/TclCmd/format.html",
+    "description": "Official Tcl 9.0 manual page for the format command, covering conversion specifiers, flags, width, precision, and positional arguments."
+  },
+  {
+    "url": "https://www.tcl-lang.org/man/tcl9.0/TclCmd/scan.html",
+    "description": "Official Tcl 9.0 manual page for the scan command, covering text parsing specifiers, scansets, and assignment suppression."
+  },
+  {
+    "url": "https://www.tcl-lang.org/man/tcl9.0/TclCmd/binary.html",
+    "description": "Official Tcl 9.0 manual page for binary format and binary scan, covering byte-order specifiers, counts, and cursor movement."
+  }
+]
