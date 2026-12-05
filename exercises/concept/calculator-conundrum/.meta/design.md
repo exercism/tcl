@@ -16,7 +16,7 @@ The goal of this exercise is to teach structured error handling in Tcl: signalin
 - Low-level `catch` usage and `::errorCode`/`::errorInfo` globals (covered in `about.md`).
 - Re-throwing errors with `return -options`.
 - Inspecting `-errorcode` via `dict get` (`dictionaries` is on a separate branch).
-- File channel cleanup (`channels-and-io` is downstream).
+- File channel cleanup (`file-io` is downstream).
 
 ## Concepts
 

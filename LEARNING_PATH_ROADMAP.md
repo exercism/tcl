@@ -68,14 +68,16 @@ flowchart TD
 
     strings --> files["files-and-paths"]
     lists --> files
-    files --> channels["channels-and-io"]
-    errors --> channels
-    channels --> vchannels["virtual-channels"]
+    files --> file_io["file-io"]
+    errors --> file_io
+    file_io --> vchannels["virtual-channels"]
     oo_basics --> vchannels
-    channels --> processes["external-processes"]
+    file_io --> processes["external-processes"]
 
-    channels --> event_loop["event-loop"]
+    file_io --> event_loop["event-loop"]
     lambdas --> event_loop
+    file_io --> network_io["network-io"]
+    event_loop --> network_io
     procs --> coroutines["coroutines"]
     uplevel --> coroutines
     coroutines --> async_coro["async-coroutines"]
@@ -311,21 +313,27 @@ This branch covers filesystem operations, Tcl's channel abstraction, and subproc
 - **Teaches**: `file` subcommands (`join`, `split`, `dirname`, `tail`, `exists`, `isdirectory`, `normalize`, `mkdir`, `delete`) and `glob`.
 - **Concept Exercise Idea**: *Directory Indexer* (new story) — walk and normalize cross-platform file paths using `file join` and `glob`.
 
-### 34. `channels-and-io`
+### 34. `file-io`
 
 - **Prerequisites**: `files-and-paths`, `error-handling`
-- **Teaches**: `open`, `socket` (client and `-server` TCP channels), `close`, `gets`, `read`, `puts`, `eof`, and `chan` (`configure`, `copy`, `seek`, `tell`, `-encoding`, Tcl 9 `-profile`).
-- **Concept Exercise Idea**: *CSV Streamer* (new story) — stream and transform line-oriented files with explicit encoding and `try`/`finally` cleanup.
+- **Teaches**: Tcl's channel abstraction (`stdin`, `stdout`, `stderr`, `open`, `close`), reading/writing (`gets`, `read`, `puts`, `eof`, `flush`), and `chan` (`configure`, `seek`, `tell`, `copy`, `-encoding`, `-translation`, Tcl 9 `-profile`).
+- **Concept Exercise Idea**: *CSV Streamer* (new story) -- stream and transform line-oriented files with explicit encoding and `try`/`finally` cleanup.
 
-### 35. `virtual-channels`
+### 35. `network-io`
 
-- **Prerequisites**: `channels-and-io`, `tcloo-basics`
+- **Prerequisites**: `file-io`, `event-loop`
+- **Teaches**: `socket` (client TCP connections and `-server` accept callbacks), `-myaddr`/`-myport`/`-async`, socket `chan configure` options (`-peername`, `-sockname`, `-buffering`, `-blocking`), `chan pending`/`chan copy` over sockets, and event-driven request/response handling.
+- **Concept Exercise Idea**: *KV Store Server* (new story) -- build a local loopback TCP server supporting `GET`/`SET`/`DEL` commands over ephemeral ports.
+
+### 36. `virtual-channels`
+
+- **Prerequisites**: `file-io`, `tcloo-basics`
 - **Teaches**: `chan create` (reflected channels with `initialize`, `read`, `write`, `finalize`) and `chan push` (stacked channel transforms).
 - **Concept Exercise Idea**: *In-Memory Channel* (new story) — implement a reflected channel handler that behaves like a standard Tcl I/O channel for testing.
 
-### 36. `external-processes`
+### 37. `external-processes`
 
-- **Prerequisites**: `channels-and-io`
+- **Prerequisites**: `file-io`
 - **Teaches**: `exec`, `open |...` command pipelines, CLI arguments (`argc`, `argv`, `argv0`), Tcl 9 `tcl::process`, exit status checking, and stderr handling.
 - **Concept Exercise Idea**: *Pipeline Runner* (new story) — invoke external commands, capture stdout/stderr separately, and inspect exit codes cleanly.
 
@@ -333,25 +341,25 @@ This branch covers filesystem operations, Tcl's channel abstraction, and subproc
 
 This branch covers Tcl's event-driven concurrency, coroutines, and interpreter sandboxing.
 
-### 37. `event-loop`
+### 38. `event-loop`
 
-- **Prerequisites**: `channels-and-io`, `lambdas-and-apply`
-- **Teaches**: `after` (milliseconds, `idle`, `cancel`), `vwait`, `chan event` (`readable`/`writable` on files and `socket` channels), and non-blocking I/O (`-blocking 0`).
+- **Prerequisites**: `file-io`, `lambdas-and-apply`
+- **Teaches**: `after` (milliseconds, `idle`, `cancel`), `vwait`, `chan event` (`readable`/`writable` on channels), and non-blocking I/O (`-blocking 0`, `chan blocked`).
 - **Concept Exercise Idea**: *Debounced Timer* (new story) — schedule, cancel, and coordinate timed callbacks using `after` and `vwait`.
 
-### 38. `coroutines`
+### 39. `coroutines`
 
 - **Prerequisites**: `procedures`, `uplevel-and-control-structures`
 - **Teaches**: `coroutine`, `yield`, `yieldto`, `info coroutine`, generators, and cooperative state machines.
 - **Concept Exercise Idea**: *Take-a-Number* (existing story: `take-a-number`, adapted for coroutines) — build a stateful ticket-dispenser machine using `coroutine` and `yield`.
 
-### 39. `async-coroutines`
+### 40. `async-coroutines`
 
 - **Prerequisites**: `coroutines`, `event-loop`
 - **Teaches**: Combining `coroutine` with `after` and `chan event` to write sequential-looking asynchronous I/O without callback pyramids.
 - **Concept Exercise Idea**: *Async Poller* (new story) — pause and resume a coroutine across timed `after` events without blocking the event loop.
 
-### 40. `child-interpreters`
+### 41. `child-interpreters`
 
 - **Prerequisites**: `namespaces`, `dynamic-evaluation`
 - **Teaches**: `interp create`, `interp eval`, `interp alias`, `interp share`/`transfer`, and `-safe` interpreters for sandboxing untrusted code.
