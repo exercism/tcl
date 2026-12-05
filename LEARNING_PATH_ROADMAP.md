@@ -261,7 +261,7 @@ This branch unlocks Tcl's signature stack-frame access, custom control structure
 - **Teaches**: `uplevel`, building custom control structures (e.g., `with-resource`, custom loops), handling `break`/`continue`/`return` codes, and `tailcall`.
 - **Concept Exercise Idea**: *Custom Control Flow* (new story) — implement a `retry` or `with_temp_state` block command using `uplevel` and `return -options`.
 
-### 27. `dynamic-evaluation`
+### 27. `dynamic-evaluation` ✅
 
 - **Prerequisites**: `argument-expansion`, `uplevel-and-control-structures`
 - **Teaches**: `subst`, `eval`, using `list` as a safe command builder, and preventing double-substitution vulnerabilities.
