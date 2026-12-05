@@ -221,7 +221,7 @@ This branch focuses on formatted text, binary protocols, dates and times, and pa
 - **Teaches**: `split` (including character-set behavior and `split $str ""`), `join`, and `string map` (`-nocase` and single-pass key-value list replacement).
 - **Concept Exercise Idea**: *Log Line Sanitizer* (new story) -- split delimited text into lists, apply single-pass `string map` replacements, and `join` normalized output.
 
-### 21. `string-formatting`
+### 21. `string-formatting` ✅
 
 - **Prerequisites**: `strings`, `numbers`
 - **Teaches**: `format` (`%s`, `%d`, `%0.2f`, positional specifiers), `scan`, `binary format`, and `binary scan`.
