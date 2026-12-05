@@ -265,6 +265,19 @@
           "procedures"
         ],
         "status": "wip"
+      },
+      {
+        "slug": "custom-control-flow",
+        "name": "Custom Control Flow",
+        "uuid": "bb175685-b850-4a1c-b275-a6697f29fe7d",
+        "concepts": [
+          "uplevel-and-control-structures"
+        ],
+        "prerequisites": [
+          "variable-scope",
+          "error-handling"
+        ],
+        "status": "wip"
       }
     ],
     "practice": [
