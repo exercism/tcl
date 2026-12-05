@@ -2098,6 +2098,11 @@
       "uuid": "d7ad29d0-6d7e-49b5-958a-f3ff33e4d72d",
       "slug": "uplevel-and-control-structures",
       "name": "Uplevel and Control Structures"
+    },
+    {
+      "uuid": "69e41fa7-f6fb-44bb-aaa5-24b36103bfde",
+      "slug": "glob-matching",
+      "name": "Glob Matching"
     }
   ],
   "key_features": [

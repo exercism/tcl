@@ -1,0 +1,18 @@
+[
+  {
+    "url": "https://www.tcl-lang.org/man/tcl9.0/TclCmd/string.html",
+    "description": "Official Tcl 9.0 manual page for the string command, including string match and glob pattern rules."
+  },
+  {
+    "url": "https://www.tcl-lang.org/man/tcl9.0/TclCmd/switch.html",
+    "description": "Official Tcl 9.0 manual page for switch, including -glob pattern dispatching."
+  },
+  {
+    "url": "https://www.tcl-lang.org/man/tcl9.0/TclCmd/lsearch.html",
+    "description": "Official Tcl 9.0 manual page for lsearch, including -glob list searching."
+  },
+  {
+    "url": "https://www.tcl-lang.org/man/tcl9.0/TclCmd/glob.html",
+    "description": "Official Tcl 9.0 manual page for the glob filename matching command."
+  }
+]
