@@ -335,7 +335,7 @@ This branch covers filesystem operations, Tcl's channel abstraction, and subproc
 
 This branch covers Tcl's event-driven concurrency, coroutines, and interpreter sandboxing.
 
-### 38. `event-loop`
+### 38. `event-loop` ✅
 
 - **Prerequisites**: `file-io`, `lambdas-and-apply`
 - **Teaches**: `after` (milliseconds, `idle`, `cancel`), `vwait`, `chan event` (`readable`/`writable` on channels), and non-blocking I/O (`-blocking 0`, `chan blocked`).
