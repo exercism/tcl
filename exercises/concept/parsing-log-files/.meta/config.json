@@ -1,0 +1,17 @@
+{
+  "authors": [
+    "glennj"
+  ],
+  "files": {
+    "solution": [
+      "parsing-log-files.tcl"
+    ],
+    "test": [
+      "parsing-log-files.test"
+    ],
+    "exemplar": [
+      ".meta/exemplar.tcl"
+    ]
+  },
+  "blurb": "Learn how to match, extract, and replace text in Tcl using regular expressions."
+}

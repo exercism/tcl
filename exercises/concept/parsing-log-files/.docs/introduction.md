@@ -1,0 +1,91 @@
+# Introduction
+
+## Regular Expressions
+
+Tcl includes a built-in regular expression engine powered by two core commands: `regexp` for matching and extracting text, and `regsub` for replacing text.
+By default, both commands use Tcl's Advanced Regular Expressions (ARE) syntax, which supports modern shorthands like `\d`, `\w`, `\s`, non-capturing groups, and non-greedy quantifiers.
+
+### Bracing Patterns and Using `--`
+
+Always wrap literal regex patterns in braces `{...}` so Tcl passes backslashes (`\d`, `\s`), square brackets (`[0-9]`), and `$` directly to the regex engine without substituting them first.
+
+```tcl
+puts [regexp {^\d{4}-\d{2}-\d{2}$} "2026-04-15"]
+# => 1
+```
+
+Both `regexp` and `regsub` accept option flags starting with `-`.
+If your pattern starts with `-` or comes from a variable, pass `--` right before the pattern to mark the end of options.
+
+```tcl
+set pattern "-warn"
+puts [regexp -- $pattern "-warn: disk almost full"]
+# => 1
+```
+
+### Matching and Extracting with `regexp`
+
+`regexp ?switches? pattern string ?matchVar? ?subMatchVar ...?` returns `1` if `pattern` matches anywhere in `string`, and `0` otherwise.
+
+Parentheses `(...)` create capture groups.
+When you pass variable names after `string`, `regexp` stores the entire match in the first variable and each capture group in the following variables.
+
+```tcl
+set line {[ERROR] Disk full}
+regexp {^\[(\w+)\]\s+(.+)$} $line full level message
+puts $level
+# => ERROR
+puts $message
+# => Disk full
+```
+
+Use `(?:...)` for a non-capturing group when you need grouping or alternation without creating a capture variable.
+
+```tcl
+regexp {^(?:INFO|WARN|ERROR): (.+)$} "WARN: low memory" full msg
+puts $msg
+# => low memory
+```
+
+### Returning Matches as a List with `-inline` and `-all`
+
+Pass `-inline` to make `regexp` return a list of matched strings instead of `1` or `0` (or an empty list if nothing matches).
+Combine `-all` and `-inline` to collect every match in `string` into a single list.
+
+```tcl
+puts [regexp -all -inline {\d+} "ports 80, 443, and 8080"]
+# => 80 443 8080
+```
+
+When a pattern has capture groups, `-inline` includes the full match followed by each captured group for every match.
+Use `(?:...)` for groups you do not want included in the returned list.
+
+```tcl
+puts [regexp -all -inline {user=(\w+)} "user=alice user=bob"]
+# => user=alice alice user=bob bob
+```
+
+### Replacing Text with `regsub`
+
+`regsub ?switches? pattern string subSpec ?varName?` replaces matches of `pattern` in `string` with `subSpec`.
+When you omit `varName`, `regsub` returns the modified string directly.
+
+```tcl
+puts [regsub {password=\S+} "user=alice password=secret" "password=***"]
+# => user=alice password=***
+```
+
+By default, `regsub` replaces only the first match.
+Pass `-all` to replace every match in `string`.
+
+```tcl
+puts [regsub -all {\s+} "one   two\tthree" " "]
+# => one two three
+```
+
+In `subSpec`, `&` (or `\0`) inserts the entire match, and `\1` through `\9` insert the corresponding capture groups.
+
+```tcl
+puts [regsub -all {(\w+)=(\w+)} "a=1 b=2" {\1: \2}]
+# => a: 1 b: 2
+```

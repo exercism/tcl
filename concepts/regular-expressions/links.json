@@ -1,0 +1,14 @@
+[
+  {
+    "url": "https://www.tcl-lang.org/man/tcl9.0/TclCmd/regexp.html",
+    "description": "Official Tcl 9.0 manual page for the regexp command and its switches."
+  },
+  {
+    "url": "https://www.tcl-lang.org/man/tcl9.0/TclCmd/regsub.html",
+    "description": "Official Tcl 9.0 manual page for the regsub command and replacement specifications."
+  },
+  {
+    "url": "https://www.tcl-lang.org/man/tcl9.0/TclCmd/re_syntax.html",
+    "description": "Official Tcl 9.0 manual page for Tcl Advanced Regular Expressions (ARE) syntax."
+  }
+]
