@@ -1,0 +1,17 @@
+{
+  "authors": [
+    "glennj"
+  ],
+  "files": {
+    "solution": [
+      "logs-logs-logs.tcl"
+    ],
+    "test": [
+      "logs-logs-logs.test"
+    ],
+    "exemplar": [
+      ".meta/exemplar.tcl"
+    ]
+  },
+  "blurb": "Learn how to format and parse structured text with format and scan, and pack or unpack compact binary headers with binary format and binary scan."
+}

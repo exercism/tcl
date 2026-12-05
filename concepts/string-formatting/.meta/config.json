@@ -1,0 +1,7 @@
+{
+  "authors": [
+    "glennj"
+  ],
+  "contributors": [],
+  "blurb": "Learn how to format and parse text with format and scan, and pack or unpack raw bytes with binary format and binary scan."
+}
