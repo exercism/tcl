@@ -1,0 +1,7 @@
+{
+  "authors": [
+    "glennj"
+  ],
+  "contributors": [],
+  "blurb": "Compose TclOO classes using superclass inheritance, next delegation, mixins, filters, and Tcl 9 oo::abstract and oo::singleton."
+}

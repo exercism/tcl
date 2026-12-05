@@ -2323,6 +2323,11 @@
       "uuid": "f979f1ee-3981-4120-8ed6-fc2a20383b66",
       "slug": "coroutines",
       "name": "Coroutines"
+    },
+    {
+      "uuid": "0a5b1a80-d634-44c6-9ff0-df73c8068b28",
+      "slug": "tcloo-inheritance-and-mixins",
+      "name": "TclOO Inheritance and Mixins"
     }
   ],
   "key_features": [

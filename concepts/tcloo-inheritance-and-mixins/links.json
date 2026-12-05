@@ -1,0 +1,22 @@
+[
+  {
+    "url": "https://www.tcl-lang.org/man/tcl9.0/TclCmd/define.html",
+    "description": "Official Tcl 9.0 manual page for oo::define and oo::objdefine, including superclass, mixin, and filter."
+  },
+  {
+    "url": "https://www.tcl-lang.org/man/tcl9.0/TclCmd/next.html",
+    "description": "Official Tcl 9.0 manual page for next and nextto method chain delegation."
+  },
+  {
+    "url": "https://www.tcl-lang.org/man/tcl9.0/TclCmd/self.html",
+    "description": "Official Tcl 9.0 manual page for self introspection inside TclOO methods."
+  },
+  {
+    "url": "https://www.tcl-lang.org/man/tcl9.0/TclCmd/abstract.html",
+    "description": "Official Tcl 9.0 manual page for the oo::abstract metaclass."
+  },
+  {
+    "url": "https://www.tcl-lang.org/man/tcl9.0/TclCmd/singleton.html",
+    "description": "Official Tcl 9.0 manual page for the oo::singleton metaclass."
+  }
+]
