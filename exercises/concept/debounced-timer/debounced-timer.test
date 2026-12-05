@@ -1,0 +1,95 @@
+#!/usr/bin/env tclsh
+package require tcltest
+namespace import ::tcltest::*
+source testHelpers.tcl
+
+source "debounced-timer.tcl"
+
+# 1. Run a delayed callback
+
+test debounced-timer-1.1 "runAfterDelay invokes lambda with argument after delay" -body {
+    runAfterDelay 10 {{x} {expr {$x * 2}}} 21
+} -returnCodes ok -result 42
+
+test debounced-timer-1.2 "runAfterDelay works with zero millisecond delay" -body {
+    runAfterDelay 0 {{name} {string cat "hello, " $name}} "world"
+} -returnCodes ok -result "hello, world"
+
+# 2. Debounce rapid updates
+
+test debounced-timer-2.1 "debounceUpdates settles on the final value in a burst" -body {
+    debounceUpdates [list "t" "tc" "tcl"] 15
+} -returnCodes ok -result "tcl"
+
+test debounced-timer-2.2 "debounceUpdates returns single value when list has one element" -body {
+    debounceUpdates [list "only"] 10
+} -returnCodes ok -result "only"
+
+test debounced-timer-2.3 "debounceUpdates returns empty string for empty list" -body {
+    debounceUpdates [list] 10
+} -returnCodes ok -result ""
+
+# 3. Schedule an idle callback
+
+test debounced-timer-3.1 "scheduleIdle runs lambda during idle time" -body {
+    scheduleIdle {{} {return "idle-ok"}}
+} -returnCodes ok -result "idle-ok"
+
+test debounced-timer-3.2 "scheduleIdle runs after already-scheduled 0ms timers" -body {
+    set ::order [list]
+    after 0 {lappend ::order "timer"}
+    set res [scheduleIdle {{} {
+        lappend ::order "idle"
+        return $::order
+    }}]
+    set res
+} -returnCodes ok -result [list "timer" "idle"]
+
+# 4. Collect timed ticks
+
+test debounced-timer-4.1 "collectTicks gathers sequential tick numbers" -body {
+    collectTicks 5 4
+} -returnCodes ok -result [list 1 2 3 4]
+
+test debounced-timer-4.2 "collectTicks returns empty list when maxTicks is zero" -body {
+    collectTicks 5 0
+} -returnCodes ok -result [list]
+
+test debounced-timer-4.3 "collectTicks returns empty list when maxTicks is negative" -body {
+    collectTicks 5 -2
+} -returnCodes ok -result [list]
+
+# 5. Read a pipe asynchronously
+
+test debounced-timer-5.1 "readPipeAsync reads lines sent across async events until EOF" -setup {
+    lassign [chan pipe] r w
+    after 5 [list puts $w "first"]
+    after 10 [list flush $w]
+    after 15 [list puts $w "second"]
+    after 20 [list close $w]
+} -body {
+    readPipeAsync $r
+} -returnCodes ok -result [list "first" "second"]
+
+test debounced-timer-5.2 "readPipeAsync handles partial lines before newline arrives" -setup {
+    lassign [chan pipe] r w
+    after 5 [list apply {{ch} {
+        puts -nonewline $ch "part1-"
+        flush $ch
+    }} $w]
+    after 15 [list apply {{ch} {
+        puts $ch "part2"
+        close $ch
+    }} $w]
+} -body {
+    readPipeAsync $r
+} -returnCodes ok -result [list "part1-part2"]
+
+test debounced-timer-5.3 "readPipeAsync returns empty list for an immediately closed pipe" -setup {
+    lassign [chan pipe] r w
+    close $w
+} -body {
+    readPipeAsync $r
+} -returnCodes ok -result [list]
+
+cleanupTests
