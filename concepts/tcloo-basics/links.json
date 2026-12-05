@@ -1,0 +1,18 @@
+[
+  {
+    "url": "https://www.tcl-lang.org/man/tcl9.0/TclCmd/class.html",
+    "description": "Official Tcl 9.0 manual page for oo::class, covering constructor, destructor, method, new, and create."
+  },
+  {
+    "url": "https://www.tcl-lang.org/man/tcl9.0/TclCmd/my.html",
+    "description": "Official Tcl 9.0 manual page for the my command, used to invoke methods on the current object."
+  },
+  {
+    "url": "https://www.tcl-lang.org/man/tcl9.0/TclCmd/self.html",
+    "description": "Official Tcl 9.0 manual page for the self command, used to inspect the current object, class, method, and namespace."
+  },
+  {
+    "url": "https://www.tcl-lang.org/man/tcl9.0/TclCmd/object.html",
+    "description": "Official Tcl 9.0 manual page for oo::object, the root class of all TclOO objects including destroy."
+  }
+]

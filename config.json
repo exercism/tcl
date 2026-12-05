@@ -2150,6 +2150,11 @@
       "uuid": "c726925d-8046-4bc8-83b2-2133bac4117a",
       "slug": "namespaces",
       "name": "Namespaces"
+    },
+    {
+      "uuid": "0c8f3bb6-0ac2-49dc-9c48-8c4b54ce1d03",
+      "slug": "tcloo-basics",
+      "name": "TclOO Basics"
     }
   ],
   "key_features": [
