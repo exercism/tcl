@@ -12,7 +12,7 @@ Because `proc` is an ordinary command rather than a compile-time declaration, de
 If a command with the same `name` already exists, `proc` silently replaces it.
 
 Each call to a procedure creates a fresh local variable scope for its parameters and any variables assigned inside its body.
-(Detailed scoping rules and accessing outer variables are covered in `variable-scope`.)
+(Detailed scoping rules and accessing outer variables are covered in [Variable Scope][variable-scope].)
 
 ## Parameter Lists
 
@@ -147,7 +147,7 @@ puts [find_first_negative {4 12 -3 7}]
 # => -3
 ```
 
-Note that `return` also accepts options such as `-code` and `-errorcode` for structured error signaling, which are covered in `error-handling`.
+Note that `return` also accepts options such as `-code` and `-errorcode` for structured error signaling, which are covered in [Error Handling][error-handling].
 
 ## Runtime Inspection with `info`
 
@@ -191,3 +191,6 @@ Two companion `info` subcommands are useful for debugging and metaprogramming:
 
 - `info body procName` returns the literal body script of `procName`.
 - `info procs ?pattern?` returns a list of defined procedure names in the current namespace, optionally filtered by a glob `pattern`.
+
+[variable-scope]: https://exercism.org/tracks/tcl/concepts/variable-scope
+[error-handling]: https://exercism.org/tracks/tcl/concepts/error-handling
