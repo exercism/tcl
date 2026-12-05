@@ -62,3 +62,22 @@ try {
 ```
 
 Common `-translation` values are `auto` (the default on input), `lf` (Unix `\n`), `crlf` (Windows `\r\n`), and `binary` (no newline or encoding translation).
+
+### Copying Between Channels
+
+Use `chan copy inChan outChan` to stream data directly from one channel to another without loading the entire file into a string, returning the number of bytes or characters copied.
+For binary files, open the channels with `"rb"` and `"wb"` so no encoding or newline translation occurs:
+
+```tcl
+set in [open "source.bin" "rb"]
+try {
+    set out [open "dest.bin" "wb"]
+    try {
+        set bytes [chan copy $in $out]
+    } finally {
+        close $out
+    }
+} finally {
+    close $in
+}
+```
