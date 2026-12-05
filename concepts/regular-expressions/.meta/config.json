@@ -1,0 +1,7 @@
+{
+  "authors": [
+    "glennj"
+  ],
+  "contributors": [],
+  "blurb": "Match, extract, and transform text in Tcl using regexp, regsub, and Advanced Regular Expressions."
+}

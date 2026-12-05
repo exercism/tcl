@@ -2115,6 +2115,11 @@
       "uuid": "69e41fa7-f6fb-44bb-aaa5-24b36103bfde",
       "slug": "glob-matching",
       "name": "Glob Matching"
+    },
+    {
+      "uuid": "31ffadc5-18d3-474b-b7aa-bbaceb3482a2",
+      "slug": "regular-expressions",
+      "name": "Regular Expressions"
     }
   ],
   "key_features": [
