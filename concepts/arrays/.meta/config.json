@@ -1,0 +1,7 @@
+{
+  "authors": [
+    "glennj"
+  ],
+  "contributors": [],
+  "blurb": "Learn how to use Tcl's associative arrays with array set, array get, array names, array exists, parray, and the global env array."
+}

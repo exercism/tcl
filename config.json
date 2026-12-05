@@ -2203,6 +2203,11 @@
       "uuid": "e3c100e5-1c2d-4549-b1aa-3ea6ea7d20d0",
       "slug": "argument-expansion",
       "name": "Argument Expansion"
+    },
+    {
+      "uuid": "7033dac8-1887-4f60-a830-8a1054020d24",
+      "slug": "arrays",
+      "name": "Arrays"
     }
   ],
   "key_features": [

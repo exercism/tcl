@@ -1,0 +1,14 @@
+[
+  {
+    "url": "https://www.tcl-lang.org/man/tcl9.0/TclCmd/array.html",
+    "description": "Official Tcl 9.0 manual page for the array command (set, get, names, exists, size, unset, default)."
+  },
+  {
+    "url": "https://www.tcl-lang.org/man/tcl9.0/TclCmd/parray.html",
+    "description": "Official Tcl 9.0 manual page for parray, used to print array contents sorted by key."
+  },
+  {
+    "url": "https://www.tcl-lang.org/man/tcl9.0/TclCmd/tclvars.html",
+    "description": "Official Tcl 9.0 manual page describing built-in global variables including the env array."
+  }
+]
