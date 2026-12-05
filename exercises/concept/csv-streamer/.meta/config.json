@@ -1,0 +1,17 @@
+{
+  "authors": [
+    "glennj"
+  ],
+  "files": {
+    "solution": [
+      "csv-streamer.tcl"
+    ],
+    "test": [
+      "csv-streamer.test"
+    ],
+    "exemplar": [
+      ".meta/exemplar.tcl"
+    ]
+  },
+  "blurb": "Learn how to open, configure, stream, copy, and safely close file channels in Tcl 9."
+}
