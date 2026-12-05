@@ -1,0 +1,17 @@
+{
+  "authors": [
+    "glennj"
+  ],
+  "files": {
+    "solution": [
+      "route-matcher.tcl"
+    ],
+    "test": [
+      "route-matcher.test"
+    ],
+    "exemplar": [
+      ".meta/exemplar.tcl"
+    ]
+  },
+  "blurb": "Match route paths and tags using string match and Tcl glob patterns."
+}
