@@ -1,0 +1,17 @@
+{
+  "authors": [
+    "glennj"
+  ],
+  "files": {
+    "solution": [
+      "custom-control-flow.tcl"
+    ],
+    "test": [
+      "custom-control-flow.test"
+    ],
+    "exemplar": [
+      ".meta/exemplar.tcl"
+    ]
+  },
+  "blurb": "Build custom control-flow commands in Tcl using uplevel, return -options, and tailcall."
+}

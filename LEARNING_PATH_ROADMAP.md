@@ -255,7 +255,7 @@ This branch unlocks Tcl's signature stack-frame access, custom control structure
 - **Teaches**: `global`, `variable`, `upvar` (call-by-reference), and interpreter introspection (`info level`, `info exists`, `info commands`, `info vars`).
 - **Concept Exercise Idea**: *In-Place Mutator* (new story) — write helper commands like `lpop` or `dict-inc` that mutate a caller's variable via `upvar`.
 
-### 26. `uplevel-and-control-structures`
+### 26. `uplevel-and-control-structures` ✅
 
 - **Prerequisites**: `variable-scope`, `error-handling`
 - **Teaches**: `uplevel`, building custom control structures (e.g., `with-resource`, custom loops), handling `break`/`continue`/`return` codes, and `tailcall`.

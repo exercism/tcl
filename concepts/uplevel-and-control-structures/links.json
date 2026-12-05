@@ -1,0 +1,18 @@
+[
+  {
+    "url": "https://www.tcl-lang.org/man/tcl9.0/TclCmd/uplevel.html",
+    "description": "Official Tcl 9.0 manual page for uplevel, used to execute a script in an enclosing stack frame."
+  },
+  {
+    "url": "https://www.tcl-lang.org/man/tcl9.0/TclCmd/return.html",
+    "description": "Official Tcl 9.0 manual page for return, including -code, -level, and -options for propagating control-flow codes."
+  },
+  {
+    "url": "https://www.tcl-lang.org/man/tcl9.0/TclCmd/tailcall.html",
+    "description": "Official Tcl 9.0 manual page for tailcall, used to replace the current procedure frame with another command invocation."
+  },
+  {
+    "url": "https://www.tcl-lang.org/man/tcl9.0/TclCmd/try.html",
+    "description": "Official Tcl 9.0 manual page for try, including finally and on/trap clauses for resource cleanup and return-code handling."
+  }
+]
