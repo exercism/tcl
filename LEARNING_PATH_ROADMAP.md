@@ -215,7 +215,7 @@ This branch focuses on formatted text, binary protocols, dates and times, and pa
 - **Teaches**: Substring lookup (`string first`, `string last`), `string replace`, and Tcl 9 `string insert`.
 - **Concept Exercise Idea**: *URI Inspector* (new story) -- locate delimiters with `string first` and `string last`, splice segments with `string replace`, and insert text at offsets with `string insert`.
 
-### 20. `strings-and-lists`
+### 20. `strings-and-lists` ✅
 
 - **Prerequisites**: `strings`, `lists`
 - **Teaches**: `split` (including character-set behavior and `split $str ""`), `join`, and `string map` (`-nocase` and single-pass key-value list replacement).

@@ -214,6 +214,19 @@
           "strings"
         ],
         "status": "wip"
+      },
+      {
+        "slug": "log-line-sanitizer",
+        "name": "Log Line Sanitizer",
+        "uuid": "4c7feef4-4900-414c-afd9-9223716c8be6",
+        "concepts": [
+          "strings-and-lists"
+        ],
+        "prerequisites": [
+          "strings",
+          "lists"
+        ],
+        "status": "wip"
       }
     ],
     "practice": [
@@ -2009,6 +2022,11 @@
       "uuid": "209a2fbe-be22-4d8c-aeb7-d9c363b56a18",
       "slug": "substrings",
       "name": "Substrings"
+    },
+    {
+      "uuid": "1ccff14b-5cda-4ea9-bbba-a854a79a86bc",
+      "slug": "strings-and-lists",
+      "name": "Strings and Lists"
     }
   ],
   "key_features": [

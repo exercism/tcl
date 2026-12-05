@@ -1,0 +1,114 @@
+#!/usr/bin/env tclsh
+package require tcltest
+namespace import ::tcltest::*
+source testHelpers.tcl
+
+# Uncomment next line to view test durations.
+#configure -verbose {body error usec}
+
+############################################################
+source "log-line-sanitizer.tcl"
+
+
+# 1. Split a pipe-delimited log line into fields
+
+test log-line-sanitizer-1.1 "split standard pipe-delimited log line" -body {
+    parseLogFields "2026-04-15|WARN|disk almost full"
+} -returnCodes ok -result [list "2026-04-15" "WARN" "disk almost full"]
+
+test log-line-sanitizer-1.2 "preserve empty middle field" -body {
+    parseLogFields "2026-04-15||ok"
+} -returnCodes ok -result [list "2026-04-15" "" "ok"]
+
+test log-line-sanitizer-1.3 "preserve leading and trailing empty fields" -body {
+    parseLogFields "|INFO|"
+} -returnCodes ok -result [list "" "INFO" ""]
+
+test log-line-sanitizer-1.4 "empty log line returns empty list" -body {
+    parseLogFields ""
+} -returnCodes ok -result {}
+
+
+# 2. Split text using a character set
+
+test log-line-sanitizer-2.1 "split on multiple delimiter characters" -body {
+    splitOnAnyChar "a,b;c:d" ",;:"
+} -returnCodes ok -result [list "a" "b" "c" "d"]
+
+test log-line-sanitizer-2.2 "adjacent delimiters produce empty elements" -body {
+    splitOnAnyChar "one, two" ", "
+} -returnCodes ok -result [list "one" "" "two"]
+
+test log-line-sanitizer-2.3 "empty delimiters splits into individual characters" -body {
+    splitOnAnyChar "café" ""
+} -returnCodes ok -result [list "c" "a" "f" "é"]
+
+test log-line-sanitizer-2.4 "empty text with empty delimiters returns empty list" -body {
+    splitOnAnyChar "" ""
+} -returnCodes ok -result {}
+
+
+# 3. Join fields into a delimited string
+
+test log-line-sanitizer-3.1 "join fields with multi-character separator" -body {
+    joinFields [list "2026-04-15" "INFO" "started"] " | "
+} -returnCodes ok -result "2026-04-15 | INFO | started"
+
+test log-line-sanitizer-3.2 "join fields with empty separator" -body {
+    joinFields [list "a" "b" "c"] ""
+} -returnCodes ok -result "abc"
+
+test log-line-sanitizer-3.3 "join single-element list omits separator" -body {
+    joinFields [list "only"] ","
+} -returnCodes ok -result "only"
+
+test log-line-sanitizer-3.4 "join empty list returns empty string" -body {
+    joinFields {} ","
+} -returnCodes ok -result ""
+
+
+# 4. Redact secrets in a single pass
+
+test log-line-sanitizer-4.1 "replace multiple secrets in one pass" -body {
+    redactSecrets "user=ada token=abc123 host=db1" [list "abc123" "***" "db1" "internal"]
+} -returnCodes ok -result "user=ada token=*** host=internal"
+
+test log-line-sanitizer-4.2 "single-pass does not re-scan replacement text" -body {
+    redactSecrets "ab" [list "a" "b" "b" "a"]
+} -returnCodes ok -result "ba"
+
+test log-line-sanitizer-4.3 "empty replacement list leaves text unchanged" -body {
+    redactSecrets "plain message" {}
+} -returnCodes ok -result "plain message"
+
+
+# 5. Normalize severity labels case-insensitively
+
+test log-line-sanitizer-5.1 "normalize mixed-case severity labels" -body {
+    normalizeLabels "Warning: retry; error: timeout; DEBUG: trace"
+} -returnCodes ok -result "WARN: retry; ERR: timeout; DBG: trace"
+
+test log-line-sanitizer-5.2 "normalize uppercase and lowercase labels" -body {
+    normalizeLabels "ERROR warning DeBuG"
+} -returnCodes ok -result "ERR WARN DBG"
+
+test log-line-sanitizer-5.3 "text without matching labels is unchanged" -body {
+    normalizeLabels "INFO: service healthy"
+} -returnCodes ok -result "INFO: service healthy"
+
+
+# 6. Sanitize and reformat a colon-delimited log line
+
+test log-line-sanitizer-6.1 "mask secret and re-join colon-delimited fields" -body {
+    reformatLogLine "2026-04-15:INFO:secret=xyz"
+} -returnCodes ok -result {2026-04-15 | INFO | [REDACTED]=xyz}
+
+test log-line-sanitizer-6.2 "mask mixed-case SECRET and preserve empty fields" -body {
+    reformatLogLine "2026-04-15::SECRET_KEY"
+} -returnCodes ok -result {2026-04-15 |  | [REDACTED]_KEY}
+
+test log-line-sanitizer-6.3 "reformat line with no secrets" -body {
+    reformatLogLine "auth:ok:user42"
+} -returnCodes ok -result "auth | ok | user42"
+
+cleanupTests

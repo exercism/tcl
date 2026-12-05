@@ -1,0 +1,14 @@
+[
+  {
+    "url": "https://www.tcl-lang.org/man/tcl9.0/TclCmd/split.html",
+    "description": "Official Tcl 9.0 manual page for the split command, covering character-set splitting and splitting into individual characters."
+  },
+  {
+    "url": "https://www.tcl-lang.org/man/tcl9.0/TclCmd/join.html",
+    "description": "Official Tcl 9.0 manual page for the join command, used to combine list elements into a string."
+  },
+  {
+    "url": "https://www.tcl-lang.org/man/tcl9.0/TclCmd/string.html",
+    "description": "Official Tcl 9.0 manual page for the string command, including string map and its -nocase option."
+  }
+]

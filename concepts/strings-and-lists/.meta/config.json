@@ -1,0 +1,7 @@
+{
+  "authors": [
+    "glennj"
+  ],
+  "contributors": [],
+  "blurb": "Convert between strings and lists with split and join, and perform single-pass substitutions with string map."
+}
