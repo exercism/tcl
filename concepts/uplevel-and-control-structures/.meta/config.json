@@ -1,0 +1,7 @@
+{
+  "authors": [
+    "glennj"
+  ],
+  "contributors": [],
+  "blurb": "Learn how to evaluate scripts in enclosing stack frames with uplevel, build custom control structures with return -options, and optimize tail calls with tailcall."
+}

@@ -2080,6 +2080,11 @@
       "uuid": "d22d6111-5e43-4abb-b8c5-44a2d3e5b845",
       "slug": "variable-scope",
       "name": "Variable Scope"
+    },
+    {
+      "uuid": "d7ad29d0-6d7e-49b5-958a-f3ff33e4d72d",
+      "slug": "uplevel-and-control-structures",
+      "name": "Uplevel and Control Structures"
     }
   ],
   "key_features": [
