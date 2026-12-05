@@ -2133,6 +2133,11 @@
       "uuid": "31ffadc5-18d3-474b-b7aa-bbaceb3482a2",
       "slug": "regular-expressions",
       "name": "Regular Expressions"
+    },
+    {
+      "uuid": "c726925d-8046-4bc8-83b2-2133bac4117a",
+      "slug": "namespaces",
+      "name": "Namespaces"
     }
   ],
   "key_features": [

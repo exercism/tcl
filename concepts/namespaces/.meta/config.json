@@ -1,0 +1,7 @@
+{
+  "authors": [
+    "glennj"
+  ],
+  "contributors": [],
+  "blurb": "Learn how to organize commands and state with namespace eval, variable, namespace export/import, namespace path, and namespace ensemble."
+}
