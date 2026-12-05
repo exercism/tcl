@@ -1,0 +1,7 @@
+{
+  "authors": [
+    "glennj"
+  ],
+  "contributors": [],
+  "blurb": "Schedule and cancel timers with after, coordinate events with vwait, and handle non-blocking channels with chan event."
+}
