@@ -438,6 +438,18 @@
           "uplevel-and-control-structures"
         ],
         "status": "wip"
+      },
+      {
+        "slug": "middleware-chain",
+        "name": "Middleware Chain",
+        "uuid": "119c5de5-400c-4c7d-95dd-e1c33c95a6cd",
+        "concepts": [
+          "tcloo-inheritance-and-mixins"
+        ],
+        "prerequisites": [
+          "tcloo-state-and-encapsulation"
+        ],
+        "status": "wip"
       }
     ],
     "practice": [
