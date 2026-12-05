@@ -267,7 +267,7 @@ This branch unlocks Tcl's signature stack-frame access, custom control structure
 - **Teaches**: `subst`, `eval`, using `list` as a safe command builder, and preventing double-substitution vulnerabilities.
 - **Concept Exercise Idea**: *Safe Macro Expander* (new story) — evaluate user-supplied templates or callbacks safely with `subst -nocommands` and `list`.
 
-### 28. `namespaces`
+### 28. `namespaces` ✅
 
 - **Prerequisites**: `variable-scope`
 - **Teaches**: `namespace eval`, `namespace export`/`import`, `namespace ensemble`, `namespace path`, `namespace current`, and `variable`.
