@@ -16,13 +16,14 @@ This Exercism track has not (yet) implemented a learning syllabus.
 To get started with the Tcl language, I would recommend using [the Tcl tutorial][tutorial] concurrently with solving exercises.
 
 You can read more about Tcl on the following websites:
+
  - [The Tcl home page][tcl-home]
  - [The Tcl wiki][wiki]
  - [Wikipedia's Tcl article][wikipedia]
 
 View a YouTube video giving a brief overview of the history of Tcl and the benefits of the language: [The Most MISUNDERSTOOD Programming Language][art-of-terminal]
 
-[tutorial]: https://www.tcl-lang.org/man/tcl8.5/tutorial/tcltutorial.html
+[tutorial]: https://wiki.tcl-lang.org/page/Tcl+Tutorial
 [rules]: https://www.tcl-lang.org/man/tcl8.6/TclCmd/Tcl.htm
 [tcl-home]: https://www.tcl-lang.org
 [wiki]: https://wiki.tcl-lang.org/

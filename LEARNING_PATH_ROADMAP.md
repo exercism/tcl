@@ -373,4 +373,4 @@ After all the concepts/exercises are complete:
     - try to keep the duplication to a minimum
 - [x] review the instructions.append.md files to check if they have been superceded by concept documentation.
 - [ ] update any docs that say the track does _not_ have a learning path
-- [ ] point the tcl tutorial page to the current one.
+- [x] point the tcl tutorial page to the current one.
