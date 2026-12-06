@@ -487,6 +487,19 @@
           "tcloo-basics"
         ],
         "status": "wip"
+      },
+      {
+        "slug": "plugin-sandbox",
+        "name": "Plugin Sandbox",
+        "uuid": "958dc619-6608-49b7-977f-db792303dd6d",
+        "concepts": [
+          "child-interpreters"
+        ],
+        "prerequisites": [
+          "namespaces",
+          "dynamic-evaluation"
+        ],
+        "status": "wip"
       }
     ],
     "practice": [
@@ -2392,6 +2405,11 @@
       "uuid": "438d5f3a-00bb-49fa-be8f-f1d7fd009cfc",
       "slug": "virtual-channels",
       "name": "Virtual Channels"
+    },
+    {
+      "uuid": "b1b08100-7caf-4546-8a1a-5432821e2822",
+      "slug": "child-interpreters",
+      "name": "Child Interpreters"
     }
   ],
   "key_features": [

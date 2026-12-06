@@ -339,7 +339,7 @@ This branch covers Tcl's event-driven concurrency, coroutines, and interpreter s
 - **Teaches**: Combining `coroutine` with `after` and `chan event` to write sequential-looking asynchronous I/O without callback pyramids.
 - **Concept Exercise Idea**: *Async Poller* (new story) — pause and resume a coroutine across timed `after` events without blocking the event loop.
 
-### `child-interpreters`
+### `child-interpreters` ✅
 
 - **Prerequisites**: `namespaces`, `dynamic-evaluation`
 - **Teaches**: `interp create`, `interp eval`, `interp alias`, `interp share`/`transfer`, and `-safe` interpreters for sandboxing untrusted code.

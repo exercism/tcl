@@ -1,0 +1,17 @@
+{
+  "authors": [
+    "glennj"
+  ],
+  "files": {
+    "solution": [
+      "plugin-sandbox.tcl"
+    ],
+    "test": [
+      "plugin-sandbox.test"
+    ],
+    "exemplar": [
+      ".meta/exemplar.tcl"
+    ]
+  },
+  "blurb": "Sandbox untrusted Tcl scripts using interp create -safe, interp eval, interp alias, interp transfer, and interp limit."
+}
