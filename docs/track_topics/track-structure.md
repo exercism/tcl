@@ -10,13 +10,12 @@ Read this before adding, moving, or editing track content.
 - `exercises/practice/<slug>/`: practice exercises.
 - `exercises/shared/.docs/`: shared exercise documentation (`help.md`, `tests.md`).
 - `config.json`: track-level configuration, concept and exercise lists, difficulty ratings, and default file patterns.
-- `docs/`: track-level documentation (`ABOUT.md`, `INSTALLATION.md`, `LEARNING.md`, `RESOURCES.md`, `SIGN_UP_SNIPPET.txt`, `SNIPPET.txt`, `TESTS.md`, `config.json`, `track_topics/`).
+- `docs/`: track-level documentation (`ABOUT.md`, `HISTORY.md`, `INSTALLATION.md`, `LEARNING.md`, `RESOURCES.md`, `SIGN_UP_SNIPPET.txt`, `SNIPPET.txt`, `TESTS.md`, `config.json`, `learning-path-development/`, `track_topics/`).
 - `bin/`: track tooling (`add-practice-exercise`, `configlet`, `fetch-configlet`, `generate-tests`, `missing-templates`, `test_all_exercises`, `test_one_exercise`, `verify-in-test-runner.tcl`).
 - `lib/`: shared test helpers (`testHelpers.tcl`), starter generator template (`generator.tmpl`), and the bundled `Ornament/` template package.
 - `canonical-data/`: local cache of `problem-specifications` JSON files used by `bin/generate-tests`.
 - `mentor_tools/`: mentoring utilities (`mentcl`, `mentclrc.tcl.sample`).
 - `CONTRIBUTING.md`: contributor guide covering exercise creation, test generation, and test helpers.
-- `LEARNING_PATH_ROADMAP.md`: proposed Concept Tree and Concept Exercise roadmap for the Tcl track.
 - `notes-on-unimplemented-exercises.md`: notes on foregone or unimplemented `problem-specifications` exercises.
 - `.github/workflows/`: CI and track maintenance workflows.
 
