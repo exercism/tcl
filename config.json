@@ -531,7 +531,9 @@
         "slug": "leap",
         "name": "Leap",
         "uuid": "906c7c23-a206-4cc8-88d9-6abca1759ac3",
-        "practices": [],
+        "practices": [
+          "booleans"
+        ],
         "prerequisites": [],
         "difficulty": 1,
         "topics": [
@@ -543,7 +545,7 @@
         "name": "Micro Blog",
         "uuid": "30db7285-708b-4822-ba3c-285126a68cea",
         "practices": [
-          "strings"
+          "procedures"
         ],
         "prerequisites": [],
         "difficulty": 1
@@ -552,7 +554,9 @@
         "slug": "resistor-color",
         "name": "Resistor Color",
         "uuid": "d76c4a2a-d63a-450b-8e0a-0c4eeb656fd8",
-        "practices": [],
+        "practices": [
+          "namespaces"
+        ],
         "prerequisites": [],
         "difficulty": 1,
         "topics": [
@@ -565,7 +569,9 @@
         "slug": "rna-transcription",
         "name": "RNA Transcription",
         "uuid": "1479aec4-6f8f-403e-ad0b-33d0b7b7891a",
-        "practices": [],
+        "practices": [
+          "strings-and-lists"
+        ],
         "prerequisites": [],
         "difficulty": 1,
         "topics": [
@@ -576,7 +582,9 @@
         "slug": "two-fer",
         "name": "Two Fer",
         "uuid": "ac95030a-77db-499f-8402-496e80c8be81",
-        "practices": [],
+        "practices": [
+          "quoting-and-substitution"
+        ],
         "prerequisites": [],
         "difficulty": 1,
         "topics": [
@@ -588,7 +596,9 @@
         "slug": "all-your-base",
         "name": "All Your Base",
         "uuid": "3421622b-cd9f-4001-8500-58b6786c34db",
-        "practices": [],
+        "practices": [
+          "variable-scope"
+        ],
         "prerequisites": [],
         "difficulty": 2,
         "topics": [
@@ -601,7 +611,9 @@
         "slug": "anagram",
         "name": "Anagram",
         "uuid": "222a1255-0df9-42b1-9f10-81c29d0201e8",
-        "practices": [],
+        "practices": [
+          "string-comparison"
+        ],
         "prerequisites": [],
         "difficulty": 2,
         "topics": [
@@ -614,7 +626,9 @@
         "slug": "collatz-conjecture",
         "name": "Collatz Conjecture",
         "uuid": "d87cfd8d-8a23-4e7a-8edf-942078f1b9b4",
-        "practices": [],
+        "practices": [
+          "uplevel-and-control-structures"
+        ],
         "prerequisites": [],
         "difficulty": 2,
         "topics": [
@@ -627,7 +641,9 @@
         "slug": "darts",
         "name": "Darts",
         "uuid": "0510b1bf-28f0-48a1-9223-72789a1173a2",
-        "practices": [],
+        "practices": [
+          "conditionals"
+        ],
         "prerequisites": [],
         "difficulty": 2,
         "topics": [
@@ -639,7 +655,9 @@
         "slug": "difference-of-squares",
         "name": "Difference of Squares",
         "uuid": "294e0af9-436a-4d0e-be87-d1da7df16a08",
-        "practices": [],
+        "practices": [
+          "loops"
+        ],
         "prerequisites": [],
         "difficulty": 2,
         "topics": [
@@ -663,7 +681,9 @@
         "slug": "hamming",
         "name": "Hamming",
         "uuid": "cee5bfb1-41d9-4de9-ab64-b6cca69761a1",
-        "practices": [],
+        "practices": [
+          "string-comparison"
+        ],
         "prerequisites": [],
         "difficulty": 2,
         "topics": [
@@ -675,7 +695,9 @@
         "slug": "house",
         "name": "House",
         "uuid": "0c27bbd9-2c4b-479c-826c-3a5452a5b8f7",
-        "practices": [],
+        "practices": [
+          "namespaces"
+        ],
         "prerequisites": [],
         "difficulty": 2,
         "topics": [
@@ -688,7 +710,9 @@
         "slug": "isbn-verifier",
         "name": "ISBN Verifier",
         "uuid": "e7bf5f8f-ed1b-480d-9de9-2e666a21b08f",
-        "practices": [],
+        "practices": [
+          "regular-expressions"
+        ],
         "prerequisites": [],
         "difficulty": 2,
         "topics": [
@@ -700,7 +724,9 @@
         "slug": "isogram",
         "name": "Isogram",
         "uuid": "e11d9894-90be-4835-8ad1-39503c1c6824",
-        "practices": [],
+        "practices": [
+          "strings"
+        ],
         "prerequisites": [],
         "difficulty": 2,
         "topics": [
@@ -712,7 +738,9 @@
         "slug": "line-up",
         "name": "Line Up",
         "uuid": "e616e4df-6166-4563-927e-8dafdb742d1f",
-        "practices": [],
+        "practices": [
+          "conditionals"
+        ],
         "prerequisites": [],
         "difficulty": 2
       },
@@ -721,7 +749,7 @@
         "name": "Matching Brackets",
         "uuid": "d0a98b95-19cd-4960-af4c-baa82044ffc2",
         "practices": [
-          "quoting-and-substitution"
+          "arrays"
         ],
         "prerequisites": [],
         "difficulty": 2,
@@ -735,7 +763,9 @@
         "slug": "nucleotide-count",
         "name": "Nucleotide Count",
         "uuid": "fc650773-a831-4e34-96cb-c880a911e582",
-        "practices": [],
+        "practices": [
+          "dictionaries"
+        ],
         "prerequisites": [],
         "difficulty": 2,
         "topics": [
@@ -749,7 +779,9 @@
         "slug": "raindrops",
         "name": "Raindrops",
         "uuid": "cc188b91-94d2-44bc-9ede-aaa0a4a8cd1c",
-        "practices": [],
+        "practices": [
+          "variable-scope"
+        ],
         "prerequisites": [],
         "difficulty": 2,
         "topics": [
@@ -762,7 +794,9 @@
         "slug": "resistor-color-duo",
         "name": "Resistor Color Duo",
         "uuid": "f3a4103e-758c-413e-9276-6a8347df5be3",
-        "practices": [],
+        "practices": [
+          "procedures"
+        ],
         "prerequisites": [],
         "difficulty": 2,
         "topics": [
@@ -775,7 +809,9 @@
         "slug": "resistor-color-trio",
         "name": "Resistor Color Trio",
         "uuid": "74f85cda-0607-4631-baf6-034d910246e4",
-        "practices": [],
+        "practices": [
+          "list-iteration"
+        ],
         "prerequisites": [],
         "difficulty": 2,
         "topics": [
@@ -789,7 +825,9 @@
         "slug": "reverse-string",
         "name": "Reverse String",
         "uuid": "1b3c48ba-0a49-4723-b191-a35376483bdb",
-        "practices": [],
+        "practices": [
+          "procedures"
+        ],
         "prerequisites": [],
         "difficulty": 2,
         "topics": [
@@ -800,7 +838,9 @@
         "slug": "roman-numerals",
         "name": "Roman Numerals",
         "uuid": "8dca40e4-b47e-4f8e-bd2c-56625cac3977",
-        "practices": [],
+        "practices": [
+          "argument-expansion"
+        ],
         "prerequisites": [],
         "difficulty": 2,
         "topics": [
@@ -812,7 +852,9 @@
         "slug": "rotational-cipher",
         "name": "Rotational Cipher",
         "uuid": "c4aa1e4f-e218-40db-86d8-483a75645e02",
-        "practices": [],
+        "practices": [
+          "list-iteration"
+        ],
         "prerequisites": [],
         "difficulty": 2,
         "topics": [
@@ -825,7 +867,9 @@
         "slug": "scrabble-score",
         "name": "Scrabble Score",
         "uuid": "407e3c61-e797-4920-a83e-a8ac722f44cc",
-        "practices": [],
+        "practices": [
+          "glob-matching"
+        ],
         "prerequisites": [],
         "difficulty": 2,
         "topics": [
@@ -837,7 +881,9 @@
         "slug": "series",
         "name": "Series",
         "uuid": "6893e956-8e80-4a3e-a622-6b76a65495c4",
-        "practices": [],
+        "practices": [
+          "strings"
+        ],
         "prerequisites": [],
         "difficulty": 2,
         "topics": [
@@ -848,7 +894,9 @@
         "slug": "space-age",
         "name": "Space Age",
         "uuid": "fee0d649-8d61-4c78-9f0d-225f66b982ae",
-        "practices": [],
+        "practices": [
+          "quoting-and-substitution"
+        ],
         "prerequisites": [],
         "difficulty": 2,
         "topics": [
@@ -861,7 +909,9 @@
         "slug": "sublist",
         "name": "Sublist",
         "uuid": "2f52bfb8-f311-4a8c-918b-b257a36af225",
-        "practices": [],
+        "practices": [
+          "dictionaries"
+        ],
         "prerequisites": [],
         "difficulty": 2,
         "topics": [
@@ -874,7 +924,9 @@
         "slug": "sum-of-multiples",
         "name": "Sum of Multiples",
         "uuid": "5c0669b7-244c-4924-ba43-77e835f1ceed",
-        "practices": [],
+        "practices": [
+          "loops"
+        ],
         "prerequisites": [],
         "difficulty": 2,
         "topics": [
@@ -887,7 +939,9 @@
         "slug": "triangle",
         "name": "Triangle",
         "uuid": "53ae5d6b-85c0-4b2b-b8ed-6370e565ce52",
-        "practices": [],
+        "practices": [
+          "conditionals"
+        ],
         "prerequisites": [],
         "difficulty": 2,
         "topics": [
@@ -898,7 +952,9 @@
         "slug": "acronym",
         "name": "Acronym",
         "uuid": "2d00fae1-f610-468e-acd9-0554f94b7813",
-        "practices": [],
+        "practices": [
+          "list-iteration"
+        ],
         "prerequisites": [],
         "difficulty": 3,
         "topics": [
@@ -910,7 +966,9 @@
         "slug": "affine-cipher",
         "name": "Affine Cipher",
         "uuid": "d200bfbf-14fa-44f9-89d7-18d2650230ad",
-        "practices": [],
+        "practices": [
+          "tcloo-basics"
+        ],
         "prerequisites": [],
         "difficulty": 3,
         "topics": [
@@ -923,7 +981,9 @@
         "slug": "armstrong-numbers",
         "name": "Armstrong Numbers",
         "uuid": "f8cd9cc2-6e2b-41b2-9422-cb6c831419a8",
-        "practices": [],
+        "practices": [
+          "string-comparison"
+        ],
         "prerequisites": [],
         "difficulty": 3,
         "topics": [
@@ -936,7 +996,9 @@
         "slug": "atbash-cipher",
         "name": "Atbash Cipher",
         "uuid": "7ff7cbfb-3191-4fe6-abfd-a774e9a1a108",
-        "practices": [],
+        "practices": [
+          "regular-expressions"
+        ],
         "prerequisites": [],
         "difficulty": 3,
         "topics": [
@@ -951,7 +1013,9 @@
         "slug": "bank-account",
         "name": "Bank Account",
         "uuid": "4f2f9d32-eb2a-4011-aec5-f119ede5f475",
-        "practices": [],
+        "practices": [
+          "tcloo-state-and-encapsulation"
+        ],
         "prerequisites": [],
         "difficulty": 3,
         "topics": [
@@ -978,7 +1042,9 @@
         "slug": "bob",
         "name": "Bob",
         "uuid": "d98f937f-6f27-43d9-b262-ef77a1df28a9",
-        "practices": [],
+        "practices": [
+          "variables"
+        ],
         "prerequisites": [],
         "difficulty": 3,
         "topics": [
@@ -990,7 +1056,9 @@
         "slug": "bottle-song",
         "name": "Bottle Song",
         "uuid": "c885921e-2586-4e63-998c-feff59619dd5",
-        "practices": [],
+        "practices": [
+          "strings"
+        ],
         "prerequisites": [],
         "difficulty": 3
       },
@@ -998,7 +1066,9 @@
         "slug": "clock",
         "name": "Clock",
         "uuid": "560f29e0-6007-438a-9963-a27f81b48866",
-        "practices": [],
+        "practices": [
+          "string-formatting"
+        ],
         "prerequisites": [],
         "difficulty": 3,
         "topics": [
@@ -1011,7 +1081,9 @@
         "slug": "complex-numbers",
         "name": "Complex Numbers",
         "uuid": "3e5aa5f2-944e-415e-8667-fd823a912208",
-        "practices": [],
+        "practices": [
+          "variable-scope"
+        ],
         "prerequisites": [],
         "difficulty": 3,
         "topics": [
@@ -1022,7 +1094,9 @@
         "slug": "dnd-character",
         "name": "D&D Character",
         "uuid": "32b87799-0e4d-471f-ae22-e5a9dbbdf7b3",
-        "practices": [],
+        "practices": [
+          "lambdas-and-apply"
+        ],
         "prerequisites": [],
         "difficulty": 3,
         "topics": [
@@ -1034,7 +1108,9 @@
         "slug": "diamond",
         "name": "Diamond",
         "uuid": "7c2042dd-15e9-42c3-800e-bcb83a3d806b",
-        "practices": [],
+        "practices": [
+          "substrings"
+        ],
         "prerequisites": [],
         "difficulty": 3,
         "topics": [
@@ -1060,7 +1136,9 @@
         "slug": "eliuds-eggs",
         "name": "Eliud's Eggs",
         "uuid": "363f80a2-0fdb-4e8d-a3cf-048d5b8e9a3d",
-        "practices": [],
+        "practices": [
+          "numbers"
+        ],
         "prerequisites": [],
         "difficulty": 3
       },
@@ -1081,7 +1159,9 @@
         "slug": "etl",
         "name": "ETL",
         "uuid": "ddaa2182-2d73-4599-a300-2f0e887dc4d5",
-        "practices": [],
+        "practices": [
+          "argument-expansion"
+        ],
         "prerequisites": [],
         "difficulty": 3,
         "topics": [
@@ -1094,7 +1174,9 @@
         "slug": "flatten-array",
         "name": "Flatten Array",
         "uuid": "5c7a34d7-e467-46b3-b8dd-516330244ca4",
-        "practices": [],
+        "practices": [
+          "argument-expansion"
+        ],
         "prerequisites": [],
         "difficulty": 3,
         "topics": [
@@ -1108,7 +1190,9 @@
         "slug": "grains",
         "name": "Grains",
         "uuid": "5c5d47e9-aa71-477a-9c27-be94207cc9b1",
-        "practices": [],
+        "practices": [
+          "namespaces"
+        ],
         "prerequisites": [],
         "difficulty": 3,
         "topics": [
@@ -1119,7 +1203,9 @@
         "slug": "high-scores",
         "name": "High Scores",
         "uuid": "9e1a946f-51c5-4201-8d61-79eb07437998",
-        "practices": [],
+        "practices": [
+          "procedures"
+        ],
         "prerequisites": [],
         "difficulty": 3,
         "topics": [
@@ -1131,7 +1217,9 @@
         "slug": "kindergarten-garden",
         "name": "Kindergarten Garden",
         "uuid": "c77ae5b3-23e3-442f-8b7f-d5e42c82126a",
-        "practices": [],
+        "practices": [
+          "list-iteration"
+        ],
         "prerequisites": [],
         "difficulty": 3,
         "topics": [
@@ -1145,7 +1233,9 @@
         "slug": "largest-series-product",
         "name": "Largest Series Product",
         "uuid": "1814914d-2b2e-4724-8999-c63993671c39",
-        "practices": [],
+        "practices": [
+          "argument-expansion"
+        ],
         "prerequisites": [],
         "difficulty": 3,
         "topics": [
@@ -1157,7 +1247,9 @@
         "slug": "luhn",
         "name": "Luhn",
         "uuid": "f5a11e85-12ff-4a6f-be6b-1a20338fbfa4",
-        "practices": [],
+        "practices": [
+          "regular-expressions"
+        ],
         "prerequisites": [],
         "difficulty": 3,
         "topics": [
@@ -1170,7 +1262,9 @@
         "slug": "markdown",
         "name": "Markdown",
         "uuid": "a85b4aac-d73e-4094-87bb-f4a00aa57e8c",
-        "practices": [],
+        "practices": [
+          "tcloo-basics"
+        ],
         "prerequisites": [],
         "difficulty": 3,
         "topics": [
@@ -1182,7 +1276,9 @@
         "slug": "matrix",
         "name": "Matrix",
         "uuid": "32ad6c64-82ae-434e-83e1-1cf11eecc3cc",
-        "practices": [],
+        "practices": [
+          "list-iteration"
+        ],
         "prerequisites": [],
         "difficulty": 3,
         "topics": [
@@ -1194,7 +1290,9 @@
         "slug": "meetup",
         "name": "Meetup",
         "uuid": "c5ac1da9-328f-4fd0-afed-00e9211402c4",
-        "practices": [],
+        "practices": [
+          "time-and-dates"
+        ],
         "prerequisites": [],
         "difficulty": 3,
         "topics": [
@@ -1206,7 +1304,9 @@
         "slug": "pangram",
         "name": "Pangram",
         "uuid": "b3ca1538-29a7-41e2-8791-e5918ec2d709",
-        "practices": [],
+        "practices": [
+          "substrings"
+        ],
         "prerequisites": [],
         "difficulty": 3,
         "topics": [
@@ -1217,7 +1317,9 @@
         "slug": "perfect-numbers",
         "name": "Perfect Numbers",
         "uuid": "c5b37a58-2030-4b2e-aeda-edf64d14c765",
-        "practices": [],
+        "practices": [
+          "namespaces"
+        ],
         "prerequisites": [],
         "difficulty": 3,
         "topics": [
@@ -1230,7 +1332,9 @@
         "slug": "phone-number",
         "name": "Phone Number",
         "uuid": "cc6788f0-41e8-4992-8ff0-e082e40a3d9e",
-        "practices": [],
+        "practices": [
+          "glob-matching"
+        ],
         "prerequisites": [],
         "difficulty": 3,
         "topics": [
@@ -1245,7 +1349,9 @@
         "slug": "pig-latin",
         "name": "Pig Latin",
         "uuid": "3129e023-3aa9-4417-95ac-0bfc36cfb201",
-        "practices": [],
+        "practices": [
+          "glob-matching"
+        ],
         "prerequisites": [],
         "difficulty": 3,
         "topics": [
@@ -1259,7 +1365,9 @@
         "slug": "prime-factors",
         "name": "Prime Factors",
         "uuid": "17edf8ed-179a-42a0-be01-5b93bf58215b",
-        "practices": [],
+        "practices": [
+          "numbers"
+        ],
         "prerequisites": [],
         "difficulty": 3,
         "topics": [
@@ -1272,7 +1380,9 @@
         "slug": "protein-translation",
         "name": "Protein Translation",
         "uuid": "a8b40c44-ea92-4924-9795-ae61955f9a84",
-        "practices": [],
+        "practices": [
+          "strings"
+        ],
         "prerequisites": [],
         "difficulty": 3,
         "topics": [
@@ -1285,7 +1395,9 @@
         "slug": "proverb",
         "name": "Proverb",
         "uuid": "0bf5e59e-9d7d-47d2-8f62-865325a33a4c",
-        "practices": [],
+        "practices": [
+          "lists"
+        ],
         "prerequisites": [],
         "difficulty": 3,
         "topics": [
@@ -1297,7 +1409,9 @@
         "slug": "queen-attack",
         "name": "Queen Attack",
         "uuid": "28ceed31-830c-4c54-b52d-f580cb7e8815",
-        "practices": [],
+        "practices": [
+          "tcloo-state-and-encapsulation"
+        ],
         "prerequisites": [],
         "difficulty": 3,
         "topics": [
@@ -1311,7 +1425,9 @@
         "slug": "robot-name",
         "name": "Robot Name",
         "uuid": "907f0a97-3f9d-42d3-843d-19608f613f49",
-        "practices": [],
+        "practices": [
+          "tcloo-inheritance-and-mixins"
+        ],
         "prerequisites": [],
         "difficulty": 3,
         "topics": [
@@ -1323,7 +1439,9 @@
         "slug": "sieve",
         "name": "Sieve",
         "uuid": "3ab0e3e8-17b9-416d-b1a6-e71aa362e89a",
-        "practices": [],
+        "practices": [
+          "lists"
+        ],
         "prerequisites": [],
         "difficulty": 3,
         "topics": [
@@ -1338,7 +1456,9 @@
         "slug": "simple-cipher",
         "name": "Simple Cipher",
         "uuid": "8184422b-722d-4849-8e84-10fd9613f498",
-        "practices": [],
+        "practices": [
+          "substrings"
+        ],
         "prerequisites": [],
         "difficulty": 3,
         "topics": [
@@ -1351,7 +1471,9 @@
         "slug": "spiral-matrix",
         "name": "Spiral Matrix",
         "uuid": "323cbcf1-5176-4b8f-82ca-3a8f155640ab",
-        "practices": [],
+        "practices": [
+          "coroutines"
+        ],
         "prerequisites": [],
         "difficulty": 3,
         "topics": [
@@ -1364,7 +1486,9 @@
         "slug": "square-root",
         "name": "Square Root",
         "uuid": "7a8a7928-38f1-4c5d-a0cd-d7fba67d66a3",
-        "practices": [],
+        "practices": [
+          "numbers"
+        ],
         "prerequisites": [],
         "difficulty": 3,
         "topics": [
@@ -1378,8 +1502,7 @@
         "name": "Strain",
         "uuid": "ae8faf16-c53b-4b3d-bb4f-416ce36d0df6",
         "practices": [
-          "uplevel-and-control-structures",
-          "variable-scope"
+          "procedures"
         ],
         "prerequisites": [],
         "difficulty": 3,
@@ -1393,7 +1516,9 @@
         "slug": "twelve-days",
         "name": "Twelve Days",
         "uuid": "98fbfacc-534f-4896-b7e1-a4a9bd80a35b",
-        "practices": [],
+        "practices": [
+          "string-formatting"
+        ],
         "prerequisites": [],
         "difficulty": 3,
         "topics": [
@@ -1405,7 +1530,9 @@
         "slug": "variable-length-quantity",
         "name": "Variable Length Quantity",
         "uuid": "9c26f950-594c-4c79-93cd-f640357d0873",
-        "practices": [],
+        "practices": [
+          "string-formatting"
+        ],
         "prerequisites": [],
         "difficulty": 3,
         "topics": [
@@ -1417,7 +1544,9 @@
         "slug": "word-count",
         "name": "Word Count",
         "uuid": "67e6488d-8bf0-401d-b70d-689a37661781",
-        "practices": [],
+        "practices": [
+          "strings"
+        ],
         "prerequisites": [],
         "difficulty": 3,
         "topics": [
@@ -1429,7 +1558,9 @@
         "slug": "allergies",
         "name": "Allergies",
         "uuid": "b063390e-d4fb-4c8a-98c1-f140e2d8feb4",
-        "practices": [],
+        "practices": [
+          "uplevel-and-control-structures"
+        ],
         "prerequisites": [],
         "difficulty": 4,
         "topics": [
@@ -1441,7 +1572,9 @@
         "slug": "binary-search",
         "name": "Binary Search",
         "uuid": "4153efa2-1c40-4dff-b1be-e03398a57ffb",
-        "practices": [],
+        "practices": [
+          "numbers"
+        ],
         "prerequisites": [],
         "difficulty": 4,
         "topics": [
@@ -1453,7 +1586,9 @@
         "slug": "circular-buffer",
         "name": "Circular Buffer",
         "uuid": "94aef48d-d4fa-49c7-9c9a-08a628651bd7",
-        "practices": [],
+        "practices": [
+          "tcloo-state-and-encapsulation"
+        ],
         "prerequisites": [],
         "difficulty": 4,
         "topics": [
@@ -1465,7 +1600,9 @@
         "slug": "crypto-square",
         "name": "Crypto Square",
         "uuid": "139774f8-3163-4f9f-8c99-fc7db27afeec",
-        "practices": [],
+        "practices": [
+          "regular-expressions"
+        ],
         "prerequisites": [],
         "difficulty": 4,
         "topics": [
@@ -1480,7 +1617,9 @@
         "slug": "custom-set",
         "name": "Custom Set",
         "uuid": "403beab2-c1fe-4858-a57b-47c642111f06",
-        "practices": [],
+        "practices": [
+          "tcloo-basics"
+        ],
         "prerequisites": [],
         "difficulty": 4,
         "topics": [
@@ -1492,7 +1631,9 @@
         "slug": "dominoes",
         "name": "Dominoes",
         "uuid": "a9a501cd-e1a1-4713-a411-8ec84d1e6912",
-        "practices": [],
+        "practices": [
+          "lists"
+        ],
         "prerequisites": [],
         "difficulty": 4,
         "topics": [
@@ -1505,7 +1646,9 @@
         "slug": "food-chain",
         "name": "Food Chain",
         "uuid": "da8acc2a-b873-4058-963d-e13a04a84e85",
-        "practices": [],
+        "practices": [
+          "strings-and-lists"
+        ],
         "prerequisites": [],
         "difficulty": 4,
         "topics": [
@@ -1520,7 +1663,9 @@
         "slug": "grade-school",
         "name": "Grade School",
         "uuid": "cdb8317d-311d-4935-ac39-414d23bffb18",
-        "practices": [],
+        "practices": [
+          "error-handling"
+        ],
         "prerequisites": [],
         "difficulty": 4,
         "topics": [
@@ -1532,7 +1677,9 @@
         "slug": "linked-list",
         "name": "Linked List",
         "uuid": "549b66d1-f864-4b5c-81f4-fc2aa61e7a8f",
-        "practices": [],
+        "practices": [
+          "tcloo-state-and-encapsulation"
+        ],
         "prerequisites": [],
         "difficulty": 4,
         "topics": [
@@ -1543,7 +1690,9 @@
         "slug": "nth-prime",
         "name": "Nth Prime",
         "uuid": "7e630f04-5f28-4afe-b913-f4b81ceaa701",
-        "practices": [],
+        "practices": [
+          "coroutines"
+        ],
         "prerequisites": [],
         "difficulty": 4,
         "topics": [
@@ -1557,7 +1706,9 @@
         "slug": "ocr-numbers",
         "name": "OCR Numbers",
         "uuid": "2ba0b786-757f-454a-b7cc-9434fc6666f0",
-        "practices": [],
+        "practices": [
+          "strings-and-lists"
+        ],
         "prerequisites": [],
         "difficulty": 4,
         "topics": [
@@ -1571,7 +1722,9 @@
         "slug": "pascals-triangle",
         "name": "Pascal's Triangle",
         "uuid": "935a5e4d-389d-44b1-a069-a8a5ac6d3357",
-        "practices": [],
+        "practices": [
+          "uplevel-and-control-structures"
+        ],
         "prerequisites": [],
         "difficulty": 4,
         "topics": [
@@ -1585,7 +1738,9 @@
         "slug": "rational-numbers",
         "name": "Rational Numbers",
         "uuid": "20410cdc-b085-4cba-9126-8b4e41d3872b",
-        "practices": [],
+        "practices": [
+          "tcloo-basics"
+        ],
         "prerequisites": [],
         "difficulty": 4,
         "topics": [
@@ -1597,7 +1752,9 @@
         "slug": "run-length-encoding",
         "name": "Run-Length Encoding",
         "uuid": "1597d6c8-f695-4566-8f76-656d026ecc0a",
-        "practices": [],
+        "practices": [
+          "dynamic-evaluation"
+        ],
         "prerequisites": [],
         "difficulty": 4,
         "topics": [
@@ -1623,7 +1780,9 @@
         "slug": "secret-handshake",
         "name": "Secret Handshake",
         "uuid": "e67f2ef3-51b8-4fa9-bc83-fba5a057a232",
-        "practices": [],
+        "practices": [
+          "lambdas-and-apply"
+        ],
         "prerequisites": [],
         "difficulty": 4,
         "topics": [
@@ -1636,7 +1795,9 @@
         "slug": "simple-linked-list",
         "name": "Simple Linked List",
         "uuid": "d9b921bd-219a-45cb-aae7-673816bc21d7",
-        "practices": [],
+        "practices": [
+          "uplevel-and-control-structures"
+        ],
         "prerequisites": [],
         "difficulty": 4,
         "topics": [
@@ -1648,7 +1809,9 @@
         "slug": "swift-scheduling",
         "name": "Swift Scheduling",
         "uuid": "e6ab1dea-ad65-499b-ab5e-140d4d76420e",
-        "practices": [],
+        "practices": [
+          "time-and-dates"
+        ],
         "prerequisites": [],
         "difficulty": 4
       },
@@ -1656,7 +1819,9 @@
         "slug": "transpose",
         "name": "Transpose",
         "uuid": "20c0585d-5374-4c2e-997e-f522c1036e35",
-        "practices": [],
+        "practices": [
+          "argument-expansion"
+        ],
         "prerequisites": [],
         "difficulty": 4,
         "topics": [
@@ -1669,7 +1834,9 @@
         "slug": "wordy",
         "name": "Wordy",
         "uuid": "229107d3-842c-4da7-85b6-69d00d95827d",
-        "practices": [],
+        "practices": [
+          "dynamic-evaluation"
+        ],
         "prerequisites": [],
         "difficulty": 4,
         "topics": [
@@ -1683,7 +1850,9 @@
         "slug": "yacht",
         "name": "Yacht",
         "uuid": "866a0b34-0123-4002-97bd-b15ddfe43454",
-        "practices": [],
+        "practices": [
+          "tcloo-basics"
+        ],
         "prerequisites": [],
         "difficulty": 4,
         "topics": [
@@ -1712,7 +1881,9 @@
         "slug": "bowling",
         "name": "Bowling",
         "uuid": "2f8f4c2d-6533-4552-9caa-ebd8a886a0c5",
-        "practices": [],
+        "practices": [
+          "error-handling"
+        ],
         "prerequisites": [],
         "difficulty": 5,
         "topics": [
@@ -1725,7 +1896,9 @@
         "slug": "change",
         "name": "Change",
         "uuid": "298d3156-c557-421d-81a6-15784eecdbca",
-        "practices": [],
+        "practices": [
+          "error-handling"
+        ],
         "prerequisites": [],
         "difficulty": 5,
         "topics": [
@@ -1739,7 +1912,9 @@
         "slug": "game-of-life",
         "name": "Conway's Game of Life",
         "uuid": "2aa71bec-4479-432f-a2e3-ed88c9508553",
-        "practices": [],
+        "practices": [
+          "conditionals"
+        ],
         "prerequisites": [],
         "difficulty": 5
       },
@@ -1747,7 +1922,9 @@
         "slug": "flower-field",
         "name": "Flower Field",
         "uuid": "141a355c-8291-4037-9e29-43e4fd014709",
-        "practices": [],
+        "practices": [
+          "strings-and-lists"
+        ],
         "prerequisites": [],
         "difficulty": 5
       },
@@ -1755,7 +1932,9 @@
         "slug": "killer-sudoku-helper",
         "name": "Killer Sudoku Helper",
         "uuid": "9e4e8c2f-7cf6-4660-a3bd-8998cd3e21fb",
-        "practices": [],
+        "practices": [
+          "variable-scope"
+        ],
         "prerequisites": [],
         "difficulty": 5
       },
@@ -1763,7 +1942,9 @@
         "slug": "knapsack",
         "name": "Knapsack",
         "uuid": "4c191221-48cb-4474-9ef5-dda66008effe",
-        "practices": [],
+        "practices": [
+          "arrays"
+        ],
         "prerequisites": [],
         "difficulty": 5,
         "topics": [
@@ -1808,7 +1989,9 @@
         "slug": "parallel-letter-frequency",
         "name": "Parallel Letter Frequency",
         "uuid": "30fb6afc-31a4-4691-b6fb-f64ab8d806ab",
-        "practices": [],
+        "practices": [
+          "regular-expressions"
+        ],
         "prerequisites": [],
         "difficulty": 5,
         "topics": [
@@ -1820,7 +2003,9 @@
         "slug": "poker",
         "name": "Poker",
         "uuid": "903f6e3d-d772-4540-ba7d-350f7c7a5a1b",
-        "practices": [],
+        "practices": [
+          "dictionaries"
+        ],
         "prerequisites": [],
         "difficulty": 5,
         "topics": [
@@ -1834,7 +2019,9 @@
         "slug": "pythagorean-triplet",
         "name": "Pythagorean Triplet",
         "uuid": "f0eead50-2fc7-4745-a288-bb44276d9366",
-        "practices": [],
+        "practices": [
+          "numbers"
+        ],
         "prerequisites": [],
         "difficulty": 5,
         "topics": [
@@ -1846,7 +2033,9 @@
         "slug": "relative-distance",
         "name": "Relative Distance",
         "uuid": "2e8ddc90-9d75-45d4-b24c-00c6889c97f2",
-        "practices": [],
+        "practices": [
+          "dictionaries"
+        ],
         "prerequisites": [],
         "difficulty": 5
       },
@@ -1854,7 +2043,9 @@
         "slug": "saddle-points",
         "name": "Saddle Points",
         "uuid": "180d248a-319b-4146-9389-c2e45bf181d3",
-        "practices": [],
+        "practices": [
+          "lists"
+        ],
         "prerequisites": [],
         "difficulty": 5,
         "topics": [
@@ -1868,7 +2059,9 @@
         "slug": "satellite",
         "name": "Satellite",
         "uuid": "a69800cb-0f2b-44cd-bb50-a6a222ba980d",
-        "practices": [],
+        "practices": [
+          "lists"
+        ],
         "prerequisites": [],
         "difficulty": 5,
         "topics": [
@@ -1882,7 +2075,9 @@
         "slug": "split-second-stopwatch",
         "name": "Split-Second Stopwatch",
         "uuid": "4410e570-70a6-4030-afa2-e457077ff334",
-        "practices": [],
+        "practices": [
+          "time-and-dates"
+        ],
         "prerequisites": [],
         "difficulty": 5
       },
@@ -1890,7 +2085,9 @@
         "slug": "state-of-tic-tac-toe",
         "name": "State of Tic-Tac-Toe",
         "uuid": "8e616fd7-5368-4c18-bb94-b50e9bd1677b",
-        "practices": [],
+        "practices": [
+          "variable-scope"
+        ],
         "prerequisites": [],
         "difficulty": 5
       },
@@ -1898,7 +2095,9 @@
         "slug": "tournament",
         "name": "Tournament",
         "uuid": "9f6f38d0-19da-409c-898a-3b0a58195ca9",
-        "practices": [],
+        "practices": [
+          "file-io"
+        ],
         "prerequisites": [],
         "difficulty": 5,
         "topics": [
@@ -1927,7 +2126,9 @@
         "slug": "alphametics",
         "name": "Alphametics",
         "uuid": "972f9cb1-7b99-49b9-b5e8-f91ecc8064f4",
-        "practices": [],
+        "practices": [
+          "dynamic-evaluation"
+        ],
         "prerequisites": [],
         "difficulty": 6,
         "topics": [
@@ -1939,7 +2140,9 @@
         "slug": "baffling-birthdays",
         "name": "Baffling Birthdays",
         "uuid": "ca741f47-733e-4244-a9bf-8aca11c87d9e",
-        "practices": [],
+        "practices": [
+          "time-and-dates"
+        ],
         "prerequisites": [],
         "difficulty": 6
       },
@@ -1947,7 +2150,9 @@
         "slug": "binary-search-tree",
         "name": "Binary Search Tree",
         "uuid": "19ffe973-5cda-4521-9e09-267cea1946fe",
-        "practices": [],
+        "practices": [
+          "uplevel-and-control-structures"
+        ],
         "prerequisites": [],
         "difficulty": 6,
         "topics": [
@@ -1961,7 +2166,9 @@
         "slug": "forth",
         "name": "Forth",
         "uuid": "186ab177-4da2-4b59-abbd-3e01bf64fe49",
-        "practices": [],
+        "practices": [
+          "string-comparison"
+        ],
         "prerequisites": [],
         "difficulty": 6,
         "topics": [
@@ -1975,7 +2182,9 @@
         "slug": "grep",
         "name": "Grep",
         "uuid": "815499f3-225b-4f07-9d7e-201ff8264fcc",
-        "practices": [],
+        "practices": [
+          "file-io"
+        ],
         "prerequisites": [],
         "difficulty": 6,
         "topics": [
@@ -1994,7 +2203,9 @@
         "slug": "intergalactic-transmission",
         "name": "Intergalactic Transmission",
         "uuid": "ef7dcceb-3770-4ea9-8ea0-81816b7043e8",
-        "practices": [],
+        "practices": [
+          "string-formatting"
+        ],
         "prerequisites": [],
         "difficulty": 6
       },
@@ -2002,7 +2213,9 @@
         "slug": "palindrome-products",
         "name": "Palindrome Products",
         "uuid": "a7a91017-bbbc-432c-a3f0-5900f1adda75",
-        "practices": [],
+        "practices": [
+          "namespaces"
+        ],
         "prerequisites": [],
         "difficulty": 6,
         "topics": [
@@ -2014,7 +2227,9 @@
         "slug": "piecing-it-together",
         "name": "Piecing It Together",
         "uuid": "64743d4b-babb-4739-b879-200915fe977c",
-        "practices": [],
+        "practices": [
+          "error-handling"
+        ],
         "prerequisites": [],
         "difficulty": 6
       },
@@ -2022,7 +2237,9 @@
         "slug": "prism",
         "name": "Prism",
         "uuid": "c960218c-7e6b-4c67-8f03-08a59a7d2ed4",
-        "practices": [],
+        "practices": [
+          "dictionaries"
+        ],
         "prerequisites": [],
         "difficulty": 6
       },
@@ -2030,7 +2247,9 @@
         "slug": "rail-fence-cipher",
         "name": "Rail Fence Cipher",
         "uuid": "14fa64f8-11b4-42d5-a154-fcd9a4317422",
-        "practices": [],
+        "practices": [
+          "coroutines"
+        ],
         "prerequisites": [],
         "difficulty": 6,
         "topics": [
@@ -2045,7 +2264,9 @@
         "slug": "robot-simulator",
         "name": "Robot Simulator",
         "uuid": "6730bf31-91aa-4c43-921f-a5b097931ffa",
-        "practices": [],
+        "practices": [
+          "tcloo-state-and-encapsulation"
+        ],
         "prerequisites": [],
         "difficulty": 6,
         "topics": [
@@ -2164,9 +2385,7 @@
         "slug": "paasio",
         "name": "PaaS I/O",
         "uuid": "1a85e7e7-1b79-42da-82a4-a4f6542890b4",
-        "practices": [
-          "virtual-channels"
-        ],
+        "practices": [],
         "prerequisites": [],
         "difficulty": 8
       },

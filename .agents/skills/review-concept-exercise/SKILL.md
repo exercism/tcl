@@ -28,7 +28,7 @@ Only read files, run read-only validation commands (`bin/test_one_exercise`, `bi
    - If the user says something contextual such as "review this", infer `<exercise-slug>` from the exercise or concept most recently created or discussed in the conversation (for example, via `add-concept-exercise`).
    - Only ask the user to clarify if no exercise or concept can be identified from input or context.
 2. Read `config.json` in the repository root under `.exercises.concept` to find `<exercise-slug>` and its associated `concepts` array, `prerequisites`, `practices`, and `difficulty`.
-3. Read `LEARNING_PATH_ROADMAP.md` to trace the concept's **Prerequisites**, **Teaches** list, and **Concept Exercise Idea**.
+3. Read `docs/learning-path-development/LEARNING_PATH_ROADMAP.md` to trace the concept's **Prerequisites**, **Teaches** list, and **Concept Exercise Idea**.
 4. Read `concepts/<concept-slug>/introduction.md` (and `concepts/<prereq>/introduction.md` when needed) to establish exactly what the learner knows before starting the exercise.
 5. Read [docs/track_topics/tcl-conventions.md](../../../docs/track_topics/tcl-conventions.md), [AGENTS.md](../../../AGENTS.md), and the **Learner Workflow and Persona** section of [review-concept-docs](../review-concept-docs/SKILL.md) so the documentation review adopts the same junior-developer persona.
 
@@ -62,7 +62,7 @@ Check `.docs/instructions.md` (adopting the junior-developer learner persona fro
   Flag abrupt transitions, unclear or dense sentences, jargon without context, or cognitive overload.
 - **Task completeness and clarity**: Opens with a clear story followed by numbered tasks (`## 1. ...`, `## 2. ...`).
   Every task clearly specifies the procedure name(s), parameter names/types/order, return value, edge cases, and error behavior (if any), with short `tcl` code examples where helpful.
-- **Prerequisite alignment**: Uses only Tcl concepts, syntax, and terminology taught in `concepts/<concept-slug>/introduction.md` and its prerequisites in `LEARNING_PATH_ROADMAP.md`, without assuming untaught concepts.
+- **Prerequisite alignment**: Uses only Tcl concepts, syntax, and terminology taught in `concepts/<concept-slug>/introduction.md` and its prerequisites in `docs/learning-path-development/LEARNING_PATH_ROADMAP.md`, without assuming untaught concepts.
 - **Markdown style (`AGENTS.md`)**:
   - Level-1 heading (`# ...`) and heading levels increase by at most 1.
   - Blank line before and after every heading and every list.
@@ -106,7 +106,7 @@ Check `.docs/hints.md` and metadata:
   - Clear variable names, minimal complexity, no dead code or diagnostic `puts` statements.
 - **Pedagogical alignment**:
   - Models clean style for learners using the target concept and its prerequisites.
-  - Avoids untaught advanced Tcl features from later concepts in `LEARNING_PATH_ROADMAP.md` unless already covered by prerequisites.
+  - Avoids untaught advanced Tcl features from later concepts in `docs/learning-path-development/LEARNING_PATH_ROADMAP.md` unless already covered by prerequisites.
 - **Formatting**: 4-space indentation and LF line endings.
 
 ### 5. Present the Review
