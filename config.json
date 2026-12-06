@@ -500,6 +500,19 @@
           "dynamic-evaluation"
         ],
         "status": "wip"
+      },
+      {
+        "slug": "async-poller",
+        "name": "Async Poller",
+        "uuid": "8338c161-c8dc-420b-9094-04b57a1d2dfe",
+        "concepts": [
+          "async-coroutines"
+        ],
+        "prerequisites": [
+          "coroutines",
+          "event-loop"
+        ],
+        "status": "wip"
       }
     ],
     "practice": [
