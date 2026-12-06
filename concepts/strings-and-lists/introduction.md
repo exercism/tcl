@@ -28,6 +28,16 @@ puts [split "a, b; c" ",; "]
 ```
 
 If you omit `splitChars`, `split` splits on any whitespace character.
+Each whitespace character is a separator on its own, not a run of whitespace, so consecutive whitespace characters produce empty elements:
+
+```tcl
+puts [split "a   b"]
+# => a {} {} b
+
+puts [llength [split "a   b"]]
+# => 4
+```
+
 If you pass an empty string `""` as `splitChars`, `split` splits `string` into a list of individual characters:
 
 ```tcl
@@ -74,6 +84,7 @@ puts [string map {"a" "b" "b" "c"} "abc"]
 Pass `-nocase` to match keys case-insensitively:
 
 ```tcl
-puts [string map -nocase {"token=" "token=REDACTED" "secret" "***"} "TOKEN=abc SECRET"]
+set map {"token" "token=REDACTED" "secret" "***"}
+puts [string map -nocase $map "TOKEN SECRET"]
 # => token=REDACTED ***
 ```

@@ -63,7 +63,7 @@ puts [expr {bool($flag)}]
 ```
 
 Avoid comparing boolean values with the `==` equality operator (such as `expr {$flag == true}` or `expr {$flag == 1}`).
-In Tcl, `==` falls back to string comparison when either side is non-numeric, so `expr {"true" == 1}` and `expr {"yes" == "true"}` both evaluate to `0`!
+In Tcl, `==` falls back to string comparison when either side is non-numeric, so `expr {"true" == 1}` and `expr {"yes" == "true"}` both evaluate to `0` (false)!
 Instead, use the boolean values directly (as shown in the example above).
 
 ## Validating Booleans with `string is boolean`

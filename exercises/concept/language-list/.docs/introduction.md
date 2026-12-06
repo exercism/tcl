@@ -4,7 +4,7 @@
 
 In Tcl, a list is an ordered sequence of elements.
 Tcl lists are **value-based**: most list commands take a list value and return a new list without modifying any variable.
-Only `lappend` and `lset` take a **variable name** (without `$`) and update that variable in place.
+Only `lappend`, `lset` and `lpop` take a **variable name** (without `$`) and update that variable in place.
 
 ### Creating Lists (`list`)
 

@@ -128,8 +128,9 @@ puts [valid_ascii_ident "café_1"]   ;# => 0
 
 ### `-strict` and `-failindex`
 
-- **Always include `-strict` when empty strings are invalid**: Without `-strict`, `string is <class> ""` returns `1` for every class (a historical convenience for validating partially typed GUI entry widgets).
+- **Always include `-strict` when empty strings are invalid**: Without `-strict`, `string is <class> ""` returns `1` for every class.
   With `-strict`, `""` returns `0`.
+  - Omitting `-strict` is useful when validating Tk widgets, where an empty value (such as a field the user has not filled in yet) should not be treated as a failure.
 - **Pinpointing invalid input with `-failindex varname`**: Pass a **variable name** (without `$`).
   When `string is` returns `0`, Tcl sets `varname` to the zero-based codepoint index of the first character that failed validation (`0` when `""` fails under `-strict`).
   When `string is` returns `1`, Tcl **does not modify** `varname` -- if `varname` was unset, it stays unset, and if it held a previous value, it keeps that value.

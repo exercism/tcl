@@ -65,7 +65,7 @@ You will learn more about I/O channels in a later concept.
 
 ## Procedures with `proc` and `return`
 
-Tcl uses the term "procedure" where other languages use terms like function or subroutine.
+Tcl uses the term "procedure" where other languages use a term like function or subroutine.
 Define a procedure using the `proc` command:
 
 ```tcl
@@ -79,6 +79,19 @@ A `proc` call takes three arguments:
 1. The procedure name (`add`).
 2. The parameter list (`{a b}`).
 3. The procedure body (`{ ... }`).
+
+Parameter names are separated by spaces, not commas.
+A procedure with no parameters still needs an empty parameter list, written as `{}`:
+
+```tcl
+proc version {} {
+    return "1.0"
+}
+
+proc full_name {first last} {
+    return "$first $last"
+}
+```
 
 Variables created inside a procedure are local to that procedure by default.
 
@@ -99,6 +112,16 @@ proc double_implicit {n} {
 
 Use `return` when exiting a procedure early or when you want to make the returned value clear to readers.
 Calling `return` with no arguments returns an empty string.
+
+## Arithmetic with `expr`
+
+Tcl does not evaluate mathematical expressions directly: as with everything else in Tcl, arithmetic is done by a command.
+That command is `expr`.
+Wrap the expression in braces (`{...}`) so Tcl evaluates it cleanly:
+
+```tcl
+set sum [expr {1 + 2 + 3}]
+```
 
 ## Comments
 

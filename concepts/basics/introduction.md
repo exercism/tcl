@@ -31,7 +31,7 @@ puts "Hello, World!"
 
 ## Procedures (`proc` and `return`)
 
-Tcl uses the term "procedure" where other languages use terms like function or subroutine.
+Tcl uses the term "procedure" where other languages use a term like function or subroutine.
 Define reusable procedures with `proc`, which takes a name, a space-separated parameter list in braces (`{}` if there are no parameters), and a body in braces.
 
 ```tcl
@@ -61,7 +61,8 @@ Use `return` when you want to exit early or make the return value explicit.
 
 ## Arithmetic (`expr`)
 
-Tcl does not evaluate mathematical operators directly as commands, so use the `expr` command to perform arithmetic.
+Tcl does not evaluate mathematical expressions directly: as with everything else in Tcl, arithmetic is done by a command.
+That command is `expr`.
 Wrap the expression in braces (`{...}`) so Tcl evaluates it cleanly.
 
 ```tcl
@@ -70,7 +71,7 @@ set sum [expr {1 + 2 + 3}]
 
 ## Comments (`#`)
 
-A `#` starts a comment, but only where Tcl expects a command name -- at the start of a line or immediately after a semicolon.
+A `#` starts a comment, but only where Tcl expects a command name -- at the start of a line or after a semicolon.
 
 ```tcl
 # This is a valid comment.
