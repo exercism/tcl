@@ -333,7 +333,7 @@ This branch covers Tcl's event-driven concurrency, coroutines, and interpreter s
 - **Teaches**: `coroutine`, `yield`, `yieldto`, `info coroutine`, generators, and cooperative state machines.
 - **Concept Exercise Idea**: *Take-a-Number* (existing story: `take-a-number`, adapted for coroutines) — build a stateful ticket-dispenser machine using `coroutine` and `yield`.
 
-### `async-coroutines`
+### `async-coroutines` ✅
 
 - **Prerequisites**: `coroutines`, `event-loop`
 - **Teaches**: Combining `coroutine` with `after` and `chan event` to write sequential-looking asynchronous I/O without callback pyramids.

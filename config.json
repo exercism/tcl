@@ -500,6 +500,19 @@
           "dynamic-evaluation"
         ],
         "status": "wip"
+      },
+      {
+        "slug": "async-poller",
+        "name": "Async Poller",
+        "uuid": "8338c161-c8dc-420b-9094-04b57a1d2dfe",
+        "concepts": [
+          "async-coroutines"
+        ],
+        "prerequisites": [
+          "coroutines",
+          "event-loop"
+        ],
+        "status": "wip"
       }
     ],
     "practice": [
@@ -2410,6 +2423,11 @@
       "uuid": "b1b08100-7caf-4546-8a1a-5432821e2822",
       "slug": "child-interpreters",
       "name": "Child Interpreters"
+    },
+    {
+      "uuid": "85f7ab6f-29d2-41fd-870c-84a75463414d",
+      "slug": "async-coroutines",
+      "name": "Async Coroutines"
     }
   ],
   "key_features": [

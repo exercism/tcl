@@ -1,0 +1,17 @@
+{
+  "authors": [
+    "glennj"
+  ],
+  "files": {
+    "solution": [
+      "async-poller.tcl"
+    ],
+    "test": [
+      "async-poller.test"
+    ],
+    "exemplar": [
+      ".meta/exemplar.tcl"
+    ]
+  },
+  "blurb": "Learn how to combine coroutines with after timers and chan event handlers to write sequential-looking asynchronous code."
+}

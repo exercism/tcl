@@ -1,0 +1,18 @@
+[
+  {
+    "url": "https://www.tcl-lang.org/man/tcl9.0/TclCmd/coroutine.html",
+    "description": "Official Tcl 9.0 manual page for coroutine, yield, and yieldto."
+  },
+  {
+    "url": "https://www.tcl-lang.org/man/tcl9.0/TclCmd/after.html",
+    "description": "Official Tcl 9.0 manual page for scheduling and canceling timers with after."
+  },
+  {
+    "url": "https://www.tcl-lang.org/man/tcl9.0/TclCmd/chan.html",
+    "description": "Official Tcl 9.0 manual page for chan event and non-blocking channel configuration."
+  },
+  {
+    "url": "https://www.tcl-lang.org/man/tcl9.0/TclCmd/vwait.html",
+    "description": "Official Tcl 9.0 manual page for entering the event loop with vwait."
+  }
+]
