@@ -14,5 +14,9 @@
   {
     "url": "https://www.tcl-lang.org/man/tcl9.0/TclCmd/try.html",
     "description": "Official Tcl 9.0 manual page for try, including finally and on/trap clauses for resource cleanup and return-code handling."
+  },
+  {
+    "url": "https://wiki.tcl-lang.org/page/New+Control+Structures",
+    "description": "Tcler's Wiki page with community examples of custom control structures built with uplevel."
   }
 ]

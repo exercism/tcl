@@ -10,5 +10,9 @@
   {
     "url": "https://www.tcl-lang.org/man/tcl9.0/TclCmd/transchan.html",
     "description": "Official Tcl 9.0 manual page detailing the stacked channel transform protocol."
+  },
+  {
+    "url": "https://core.tcl-lang.org/tips/doc/trunk/tip/230.md",
+    "description": "TIP 230: Tcl Channel Transformation Reflection -- the design proposal behind chan push."
   }
 ]

@@ -542,7 +542,9 @@
         "slug": "micro-blog",
         "name": "Micro Blog",
         "uuid": "30db7285-708b-4822-ba3c-285126a68cea",
-        "practices": [],
+        "practices": [
+          "strings"
+        ],
         "prerequisites": [],
         "difficulty": 1
       },
@@ -648,7 +650,9 @@
         "slug": "gigasecond",
         "name": "Gigasecond",
         "uuid": "5e9ff45a-55ad-460b-9fcb-48492a67d7e3",
-        "practices": [],
+        "practices": [
+          "time-and-dates"
+        ],
         "prerequisites": [],
         "difficulty": 2,
         "topics": [
@@ -716,7 +720,9 @@
         "slug": "matching-brackets",
         "name": "Matching Brackets",
         "uuid": "d0a98b95-19cd-4960-af4c-baa82044ffc2",
-        "practices": [],
+        "practices": [
+          "quoting-and-substitution"
+        ],
         "prerequisites": [],
         "difficulty": 2,
         "topics": [
@@ -1062,7 +1068,9 @@
         "slug": "error-handling",
         "name": "Error Handling",
         "uuid": "bead03bc-099a-4d3e-877e-460ff102eed2",
-        "practices": [],
+        "practices": [
+          "error-handling"
+        ],
         "prerequisites": [],
         "difficulty": 3,
         "topics": [
@@ -1369,7 +1377,10 @@
         "slug": "strain",
         "name": "Strain",
         "uuid": "ae8faf16-c53b-4b3d-bb4f-416ce36d0df6",
-        "practices": [],
+        "practices": [
+          "uplevel-and-control-structures",
+          "variable-scope"
+        ],
         "prerequisites": [],
         "difficulty": 3,
         "topics": [
@@ -1766,7 +1777,9 @@
         "slug": "list-ops",
         "name": "List Ops",
         "uuid": "303fc16b-9fcb-45a7-84a7-0df46bda879f",
-        "practices": [],
+        "practices": [
+          "lambdas-and-apply"
+        ],
         "prerequisites": [],
         "difficulty": 5,
         "topics": [
@@ -2151,7 +2164,9 @@
         "slug": "paasio",
         "name": "PaaS I/O",
         "uuid": "1a85e7e7-1b79-42da-82a4-a4f6542890b4",
-        "practices": [],
+        "practices": [
+          "virtual-channels"
+        ],
         "prerequisites": [],
         "difficulty": 8
       },
