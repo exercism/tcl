@@ -1,0 +1,7 @@
+{
+  "authors": [
+    "glennj"
+  ],
+  "contributors": [],
+  "blurb": "Write sequential-looking asynchronous code by combining coroutines with after timers and chan event handlers."
+}

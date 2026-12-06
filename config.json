@@ -2410,6 +2410,11 @@
       "uuid": "b1b08100-7caf-4546-8a1a-5432821e2822",
       "slug": "child-interpreters",
       "name": "Child Interpreters"
+    },
+    {
+      "uuid": "85f7ab6f-29d2-41fd-870c-84a75463414d",
+      "slug": "async-coroutines",
+      "name": "Async Coroutines"
     }
   ],
   "key_features": [
