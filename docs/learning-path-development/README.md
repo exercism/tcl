@@ -1,5 +1,7 @@
 # Creating the Tcl Track Learning Path
 
+(Yes, this was written by an LLM (two actually), but I did direct it through a few revisions.)
+
 For a long time, the Exercism Tcl track had 140 practice exercises and a working test runner, but no structured learning path.
 Like many volunteer-maintained tracks, adding 30 or 40 concepts and concept exercises by hand felt hard to fit into spare hours.
 
@@ -34,10 +36,10 @@ Whenever I had to clean something up by hand, I updated the relevant skill at th
 ## Adjusting the Roadmap
 
 A syllabus looks clean on paper until you try to write a focused exercise for each node.
-My early plan made "everything is a string" the third concept, but interpreter internals are background reading, not something a beginner should have to pass first.
+My early plan made Tcl's (in)famous "everything is a string" philosophy the third concept, but interpreter internals are background reading, not something a beginner should have to pass first.
 I moved that material into a [history article][history-doc] and taught variables instead.
 
-The original `strings` concept also tried to cover far too much for one exercise, so I split it into several smaller ones.
+The original strings concept also tried to cover far too much for one exercise, so I split it into several smaller ones.
 With single-purpose concepts, the work went much more smoothly.
 
 ## Adding Reviews
@@ -76,10 +78,17 @@ Two working documents from it are kept in this directory:
 - [LEARNING_PATH_ROADMAP.md][roadmap]: the concept graph, per-concept scope, exercise ideas, and cleanup checklist.
 - [practice_exercise_concepts.md][practice-mapping]: the concepts demonstrated by each practice exercise's example solution.
 
+## Going forward
+
+I do need to take a run through the learning path, closely reading the docs, and giving everything a final polish.
+There are some bespoke exercises in here: I need to find icons for them.
+Maintainers need to be asked to give it a look.
+Then I can flip the concept exercises on and promote their statuses to "beta".
+
 ## Takeaways for Other Track Maintainers
 
 - **Write down track conventions first**, so you don't repeat them in every prompt.
-- **Check your test runner for `task_id` support early**, since concept exercises need it.
+- **Check your test runner for task_id support early**, since concept exercises need it.
 - **Turn the steps into skills, and update them as soon as you see a flaw.**
 - **Run every code block and test.**
   Prose can sound plausible while subtly misstating behavior.
