@@ -86,6 +86,8 @@ Weak criteria ("make it work") require constant clarification.
 - Ensure that both headers and lists have a blank line before and after them.
 - Give every markdown document a level-1 heading (`# ...`), and only increase subheading levels by 1 (for example, `#` to `##`, not `#` to `###`).
 - Use reference-style (anchor) markdown links (for example, `[label][id]` with `[id]: url` at the bottom of the file) rather than inline links.
+- Heading anchors on exercism.org pages are prefixed with `h-`.
+  For example, the "Internal Representations and Shimmering" heading in `docs/HISTORY.md` is `https://exercism.org/docs/tracks/tcl/history#h-internal-representations-and-shimmering`.
 
 ## Finishing
 
