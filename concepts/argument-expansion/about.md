@@ -47,8 +47,10 @@ Historically, Tcl code used `eval` to splice a list into a command:
 Using `eval` in that way has two major drawbacks:
 
 - **Injection and double substitution**: `eval` concatenates its arguments with spaces and parses the resulting string as a Tcl script. If an argument contains `[...]`, `$var`, or `;`, `eval` may execute unintended code or fail on unbalanced quotes.
-- **Shimmering**: Converting a native list into a string and re-parsing it discards the list's internal representation (`Tcl_Obj` shimmering), hurting performance.
+- **[Shimmering][shimmering]**: Converting a list into a string and re-parsing it discards the list's internal representation, hurting performance.
 
-`{*}` operates directly on the `Tcl_Obj` list representation without stringification or script re-parsing, making it both safe against injection and fast.
+`{*}` operates directly on the list value without stringification or script re-parsing, making it both safe against injection and fast.
 
 Note that `{*}` is a syntactic construct recognized by the Tcl parser, not a command -- it cannot be stored in a variable or constructed dynamically.
+
+[shimmering]: https://exercism.org/docs/tracks/tcl/history#h-internal-representations-and-shimmering
