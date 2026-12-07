@@ -14,9 +14,17 @@ proc hasItem {pairs item} {
     return [info exists stock($item)]
 }
 
+proc getQuantity {pairs item} {
+    array set stock $pairs
+    if {[info exists stock($item)]} {
+        return $stock($item)
+    }
+    return 0
+}
+
 proc removeItem {pairs item} {
     array set stock $pairs
-    array unset stock $item
+    unset -nocomplain stock($item)
     return [array get stock]
 }
 
