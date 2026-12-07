@@ -63,7 +63,7 @@ The first time you pass a literal or string to `expr` or `llength`, Tcl parses i
 Tcl discards the old cached internal representation and builds the new one.
 Shimmering never changes the observable result of a program (EIAS guarantees identical behavior), though avoiding unnecessary back-and-forth conversions keeps tight loops fast.
 
-~~~~exercism/note
+~~~~exercism/advanced
 There is an undocumented Tcl command to view the internal representation of a **value**: `tcl::unsupported::representation`.
 This can be used to demonstrate shimmering in action: note the object pointer does not change but the type ("value is a ...") keeps changing.
 
