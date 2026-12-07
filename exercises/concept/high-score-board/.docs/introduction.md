@@ -13,7 +13,7 @@ Create a dictionary with `dict create`, or use any list with an even number of a
 
 ```tcl
 set colors [dict create "red" "#ff0000" "green" "#00ff00"]
-set colors_from_list {red 255 green 128}
+set colors_from_list {"red" 255 "green" 128}
 set empty [dict create]
 ```
 
