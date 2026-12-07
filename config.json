@@ -191,6 +191,19 @@
         "status": "wip"
       },
       {
+        "slug": "bonus-board",
+        "name": "Bonus Board",
+        "uuid": "977d5c07-6c04-475d-942e-d556afdffe71",
+        "concepts": [
+          "dictionary-iteration"
+        ],
+        "prerequisites": [
+          "loops",
+          "dictionaries"
+        ],
+        "status": "wip"
+      },
+      {
         "slug": "calculator-conundrum",
         "name": "Calculator Conundrum",
         "uuid": "5a1f97ed-77d4-42ce-9631-8088646ac994",
@@ -2532,6 +2545,11 @@
       "uuid": "e2bc4148-dca5-48e8-a936-63f6d703bb7e",
       "slug": "dictionaries",
       "name": "Dictionaries"
+    },
+    {
+      "uuid": "81baced8-f1d2-4e88-89ee-21fed865ead8",
+      "slug": "dictionary-iteration",
+      "name": "Dictionary Iteration"
     },
     {
       "uuid": "e84301ef-e4b3-4197-bc3b-ba7839a426cb",

@@ -1,0 +1,7 @@
+{
+  "authors": [
+    "glennj"
+  ],
+  "contributors": [],
+  "blurb": "Learn how to iterate over key-value pairs and transform dictionaries using dict for, dict map, and dict filter."
+}

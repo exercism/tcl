@@ -100,49 +100,27 @@ test high-score-board-6.4 "listScores returns an empty list for an empty board" 
     listScores [dict create]
 } -returnCodes ok -result {}
 
-# 7. Apply a Monday bonus
+# 7. Track best scores per game
 
-test high-score-board-7.1 "applyMondayBonus adds 100 to every score" -body {
-    set board [addPlayer [createScoreBoard] "Ada" 2500]
-    applyMondayBonus $board
-} -returnCodes ok -result {{The Best Ever} 1000100 Ada 2600}
-
-test high-score-board-7.2 "applyMondayBonus handles an empty board" -body {
-    applyMondayBonus [dict create]
-} -returnCodes ok -result {}
-
-# 8. Format the score board
-
-test high-score-board-8.1 "formatBoard returns formatted lines in insertion order" -body {
-    set board [addPlayer [createScoreBoard] "Ada" 2500]
-    formatBoard $board
-} -returnCodes ok -result {{The Best Ever: 1000000} {Ada: 2500}}
-
-test high-score-board-8.2 "formatBoard returns an empty list for an empty board" -body {
-    formatBoard [dict create]
-} -returnCodes ok -result {}
-
-# 9. Track best scores per game
-
-test high-score-board-9.1 "recordBestScore stores a score in a nested dictionary" -body {
+test high-score-board-7.1 "recordBestScore stores a score in a nested dictionary" -body {
     set board [dict create]
     set board [recordBestScore $board "Pac-Man" "Ada" 5000]
     recordBestScore $board "Pac-Man" "Grace" 6200
 } -returnCodes ok -result {Pac-Man {Ada 5000 Grace 6200}}
 
-test high-score-board-9.2 "recordBestScore keeps scores separate across games and overwrites existing entries" -body {
+test high-score-board-7.2 "recordBestScore keeps scores separate across games and overwrites existing entries" -body {
     set board [dict create]
     set board [recordBestScore $board "Pac-Man" "Ada" 5000]
     set board [recordBestScore $board "Tetris" "Ada" 9900]
     recordBestScore $board "Pac-Man" "Ada" 6500
 } -returnCodes ok -result {Pac-Man {Ada 6500} Tetris {Ada 9900}}
 
-test high-score-board-9.3 "getBestScore retrieves a nested score" -body {
+test high-score-board-7.3 "getBestScore retrieves a nested score" -body {
     set board [recordBestScore [dict create] "Tetris" "Ada" 9900]
     getBestScore $board "Tetris" "Ada"
 } -returnCodes ok -result 9900
 
-test high-score-board-9.4 "getBestScore returns 0 when game or player is missing" -body {
+test high-score-board-7.4 "getBestScore returns 0 when game or player is missing" -body {
     set board [recordBestScore [dict create] "Tetris" "Ada" 9900]
     list [getBestScore $board "Tetris" "Grace"] [getBestScore $board "Galaga" "Ada"]
 } -returnCodes ok -result {0 0}

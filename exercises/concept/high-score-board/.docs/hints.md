@@ -35,17 +35,7 @@
 - `dict keys` returns a list of keys, and `dict values` returns a list of values.
 - Both take the dictionary value (`$board`).
 
-## 7. Apply a Monday bonus
-
-- Use `dict map` with a two-variable iteration header such as `{player score}` and `$board`.
-- Inside the body, use `expr` to add `100` to `$score`.
-
-## 8. Format the score board
-
-- Start with an empty list, then use `dict for` to iterate over `$board`.
-- Inside the loop body, use `lappend` to add each formatted `"player: score"` string to your list, then return it.
-
-## 9. Track best scores per game
+## 7. Track best scores per game
 
 - `dict set` accepts multiple keys before the value (such as `$game $player $score`) and creates missing intermediate dictionaries automatically.
 - `dict getwithdefault` also accepts a key path before the fallback value (`$game $player 0`).
