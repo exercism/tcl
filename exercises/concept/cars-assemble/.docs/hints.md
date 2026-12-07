@@ -2,18 +2,19 @@
 
 ## General
 
-- Keep `} elseif {...} {` and `} else {` on the same line so Tcl does not end the `if` command early.
+- Keep `elseif` and `else` on the same line as the previous closing brace so Tcl does not end the `if` command early.
 - Always brace `if` and `elseif` conditions (`if {$speed == 0}`), and never wrap subexpressions in `[expr {...}]` inside a condition.
 - See the [Conditionals concept][conditionals] and the official Tcl 9.0 manual pages for [`if`][tcl-if], [`switch`][tcl-switch], and [`expr`][tcl-expr].
 
 ## 1. Calculate the production rate per hour
 
 - Use `if` / `elseif` / `else` to select the success rate (`1.0`, `0.9`, `0.8`, or `0.77`) based on `$speed`, handling `0` as `0.0`.
-- Multiply `$speed * 221 * $rate` inside a braced `expr {...}` so the result is a floating-point number.
+- Combine the speed, the number of cars produced at speed `1`, and the success rate inside a braced `expr {...}`.
 
 ## 2. Calculate the number of working items produced per minute
 
-- Call `[productionRatePerHour $speed]`, divide by `60` inside `expr {...}`, and wrap the division in `int(...)` to truncate to an integer.
+- Reuse `productionRatePerHour`, then convert the hourly rate to a per-minute rate.
+- See the [Numbers concept][numbers] for how to convert a number to an integer.
 
 ## 3. Classify the speed band
 
@@ -31,6 +32,7 @@
 - Match prefixes with `*` (such as `OK_*`) and include a final `default` branch for `"unknown"`.
 
 [conditionals]: https://exercism.org/tracks/tcl/concepts/conditionals
+[numbers]: https://exercism.org/tracks/tcl/concepts/numbers
 [tcl-if]: https://www.tcl-lang.org/man/tcl9.0/TclCmd/if.html
 [tcl-switch]: https://www.tcl-lang.org/man/tcl9.0/TclCmd/switch.html
 [tcl-expr]: https://www.tcl-lang.org/man/tcl9.0/TclCmd/expr.html

@@ -15,7 +15,7 @@ proc productionRatePerHour {speed} {
 #    Return the whole number of working cars produced per minute (truncated
 #    to an integer) for the given speed.
 proc workingItemsPerMinute {speed} {
-    # divide [productionRatePerHour $speed] by 60 and truncate with int()
+    # build on productionRatePerHour to count whole cars per minute
 }
 
 # 3. speedBand speed
