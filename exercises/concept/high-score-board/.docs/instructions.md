@@ -74,27 +74,7 @@ listScores $board
 # => 1000000 2500
 ```
 
-## 7. Apply a Monday bonus
-
-Implement `applyMondayBonus`, which takes a `board` and returns a new board where every player's score is increased by `100`.
-
-```tcl
-set board [addPlayer [createScoreBoard] "Ada" 2500]
-applyMondayBonus $board
-# => {The Best Ever} 1000100 Ada 2600
-```
-
-## 8. Format the score board
-
-Implement `formatBoard`, which takes a `board` and returns a list of `"player: score"` strings in the board's insertion order.
-
-```tcl
-set board [addPlayer [createScoreBoard] "Ada" 2500]
-formatBoard $board
-# => {The Best Ever: 1000000} {Ada: 2500}
-```
-
-## 9. Track best scores per game
+## 7. Track best scores per game
 
 Implement `recordBestScore`, which takes a `board`, a `game` name, a `player` name, and a `score`, stores the score in a nested dictionary under `game` and `player`, and returns the updated board.
 Also implement `getBestScore`, which takes a `board`, a `game` name, and a `player` name, and returns the player's score for that game, or `0` if either the game or player is not present.

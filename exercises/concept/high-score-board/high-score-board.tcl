@@ -3,8 +3,8 @@
 # Practice working with Tcl dictionaries: creating dictionaries (`dict create`),
 # adding and updating entries (`dict set`, `dict unset`, `dict incr`), reading
 # with defaults and checking keys (`dict getwithdefault`, `dict exists`),
-# inspecting keys and values (`dict keys`, `dict values`), iterating and
-# transforming (`dict for`, `dict map`), and nested dictionaries.
+# inspecting keys and values (`dict keys`, `dict values`), and nested
+# dictionaries.
 
 # 1. createScoreBoard
 #    Return a dictionary with "The Best Ever" mapped to 1000000.
@@ -55,19 +55,7 @@ proc listScores {board} {
     # return the values of board
 }
 
-# 7. applyMondayBonus board
-#    Return a new score board with 100 added to every player's score.
-proc applyMondayBonus {board} {
-    # map over board and add 100 to each score
-}
-
-# 8. formatBoard board
-#    Return a list of "player: score" strings in insertion order.
-proc formatBoard {board} {
-    # iterate over board with dict for and append formatted strings to a list
-}
-
-# 9. recordBestScore board game player score
+# 7. recordBestScore board game player score
 #    Record player's score under game in a nested dictionary and return the
 #    updated board.
 proc recordBestScore {board game player score} {

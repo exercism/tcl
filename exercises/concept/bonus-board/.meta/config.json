@@ -1,0 +1,17 @@
+{
+  "authors": [
+    "glennj"
+  ],
+  "files": {
+    "solution": [
+      "bonus-board.tcl"
+    ],
+    "test": [
+      "bonus-board.test"
+    ],
+    "exemplar": [
+      ".meta/exemplar.tcl"
+    ]
+  },
+  "blurb": "Format and transform an arcade score board using dict for, dict map, and dict filter."
+}

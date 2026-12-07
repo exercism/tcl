@@ -34,6 +34,8 @@ flowchart TD
     lists --> expansion["argument-expansion"]
     lists --> dicts["dictionaries"]
     dicts --> arrays["arrays"]
+    dicts --> dict_iter["dictionary-iteration"]
+    loops --> dict_iter
     procs --> lambdas["lambdas-and-apply"]
     list_iter --> lambdas
 
@@ -172,8 +174,14 @@ This branch teaches Tcl's value-based collections and functional idioms.
 ### `dictionaries` ✅
 
 - **Prerequisites**: `lists`
-- **Teaches**: `dict create`, `get`, `getwithdefault` (Tcl 9), `set`, `unset`, `incr`, `exists`, `keys`, `values`, `for`, `map`, and nested dictionaries.
-- **Concept Exercise Idea**: *High Score Board* (existing story: `high-score-board`) -- manage player scores and updates using `dict incr`, `dict map`, and `dict getwithdefault`.
+- **Teaches**: `dict create`, `get`, `getwithdefault` (Tcl 9), `set`, `unset`, `incr`, `exists`, `keys`, `values`, and nested dictionaries.
+- **Concept Exercise Idea**: *High Score Board* (existing story: `high-score-board`) -- manage player scores and updates using `dict incr` and `dict getwithdefault`.
+
+### `dictionary-iteration` ✅
+
+- **Prerequisites**: `loops`, `dictionaries`
+- **Teaches**: `dict for`, `dict map` and `dict filter ... script`, including `continue` and `break` inside them.
+- **Concept Exercise Idea**: *Bonus Board* (new story: `bonus-board`) -- format an arcade score board with `dict for`, apply a bonus to every score with `dict map`, skip and stop with `continue` and `break`, and keep the top players with `dict filter`.
 
 ### `arrays` ✅
 

@@ -33,20 +33,6 @@ proc listScores {board} {
     return [dict values $board]
 }
 
-proc applyMondayBonus {board} {
-    return [dict map {player score} $board {
-        expr {$score + 100}
-    }]
-}
-
-proc formatBoard {board} {
-    set lines {}
-    dict for {player score} $board {
-        lappend lines "$player: $score"
-    }
-    return $lines
-}
-
 proc recordBestScore {board game player score} {
     dict set board $game $player $score
     return $board
