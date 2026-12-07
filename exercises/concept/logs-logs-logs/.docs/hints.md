@@ -15,6 +15,7 @@
 - Convert milliseconds to seconds with `expr {$ms / 1000.0}` (use `1000.0` so Tcl performs floating-point division).
 - Use `%0.2f` (or `%.2f`) to format a floating-point number with 2 decimal places.
 - Positional specifiers such as `%1$s` and `%2$0.2f` let you place arguments in any order inside a braced format string.
+- Do not mix positional specifiers (`%1$s`) with non-positional ones (`%s`) in the same format string: use one style or the other.
 
 ## 3. Parse and normalize a structured log record
 

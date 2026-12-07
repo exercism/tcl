@@ -30,12 +30,15 @@ Flags and width modifiers control padding and alignment:
 - `.precision` sets decimal places for `%f` (`%0.2f`) or maximum characters for `%s` (`%.5s`).
 
 Positional specifiers (`%1$s`, `%2$d`) let you reorder or reuse arguments.
-Brace the format string so Tcl does not treat `$1` as a variable substitution:
+Brace the format string so Tcl does not treat `$s` or `$d` as a variable substitution:
 
 ```tcl
 puts [format {%2$s %1$s (%1$d)} 42 "Answer:"]
 # => Answer: 42 (42)
 ```
+
+Do not mix positional and non-positional specifiers in one format string.
+If any specifier uses `n$`, they all must, otherwise `format` raises an error.
 
 ### Parsing Strings with `scan`
 
@@ -86,6 +89,17 @@ Common binary format specifiers include:
 - `H` / `h` -- hexadecimal digits (high-nibble first / low-nibble first)
 
 Follow a specifier with a count (such as `a4` or `cu2`) or `*` to consume multiple elements.
+A counted or starred integer specifier (such as `cu2` or `cu*`) takes a single list argument:
+
+```tcl
+set bytes [binary format "cu*" {10 20 30}]
+puts [string length $bytes]
+# => 3
+
+binary scan $bytes "cu*" values
+puts $values
+# => 10 20 30
+```
 
 ### Unpacking Binary Data with `binary scan`
 
@@ -99,3 +113,32 @@ puts "bcount=$bcount ver=$ver port=$port tag=$tag"
 
 Append `u` to integer specifiers (`cu`, `su`, `Su`, `iu`, `Iu`, `wu`, `Wu`) when unpacking unsigned values; otherwise Tcl sign-extends them.
 When unpacking strings, `A` strips trailing spaces and NUL bytes, whereas `a` preserves the exact byte length.
+
+The exception is `*` on an integer specifier.
+In `binary scan`, `cu*` reads every remaining byte, so it also swallows any fields that follow it, and no error is raised.
+Use `*` for an integer list only as the last field, or use a fixed count (`cu3`) instead.
+
+### Byte Order
+
+Endianness is the order in which the bytes of a multi-byte number are stored.
+A big-endian specifier (`S`, `I`, `W`) stores the most significant byte first, so `258` (`0x0102`) is stored as `01 02`.
+A little-endian specifier (`s`, `i`, `w`) stores the least significant byte first, so `258` is stored as `02 01`.
+
+The format or protocol you are working with decides the byte order.
+Network protocols use big-endian ("network byte order").
+Other formats may specify little-endian, which is also the native layout of x86 and ARM processors.
+
+Always scan data with the same byte order that was used to format it.
+A mismatch does not raise an error, it silently produces a different number:
+
+```tcl
+set data [binary format S 258]
+
+binary scan $data S correct
+puts $correct
+# => 258
+
+binary scan $data s wrong
+puts $wrong
+# => 513
+```
