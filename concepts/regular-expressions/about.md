@@ -1,7 +1,6 @@
 # About Regular Expressions
 
-Tcl ships with a fast, deterministic regular expression engine built on Henry Spencer's NFA/DFA hybrid library.
-Unlike backtracking engines in many languages, Tcl's engine avoids catastrophic backtracking on complex patterns.
+Tcl ships with a built-in regular expression engine for matching and transforming text via `regexp` and `regsub`.
 
 ## Advanced Regular Expressions (ARE)
 
@@ -13,7 +12,8 @@ Tcl defaults to Advanced Regular Expressions (ARE), which extends POSIX Extended
 - Groups: `(...)` (capturing) and `(?:...)` (non-capturing).
 - Lookaheads: `(?=...)` (positive lookahead) and `(?!...)` (negative lookahead).
 
-Note that Tcl's ARE engine supports lookaheads, not lookbehinds (`(?<=...)` raises a pattern compilation error).
+Tcl's ARE engine supports lookaheads, but not lookbehinds.
+Using a lookbehind such as `(?<=...)` raises a pattern compilation error.
 
 ```tcl
 # Non-greedy quantifier stops at the first closing tag
@@ -120,9 +120,46 @@ puts [regsub {(\w+)@(\w+\.\w+)} "mail alice@example.com" {\1 [at] \2}]
 # => mail alice [at] example.com
 ```
 
+## Other Commands Using Regular Expressions
+
+Beyond `regexp` and `regsub`, two other core Tcl commands accept ARE patterns via a `-regexp` switch:
+
+- `switch -regexp`: dispatches to the first matching regex branch, and supports `-matchvar` (or `-indexvar`) to capture the match and submatches into a list variable:
+
+```tcl
+set line "ERR: disk full"
+switch -regexp -matchvar m -- $line {
+    {^INF: (.+)$} { puts "Info: [lindex $m 1]" }
+    {^ERR: (.+)$} { puts "Error: [lindex $m 1]" }
+}
+# => Error: disk full
+```
+
+- `lsearch -regexp`: searches a list for elements matching a regex pattern (combine with `-all` and `-inline` to return all matching elements, or `-nocase` for case-insensitive matching):
+
+```tcl
+set entries {alpha 123 beta 456}
+puts [lsearch -all -inline -regexp $entries {^\d+$}]
+# => 123 456
+```
+
 ## Common Pitfalls
 
 - Forgetting braces around `[abc]` or `\d+`: Tcl runs `[abc]` as a command or turns `\d` into `d`.
 - Omitting `--` when a pattern starts with `-` or comes from a variable: `regexp {-foo} "-foo"` treats `-foo` as an unknown switch and raises an error.
 - Mixing up the two `regsub` return values: passing a `varName` returns the replacement count, while omitting `varName` returns the updated string.
 - Expecting `regexp -all -inline` with capture groups to return only the groups: it always includes the full match before each group's captures.
+
+## Tcl ARE vs. PCRE
+
+Developers familiar with Perl-Compatible Regular Expressions (PCRE) in languages such as Python, JavaScript, or PHP will find most syntax identical, with a few notable differences:
+
+- Word boundaries: PCRE uses `\b` for a word boundary, whereas in Tcl ARE `\b` matches a backspace character.
+  Use `\y` for any word boundary, `\m` for the start of a word, and `\M` for the end of a word.
+- Lookarounds: Tcl ARE supports positive and negative lookaheads (`(?=...)` and `(?!...)`), but does not support lookbehinds (`(?<=...)` or `(?<!...)`).
+- Named capture groups: Tcl ARE supports numbered capture groups `(...)` and non-capturing groups `(?:...)`, but not named groups such as `(?<name>...)`.
+- Line-oriented matching: instead of PCRE's `(?m)` multiline flag, Tcl provides the `-line` switch (or `(?n)` embedded option) so `^`, `$`, and `.` respect newline boundaries.
+- Backtracking and performance: Tcl's regex engine is built on Henry Spencer's NFA/DFA hybrid library, which avoids PCRE-style catastrophic backtracking on complex patterns.
+  As a result, possessive quantifiers (`*+`, `++`) and atomic groups (`(?>...)`) are neither needed nor supported.
+- Mixing greedy and non-greedy quantifiers: in PCRE, each quantifier controls its own greediness independently.
+  In Tcl ARE, the first quantifier in a pattern sets the greediness preference for the entire match, so mixing greedy and non-greedy quantifiers in the same pattern does not work the way PCRE users expect.

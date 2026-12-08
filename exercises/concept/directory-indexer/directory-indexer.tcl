@@ -38,7 +38,7 @@ proc prepareStagingDir {dirPath} {
 
 #    removeStagingDir dirPath
 #    Remove dirPath and all its contents with `file delete -force`, then
-#    return 1 if it still exists (0 otherwise).
+#    return 1 if it does not exist (0 otherwise).
 proc removeStagingDir {dirPath} {
     # delete the directory tree and check with file exists
 }

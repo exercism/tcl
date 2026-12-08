@@ -27,7 +27,7 @@ isValidLine {INFO: Starting up.}
 ## 2. Split a log line on custom separators
 
 Implement the `splitLogLine` procedure to split a log line into a list of parts.
-A separator starts with `<`, ends with `>`, and has zero or more characters from `~`, `*`, `=`, and `-` in between.
+A separator starts with `<`, ends with `>`, and has zero or more characters from `*`, `=`, `-`, and `~` in between.
 
 It takes a string `line` and returns a list of substrings.
 

@@ -15,6 +15,7 @@
 
 - `regsub -all` can replace every separator with a single character that does not appear in normal log text (such as `"\x00"`), which you can then pass to `split`.
 - Use a character class `[~*=-]*` inside `<...>` to match zero or more of the allowed separator characters.
+- Inside `[...]`, `-` defines a character range when placed between two characters (such as `=-~`), so put `-` at the start or end (or escape it as `\-`) to match a literal hyphen.
 
 ## 3. Count lines with quoted passwords
 
@@ -31,7 +32,7 @@
 
 - `regsub` returns the original string unchanged when the pattern does not match, so you may not even need a conditional.
 - Capture both the whole line and the username, then use `\1` and `\2` in a braced replacement specification `{[USR] \2 \1}`.
-- Use `\y` before `User` to ensure it matches as a whole word rather than part of another word like `SuperUser`.
+- Ensure `User` is not matched inside another word such as `SuperUser` (for example, by requiring whitespace or a word boundary before `User`).
 
 [regexp-man]: https://www.tcl-lang.org/man/tcl9.0/TclCmd/regexp.html
 [regsub-man]: https://www.tcl-lang.org/man/tcl9.0/TclCmd/regsub.html

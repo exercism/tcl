@@ -70,25 +70,32 @@ test parsing-log-files-2.5 "empty string returns empty list" -body {
 test parsing-log-files-3.1 "count quoted passwords case-insensitively" -body {
     countQuotedPasswords {
         {[INF] "passWord" field is required}
-        {[ERR] Missing password field}
+        {[INF] "PASSWORD" reset}
     }
-} -returnCodes ok -result 1
+} -returnCodes ok -result 2
 
 test parsing-log-files-3.2 "quoted password with surrounding text" -body {
     countQuotedPasswords {
         {[INF] User entered "the PASSWORD is wrong"}
-        {[WRN] "password" must not be empty}
+        {[WRN] "PassWord" must not be empty}
         {[DBG] Unquoted password=123}
     }
 } -returnCodes ok -result 2
 
 test parsing-log-files-3.3 "multiple quoted passwords on one line count once" -body {
     countQuotedPasswords {
-        {[ERR] "password" and "PASSWORD"}
+        {[ERR] "passWord" and "PASSWORD"}
     }
 } -returnCodes ok -result 1
 
-test parsing-log-files-3.4 "empty list returns zero" -body {
+test parsing-log-files-3.4 "unquoted password is not counted" -body {
+    countQuotedPasswords {
+        {[ERR] Missing password field}
+        {[DBG] password="123"}
+    }
+} -returnCodes ok -result 0
+
+test parsing-log-files-3.5 "empty list returns zero" -body {
     countQuotedPasswords {}
 } -returnCodes ok -result 0
 

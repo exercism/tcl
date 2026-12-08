@@ -21,6 +21,23 @@ puts [regexp -- $pattern "-warn: disk almost full"]
 # => 1
 ```
 
+## Regular Expression Syntax
+
+This concept is not meant to teach regular expressions in full, only how Tcl uses them.
+As a quick reference, Tcl's ARE syntax uses the following building blocks:
+
+- Anchors and boundaries: `^` matches the start of the string (or line with `-line`), `$` matches the end, and `\y` matches a word boundary.
+- Character shorthands: `.` matches any character, `\d` a digit, `\w` a word character, `\s` whitespace, and `\S` non-whitespace.
+- Quantifiers:
+  - Greedy (match as much as possible): `*` (zero or more), `+` (one or more), `?` (zero or one), and `{n}` or `{m,n}` (exact or bounded count).
+  - Non-greedy (match as little as possible): append `?` to any quantifier (`*?`, `+?`, `??`, `{m,n}?`).
+- Character classes: `[...]` matches any one character in the set, while `[^...]` matches any character not in the set (such as `[^"]` meaning "a character that is not a double quote").
+  Inside `[...]`, `-` defines a range when placed between two characters (such as `[0-9]` or `[a-z]`), so put `-` at the start or end (or escape it as `\-`) to match a literal hyphen.
+- Escaping: precede regular expression metacharacters such as `[`, `]`, `.`, or `*` with `\` to match them literally.
+- Alternation: use `|` to match one of several alternatives (often grouped with `(?:...)` or `(...)`).
+
+For the complete syntax reference, see the [`re_syntax` manual page][re-syntax].
+
 ## Matching and Extracting with `regexp`
 
 `regexp ?switches? pattern string ?matchVar? ?subMatchVar ...?` returns `1` if `pattern` matches anywhere in `string`, and `0` otherwise.
@@ -77,13 +94,15 @@ By default, `regsub` replaces only the first match.
 Pass `-all` to replace every match in `string`.
 
 ```tcl
-puts [regsub -all {\s+} "one   two\tthree" " "]
-# => one two three
+puts [regsub -all {\s+} "one   two\tthree" ":"]
+# => one:two:three
 ```
 
 In `subSpec`, `&` (or `\0`) inserts the entire match, and `\1` through `\9` insert the corresponding capture groups.
 
 ```tcl
-puts [regsub -all {(\w+)=(\w+)} "a=1 b=2" {\1: \2}]
-# => a: 1 b: 2
+puts [regsub -all {(\w+)=(\w+)} "a=1 b=2" {\2->\1}]
+# => 1->a 2->b
 ```
+
+[re-syntax]: https://www.tcl-lang.org/man/tcl9.0/TclCmd/re_syntax.html

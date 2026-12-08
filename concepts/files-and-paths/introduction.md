@@ -59,17 +59,19 @@ The `glob` command searches the filesystem for paths matching one or more glob p
 By default, `glob` raises an error if no files match, so pass `-nocomplain` when an empty list is acceptable:
 
 ```tcl
-set tclFiles [glob -nocomplain -directory "src" *.tcl]
+set tclFiles [glob -nocomplain -directory "src" -- *.tcl]
 ```
 
 Common options for `glob` include:
 
+- `-nocomplain` returns an empty list instead of raising an error when no files match.
 - `-directory dir` searches inside `dir` instead of the current working directory.
 - `-types f` restricts matches to regular files, while `-types d` restricts matches to directories.
 - `-tails` returns only the filename portion relative to `-directory` rather than full paths.
+- `--` marks the end of options so a pattern starting with `-` is not treated as an option.
 
 Because `glob` returns entries in filesystem order, wrap the result in `lsort` when you need deterministic ordering:
 
 ```tcl
-set dirs [lsort [glob -nocomplain -directory "." -types d *]]
+set dirs [lsort [glob -nocomplain -directory "." -types d -- *]]
 ```
