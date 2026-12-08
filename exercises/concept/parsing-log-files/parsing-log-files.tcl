@@ -12,7 +12,7 @@ proc isValidLine {line} {
 
 # 2. splitLogLine line
 #    Split line on separators of the form <...>, where the interior consists
-#    of zero or more characters from ~, *, =, and -.
+#    of zero or more characters from *, =, -, and ~.
 proc splitLogLine {line} {
     # replace each separator with a unique delimiter and split into a list
 }

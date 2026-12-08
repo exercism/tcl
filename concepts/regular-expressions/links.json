@@ -10,5 +10,9 @@
   {
     "url": "https://www.tcl-lang.org/man/tcl9.0/TclCmd/re_syntax.html",
     "description": "Official Tcl 9.0 manual page for Tcl Advanced Regular Expressions (ARE) syntax."
+  },
+  {
+    "url": "https://wiki.tcl-lang.org/page/BOOK+Mastering+Regular+Expressions",
+    "description": "Tclers' Wiki notes on Mastering Regular Expressions, including praise for Tcl's regex engine."
   }
 ]
