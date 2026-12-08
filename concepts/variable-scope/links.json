@@ -4,10 +4,6 @@
     "description": "Official Tcl 9.0 manual page for the global command, used to access global variables inside procedures."
   },
   {
-    "url": "https://www.tcl-lang.org/man/tcl9.0/TclCmd/variable.html",
-    "description": "Official Tcl 9.0 manual page for the variable command, used to declare and link namespace variables."
-  },
-  {
     "url": "https://www.tcl-lang.org/man/tcl9.0/TclCmd/upvar.html",
     "description": "Official Tcl 9.0 manual page for upvar, used to create call-by-reference links to variables in enclosing stack frames."
   },
