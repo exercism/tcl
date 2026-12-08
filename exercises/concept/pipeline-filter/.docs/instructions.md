@@ -1,6 +1,6 @@
 # Instructions
 
-In this exercise, you will build a small data-processing pipeline that filters, transforms, and sorts lists using Tcl lambdas (`apply`) and `tcl::prefix`.
+In this exercise, you will build a small data-processing pipeline that filters, transforms, and sorts lists using Tcl lambdas (`apply`).
 
 ## 1. Filter elements with a predicate lambda
 
@@ -45,9 +45,9 @@ runPipeline {-2 1 3 -4 2 5} \
 # => 50 30 20 10
 ```
 
-## 5. Select a preset pipeline stage by prefix
+## 5. Select a preset pipeline stage
 
-Implement `selectStage mode` to match `mode` against `{ascending descending positives evens}` using `tcl::prefix match` and return the corresponding lambda:
+Implement `selectStage mode` to match `mode` against `ascending`, `descending`, `positives`, or `evens` and return the corresponding lambda (raising an error on an unknown mode):
 
 - `ascending` -- comparator lambda `{{a b} {expr {$a - $b}}}`
 - `descending` -- comparator lambda `{{a b} {expr {$b - $a}}}`
@@ -55,8 +55,8 @@ Implement `selectStage mode` to match `mode` against `{ascending descending posi
 - `evens` -- predicate lambda `{{n} {expr {$n % 2 == 0}}}`
 
 ```tcl
-set pos [selectStage pos]
-set desc [selectStage desc]
+set pos [selectStage positives]
+set desc [selectStage descending]
 runPipeline {-3 4 1 -2 9} $pos {{n} {expr {$n + 1}}} $desc
 # => 10 5 2
 ```

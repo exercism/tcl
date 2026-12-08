@@ -1,6 +1,6 @@
 # Lambdas and `apply`
 
-`apply` executes an anonymous procedure (a lambda expression) without binding a command name in any namespace.
+`apply` executes an anonymous procedure (a lambda expression) without defining a named command.
 Because a Tcl lambda is a plain list, it can be passed as an argument, stored in data structures, and compiled to bytecode just like a `proc`.
 
 ## Anatomy of a Lambda
@@ -46,21 +46,53 @@ puts [lsort -command [list apply $byLengthDesc] {{1} {1 2 3} {1 2}}]
 Combining `apply` with `lmap` and Tcl 9.1's `lfilter` lets you pass transformations and predicates as first-class values to generic pipeline helpers:
 
 ```tcl
-proc applyAll {items pred xform} {
+proc applyAll {items pred transform} {
     set kept [lfilter x $items {apply $pred $x}]
-    return [lmap x $kept {apply $xform $x}]
+    return [lmap x $kept {apply $transform $x}]
 }
 
 puts [applyAll {1 -2 3 -4 5} {{n} {expr {$n > 0}}} {{n} {expr {$n * 10}}}]
 # => 10 30 50
 ```
 
-## Prefix Matching with `tcl::prefix`
+## Lambdas (`apply`) vs. Named `proc`
 
-Tcl's built-in `tcl::prefix` ensemble provides standard prefix-matching utilities used by Tcl's own commands:
+A `proc` registers a persistent named command in the interpreter's command table, while a lambda is an ordinary list value that leaves no command behind when it goes out of scope.
+Both compile to bytecode and run in a fresh local stack frame, so choosing between them is mainly about naming, lifetime, and whether the behavior is passed as data.
 
-- `tcl::prefix match ?options? table string` -- returns the unique exact or unambiguous prefix match from `table`, or raises an error listing valid choices.
-- `tcl::prefix all table string` -- returns a list of all elements in `table` that begin with `string`.
-- `tcl::prefix longest table string` -- returns the longest common prefix of all matching elements in `table`.
+Consider a filter-map-sort pipeline written with named procedures:
 
-Useful options for `tcl::prefix match` include `-exact` (disable prefix abbreviation), `-message type` (customize the error noun, default `"option"`), and `-error opts`.
+```tcl
+proc isPositive {n} {expr {$n > 0}}
+proc timesTen {n} {expr {$n * 10}}
+proc cmpDesc {a b} {expr {$b - $a}}
+
+proc pipeline {items predProc transformProc cmpProc} {
+    set kept [lfilter n $items {$predProc $n}]
+    set mapped [lmap n $kept {$transformProc $n}]
+    return [lsort -command $cmpProc $mapped]
+}
+
+puts [pipeline {-2 1 3 -4 2 5} isPositive timesTen cmpDesc]
+# => 50 30 20 10
+```
+
+This works, but `isPositive`, `timesTen`, and `cmpDesc` remain defined as commands even if you only needed them for this one pipeline.
+Passing lambdas to a generic `pipeline` helper keeps those one-off stages local and treats them as data:
+
+```tcl
+proc pipeline {items pred transform cmp} {
+    set kept [lfilter n $items {apply $pred $n}]
+    set mapped [lmap n $kept {apply $transform $n}]
+    return [lsort -command [list apply $cmp] $mapped]
+}
+
+puts [pipeline {-2 1 3 -4 2 5} \
+    {{n} {expr {$n > 0}}} \
+    {{n} {expr {$n * 10}}} \
+    {{a b} {expr {$b - $a}}}]
+# => 50 30 20 10
+```
+
+- Use `proc` when a command has a meaningful name, is reused in several places, or forms part of a module's public API.
+- Use a lambda with `apply` for short, single-use callbacks, `lsort -command` comparators, and behavior passed as arguments or stored in variables.
