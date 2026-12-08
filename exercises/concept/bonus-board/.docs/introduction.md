@@ -71,5 +71,8 @@ puts [dict filter $stock script {item qty} {expr {$qty >= $minimum}}]
 The word `script` is literal: it selects this form of `dict filter`.
 The body can use variables from the surrounding code, such as `minimum`.
 
+`dict filter` also has `key` and `value` forms (`dict filter dictionaryValue key pattern ...` and `dict filter dictionaryValue value pattern ...`).
+Rather than running a loop body, those forms select pairs by matching keys or values against a glob (wildcard) pattern.
+
 [loops]: https://exercism.org/tracks/tcl/concepts/loops
 [dictionaries]: https://exercism.org/tracks/tcl/concepts/dictionaries
