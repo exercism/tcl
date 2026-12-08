@@ -24,7 +24,7 @@
 ## 4. Scale the recipe
 
 - Combine the required `portions` parameter with variadic `args`: `{portions args}`.
-- Return `{}` early if `$portions <= 0` or `[llength $args] == 0` (`llength` returns the number of elements in a list).
+- Use a guard clause to handle both early-return cases before doing any scaling.
 - Compute the scaling factor as `expr {$portions / 2.0}` so Tcl performs floating-point division, then use `lappend` (which appends an element to a list variable) to build the scaled list.
 
 ## 5. Inspect optional parameters

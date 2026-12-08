@@ -87,7 +87,7 @@ proc safe_divide {a b} {
     if {$b == 0} {
         return "cannot divide by zero"
     }
-    return [expr {double($a) / $b}]
+    expr {double($a) / $b}
 }
 
 puts [safe_divide 10 0]
@@ -98,7 +98,9 @@ Calling `return` with no value returns the empty string `""`.
 
 ## Inspecting Parameters (`info args` and `info default`)
 
-Tcl lets you inspect a procedure's signature at runtime using the `info` command:
+Tcl lets you inspect a procedure's signature at runtime using the `info` command.
+This is useful for tools that work on other procedures, such as generating usage messages or wrapping a command with logging.
+The two subcommands for parameters are:
 
 - `info args procName` returns a list of the procedure's parameter names in order.
 - `info default procName argName varName` checks whether `argName` has a default value; if it does, it stores that value in the variable named `varName` (passed without `$`) and returns `1`, otherwise it stores `""` and returns `0`.
