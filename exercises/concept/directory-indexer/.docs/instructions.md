@@ -44,7 +44,7 @@ normalizePath "/tmp/workspace/src" "../lib/helper.tcl"
 Implement two procedures for managing a temporary staging directory:
 
 - `prepareStagingDir dirPath`: create `dirPath` (including any missing parent directories) and return `1` if it exists as a directory, or `0` otherwise.
-- `removeStagingDir dirPath`: delete `dirPath` and any contents inside it, then return `1` if the path still exists, or `0` otherwise.
+- `removeStagingDir dirPath`: delete `dirPath` and any contents inside it, then return `1` if the directory does not exist, or `0` otherwise.
 
 ## 5. List matching files
 

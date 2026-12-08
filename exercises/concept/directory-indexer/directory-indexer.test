@@ -66,7 +66,7 @@ test directory-indexer-4.2 "prepareStagingDir succeeds when directory already ex
     removeDirectory "indexer_existing_test"
 } -returnCodes ok -result 1
 
-test directory-indexer-4.3 "removeStagingDir deletes a non-empty directory tree and returns 0" -setup {
+test directory-indexer-4.3 "removeStagingDir deletes a non-empty directory tree and returns 1" -setup {
     set tmpRoot [makeDirectory "indexer_remove_test"]
     set target [file join $tmpRoot "staging"]
     file mkdir [file join $target "sub"]
@@ -75,16 +75,16 @@ test directory-indexer-4.3 "removeStagingDir deletes a non-empty directory tree 
     list [removeStagingDir $target] [file exists $target]
 } -cleanup {
     removeDirectory "indexer_remove_test"
-} -returnCodes ok -result [list 0 0]
+} -returnCodes ok -result [list 1 0]
 
-test directory-indexer-4.4 "removeStagingDir returns 0 when path does not exist" -setup {
+test directory-indexer-4.4 "removeStagingDir returns 1 when path does not exist" -setup {
     set tmpRoot [makeDirectory "indexer_missing_test"]
     set missing [file join $tmpRoot "nonexistent"]
 } -body {
     removeStagingDir $missing
 } -cleanup {
     removeDirectory "indexer_missing_test"
-} -returnCodes ok -result 0
+} -returnCodes ok -result 1
 
 # 5. List matching files
 
@@ -118,5 +118,17 @@ test directory-indexer-5.3 "listMatchingFiles handles patterns starting with a h
 } -cleanup {
     removeDirectory "indexer_dash_glob_test"
 } -returnCodes ok -result [list "-flag.tcl"]
+
+test directory-indexer-5.4 "listMatchingFiles sorts results even when glob returns them unsorted" -setup {
+    rename ::glob ::_orig_glob
+    proc ::glob {args} {
+        return [list "zebra.tcl" "alpha.tcl" "middle.tcl"]
+    }
+} -body {
+    listMatchingFiles "/tmp/fake" "*.tcl"
+} -cleanup {
+    rename ::glob ""
+    rename ::_orig_glob ::glob
+} -returnCodes ok -result [list "alpha.tcl" "middle.tcl" "zebra.tcl"]
 
 cleanupTests

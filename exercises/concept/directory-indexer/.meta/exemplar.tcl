@@ -21,7 +21,7 @@ proc prepareStagingDir {dirPath} {
 
 proc removeStagingDir {dirPath} {
     file delete -force -- $dirPath
-    return [file exists $dirPath]
+    return [expr {![file exists $dirPath]}]
 }
 
 proc listMatchingFiles {dir pattern} {

@@ -24,6 +24,7 @@
 - `file isdirectory` checks whether a path exists and is a directory.
 - `file delete -force -- $dirPath` removes a directory even if it is not empty.
 - `file exists` returns `1` if a path exists and `0` if it does not.
+- Negate the result of `file exists` with `!` inside `expr {...}` to return `1` when the directory does not exist.
 
 ## 5. List matching files
 
