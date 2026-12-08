@@ -82,7 +82,7 @@ Because `[string is boolean -strict $raw]` returns `0`, `expr` never attempts to
 ### Normalizing Values with `bool()`
 
 A single-operand `expr` returns its operand without converting it (`expr {"true"}` evaluates to `"true"`, and `expr {42}` evaluates to `42`).
-When a procedure needs to return a canonical `1` or `0` from a variable that might hold `"yes"`, `"false"`, or a non-boolean number, wrap it in `bool()` (which resolves to `::tcl::mathfunc::bool`) or double-negate with `!!`:
+When a procedure needs to return a canonical `1` or `0` from a variable that might hold `"yes"`, `"false"`, or a non-boolean number, wrap it in `bool()` or double-negate with `!!`:
 
 ```tcl
 set setting "on"
@@ -100,9 +100,6 @@ puts [expr {!!$setting}]
 ### Logical vs. Bitwise Operators
 
 Do not confuse logical `&&` and `||` with single-character bitwise `&` and `|`:
-
-- `&&` and `||` accept any boolean word or number, short-circuit, and always return `1` or `0`.
-- `&` and `|` accept **integers only** (failing on `"true"` or `1.5`), evaluate **both** sides eagerly, and compute a bitwise result (`expr {2 & 1}` is `0`, even though both `2` and `1` are truthy!).
 
 ## Inspecting Boolean Strings with `string is`
 
@@ -124,6 +121,7 @@ Key behaviors to remember:
 
 - **Always pass `-strict` for validation**: Historically, `string is <class> ""` returns `1` on an empty string so interactive form fields can remain blank while being typed.
   Passing `-strict` makes empty strings return `0`.
+  - The exception is validating widgets in a Tk GUI, where an empty value should not be a failure.
 - **Boolean vocabulary only**: Unlike `expr` and `bool()`, `string is boolean` rejects general integers and floats such as `2`, `-1`, `0x1`, or `0.0`.
 
 ## Common Pitfalls

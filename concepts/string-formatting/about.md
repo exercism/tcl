@@ -50,6 +50,9 @@ puts [format {%2$s: %1$d (0x%1$02X)} 255 "Byte"]
 # => Byte: 255 (0xFF)
 ```
 
+Do not mix positional and non-positional specifiers in one format string.
+If any specifier uses `n$`, they all must, otherwise `format` raises an error.
+
 ## Parsing Text with `scan`
 
 The `scan` command parses `string` using C `sscanf`-style specifiers:
@@ -112,6 +115,64 @@ binary scan string formatString ?varName varName ...?
 | `x` | Skip / NUL-fill | Writes NUL bytes in `format`, skips bytes in `scan` |
 | `X` | Back up | Moves cursor backward |
 | `@` | Absolute offset | Moves cursor to byte index |
+
+### Choosing Byte Order
+
+Endianness is the order in which the bytes of a multi-byte number are stored.
+A big-endian specifier (`S`, `I`, `W`) stores the most significant byte first, so `258` (`0x0102`) is stored as `01 02`.
+A little-endian specifier (`s`, `i`, `w`) stores the least significant byte first, so `258` is stored as `02 01`.
+
+The format or protocol you are working with decides the byte order, not personal preference:
+
+- Use big-endian for network protocols, which use "network byte order", and for any format whose specification says big-endian.
+- Use little-endian when the specification says so, as many file formats and the native layout of x86 and ARM processors do.
+- If you design the format yourself, pick one byte order, use it consistently, and document it.
+  Big-endian is the usual convention, and it is easier to read in a hex dump.
+
+### Scanning with the Same Specifiers
+
+Always scan data with the same byte order that was used to format it.
+The bytes are not labelled, so a mismatch does not raise an error, it silently produces a different number:
+
+```tcl
+set data [binary format S 258]
+
+binary scan $data S correct
+puts $correct
+# => 258
+
+binary scan $data s wrong
+puts $wrong
+# => 513
+```
+
+The same holds for every other specifier: the width (`c`, `s`, `i`, `w`), the signedness (use `u` on `binary scan` for unsigned values), and the string type (`a` or `A`) should mirror what `binary format` used.
+
+The one exception is `*` on an integer specifier.
+In `binary format`, `cu*` packs exactly the list you give it.
+In `binary scan`, `cu*` reads every remaining byte, so it also swallows any fields that follow it, and no error is raised:
+
+```tcl
+set data [binary format "cu* S a4" {10 20 30} 512 LOG]
+
+set n [binary scan $data "cu* S A4" values port tag]
+puts "n=$n values=$values"
+# => n=1 values=10 20 30 2 0 76 79 71 0
+```
+
+Here `port` and `tag` are never assigned.
+To unpack a list in the middle of a record, use a fixed count (`cu3`), or store the number of elements in front of the list, scan that count first, and build the format string from it:
+
+```tcl
+set data [binary format "cu cu* S" 3 {10 20 30} 512]
+
+binary scan $data cu count
+binary scan $data "x cu$count Su" values port
+puts "count=$count values=$values port=$port"
+# => count=3 values=10 20 30 port=512
+```
+
+A `*` list is safe as the last field of the format string.
 
 ### Counts and Partial Reads
 

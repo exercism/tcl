@@ -3,8 +3,9 @@
 ## Lists
 
 In Tcl, a list is an ordered sequence of elements.
-Tcl lists are **value-based**: most list commands take a list value and return a new list without modifying any variable.
-Only `lappend` and `lset` take a **variable name** (without `$`) and update that variable in place.
+Tcl lists are **value-based**.
+Most list commands take a list value and return a new list without modifying any variable.
+The list commands `lappend` and `lset` take a **variable name** (without `$`) and update that variable in place.
 
 ### Creating Lists (`list`)
 
@@ -12,9 +13,9 @@ Use the `list` command to build a list from arguments, especially when any eleme
 
 ```tcl
 set lang "Tcl"
-set langs [list "Python" $lang "Elixir"]
+set langs [list $lang "Python" [string totitle "elixir"]]
 puts $langs
-# => Python Tcl Elixir
+# => Tcl Python Elixir
 ```
 
 For purely literal elements with no substitutions, you can also write a braced list such as `{Python Tcl Elixir}` or `{}` for an empty list.

@@ -23,6 +23,14 @@ set empty {}
 set colors {red green blue}
 ```
 
+~~~~exercism/advanced
+Tcl values cache an internal representation alongside their string, and switching between interpretations of the same value is called **shimmering** (see [Internal Representations and Shimmering][shimmering]).
+A braced literal such as `{red green blue}` is created with a plain "string" representation.
+Tcl only builds the "list" representation the first time the value is used as a list, for example by `llength`.
+A value created with the `list` command has the "list" representation from the start.
+If you know a value will always be handled as a list, creating it with `list` is a tiny optimization.
+~~~~
+
 Never build lists by string interpolation such as `"$a $b"`, because whitespace inside `$a` or `$b` will split one logical element into multiple elements.
 
 ### Nested Lists
@@ -143,6 +151,7 @@ puts [lreplace $nums 1 0 15]
 ~~~~exercism/note
 By default, `lsearch` uses `-glob` matching, **not** `-exact`.
 If `pattern` might contain glob metacharacters (`*`, `?`, `[`, `\`), pass `-exact` to match literally.
+Later in the learning path we will learn about glob patterns and regular expressions (`regexp`).
 ~~~~
 
 Common `lsearch` options:
@@ -238,6 +247,8 @@ set queue [lassign $queue next]
 ## Common Pitfalls
 
 - **Passing `$var` to `lappend` or `lset`**: Both commands expect a variable **name** (`lappend items x`), not its value (`lappend $items x`).
-- **Forgetting that `linsert`, `lreplace`, `lsort`, and `lreverse` are pure**: Calling `[lsort $items]` without `set items [lsort $items]` discards the sorted result.
+- **Forgetting that `linsert`, `lreplace`, `lsort`, and `lreverse` return a new list instead of changing the variable**: Calling `[lsort $items]` without `set items [lsort $items]` discards the sorted result.
 - **Unintended globbing in `lsearch`**: Without `-exact`, `[lsearch $items "a*"]` treats `*` as a wildcard.
 - **Using `lsort` without `-integer` on numbers**: Default `-ascii` sorting puts `"10"` before `"2"`.
+
+[shimmering]: https://exercism.org/docs/tracks/tcl/history#h-internal-representations-and-shimmering

@@ -32,6 +32,7 @@ puts [expr {1.0 / Inf}]
 ```
 
 As in any IEEE 754 language, binary floating-point values approximate decimal fractions (`expr {0.1 + 0.2}` yields `0.30000000000000004`).
+(You can read more about floating-point numbers at [0.30000000000000004.com][float-guide].)
 When exact decimal quantities such as currency cents are required, scale to integer units or round explicitly when formatting output.
 
 ## Evaluating Expressions with `expr`
@@ -144,3 +145,5 @@ puts [expr {clamp(120, 0, 100)}]
 - **Accidental integer division**: `expr {1 / 2}` is `0`; write `expr {1.0 / 2}` or `expr {double($a) / $b}` when you want a fractional result.
 - **Expecting `floor()` or `ceil()` to return an integer**: Both return floats (`4.0`); wrap with `int()` (`expr {int(ceil($x))}`) when an integer string is expected.
 - **Passing `$count` to `incr`**: `incr $count` tries to increment a variable named after `$count`'s value rather than `count` itself.
+
+[float-guide]: https://0.30000000000000004.com

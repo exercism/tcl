@@ -20,7 +20,8 @@
 
 ## 4. Calculate the number of workdays in a budget
 
-- Find the discounted daily rate by passing `[dayRate $hourlyRate]` and `$discount` to `applyDiscount`.
+- Start by finding the daily rate with `dayRate`.
+- Then apply the discount to that daily rate with `applyDiscount`.
 - Divide `$budget` by that discounted daily rate, then use `floor(...)` and `int(...)` to round down to a whole integer.
 
 ## 5. Adjust billable days

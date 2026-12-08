@@ -111,7 +111,7 @@ Replacement text is never re-matched by later or earlier entries in `mapping`:
 ```tcl
 # Swapping "a" and "b" works directly without a temporary placeholder
 puts [string map {"a" "b" "b" "a"} "abracadabra"]
-# => baracadabra
+# => barbcbdbarb
 ```
 
 ### Key Order Precedence

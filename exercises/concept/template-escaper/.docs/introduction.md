@@ -35,6 +35,8 @@ Wrap the variable name in braces (`${name}`) when it is immediately followed by 
 
 ```tcl
 set item "file"
+puts "$item_backup.txt"
+# => can't read "item_backup": no such variable
 puts "${item}_backup.txt"
 # => file_backup.txt
 ```

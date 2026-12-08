@@ -162,7 +162,7 @@
           "procedures"
         ],
         "prerequisites": [
-          "conditionals"
+          "loops"
         ],
         "status": "wip"
       },

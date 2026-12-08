@@ -20,6 +20,16 @@ test booking-up-for-beauty-1.2 "parse midnight new year appointment" -body {
     scheduleAppointment "2026-01-01 00:00:00"
 } -returnCodes ok -result 1767225600
 
+test booking-up-for-beauty-1.3 "parse as UTC when local timezone is not UTC" -setup {
+    set savedEnv [array get env]
+    set env(TCL_TZ) ":America/New_York"
+} -body {
+    scheduleAppointment "2026-07-25 13:45:00"
+} -cleanup {
+    unset env(TCL_TZ)
+    array set env $savedEnv
+} -returnCodes ok -result 1784987100
+
 
 # 2. Format a confirmation message
 
@@ -30,6 +40,16 @@ test booking-up-for-beauty-2.1 "format afternoon confirmation" -body {
 test booking-up-for-beauty-2.2 "format morning confirmation with single-digit day" -body {
     formatConfirmation 1777885500
 } -returnCodes ok -result "You have an appointment on Monday, May 04, 2026, at 09:05 AM."
+
+test booking-up-for-beauty-2.3 "format as UTC when local timezone is not UTC" -setup {
+    set savedEnv [array get env]
+    set env(TCL_TZ) ":America/New_York"
+} -body {
+    formatConfirmation 1784987100
+} -cleanup {
+    unset env(TCL_TZ)
+    array set env $savedEnv
+} -returnCodes ok -result "You have an appointment on Saturday, July 25, 2026, at 01:45 PM."
 
 
 # 3. Reschedule an appointment
@@ -43,6 +63,17 @@ test booking-up-for-beauty-3.2 "reschedule backward across month boundary" -body
     set shifted [rescheduleAppointment $mar1 -1 0]
     clock format $shifted -format "%Y-%m-%d %H:%M:%S" -timezone :UTC
 } -returnCodes ok -result "2026-02-28 10:00:00"
+
+test booking-up-for-beauty-3.3 "reschedule in UTC when local timezone has daylight saving" -setup {
+    set savedEnv [array get env]
+    set env(TCL_TZ) ":America/New_York"
+} -body {
+    set mar7 [scheduleAppointment "2026-03-07 12:00:00"]
+    expr {[rescheduleAppointment $mar7 1 0] - $mar7}
+} -cleanup {
+    unset env(TCL_TZ)
+    array set env $savedEnv
+} -returnCodes ok -result 86400
 
 
 # 4. Convert to a local timezone

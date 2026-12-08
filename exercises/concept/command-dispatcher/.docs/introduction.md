@@ -3,7 +3,7 @@
 ## Argument Expansion
 
 In Tcl, every word in a command is passed as a single argument, even if that word holds a list.
-When you have a list of values or optional flags that you want to pass as **separate** arguments to a command, prefix the word with `{*}`.
+When you have a list of values that you want to pass as **separate** arguments to a command, prefix the word with `{*}`.
 
 ### Expanding a List with `{*}`
 

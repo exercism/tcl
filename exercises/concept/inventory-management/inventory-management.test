@@ -11,9 +11,9 @@ test inventory-management-1.1 "create inventory from pairs" -body {
     lsort -stride 2 [createInventory {cherry 15 apple 10 banana 25}]
 } -returnCodes ok -result {apple 10 banana 25 cherry 15}
 
-test inventory-management-1.2 "create empty inventory" -body {
-    createInventory {}
-} -returnCodes ok -result {}
+test inventory-management-1.2 "create empty and single-item inventories" -body {
+    list [createInventory {}] [createInventory {apple 10}]
+} -returnCodes ok -result {{} {apple 10}}
 
 # 2. Add or update an item in the inventory
 
@@ -43,6 +43,14 @@ test inventory-management-3.3 "hasItem returns 0 on empty inventory" -body {
     hasItem {} apple
 } -returnCodes ok -result 0
 
+test inventory-management-3.4 "getQuantity returns the quantity of an item" -body {
+    getQuantity {apple 10 banana 5} banana
+} -returnCodes ok -result 5
+
+test inventory-management-3.5 "getQuantity returns 0 when absent" -body {
+    getQuantity {apple 10} cherry
+} -returnCodes ok -result 0
+
 # 4. Remove an item from the inventory
 
 test inventory-management-4.1 "remove an existing item" -body {
@@ -53,15 +61,19 @@ test inventory-management-4.2 "remove an absent item is a no-op" -body {
     lsort -stride 2 [removeItem {apple 10} pear]
 } -returnCodes ok -result {apple 10}
 
+test inventory-management-4.3 "remove only the exact item name" -body {
+    lsort -stride 2 [removeItem {a* 1 apple 2} a*]
+} -returnCodes ok -result {apple 2}
+
 # 5. List sorted item names and count items
 
 test inventory-management-5.1 "sortedNames returns keys in alphabetical order" -body {
     sortedNames {cherry 15 apple 10 banana 25}
 } -returnCodes ok -result {apple banana cherry}
 
-test inventory-management-5.2 "sortedNames on empty inventory returns empty list" -body {
-    sortedNames {}
-} -returnCodes ok -result {}
+test inventory-management-5.2 "sortedNames on empty and single-item inventories" -body {
+    list [sortedNames {}] [sortedNames {apple 10}]
+} -returnCodes ok -result {{} apple}
 
 test inventory-management-5.3 "inventorySize returns number of distinct items" -body {
     list [inventorySize {apple 10 banana 5 cherry 15}] [inventorySize {}]

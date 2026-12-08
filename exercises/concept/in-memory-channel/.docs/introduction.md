@@ -24,6 +24,7 @@ oo::class create MemoryChannel {
     }
 
     method initialize {chan mode} {
+        # Tell Tcl which channel subcommands this handler implements.
         return {initialize finalize watch read write}
     }
 
@@ -64,6 +65,7 @@ The transform intercepts bytes flowing through `read` and `write`:
 ```tcl
 oo::class create UpperTransform {
     method initialize {chan mode} {
+        # Tell Tcl which transform subcommands this handler implements.
         return {initialize finalize write read}
     }
 
@@ -82,3 +84,6 @@ oo::class create UpperTransform {
 ```
 
 Use `chan pop $channel` to remove the topmost stacked transform without closing the underlying channel.
+For the full transform handler protocol (including `drain`, `flush`, and `limit?`), see the [`transchan` manual page][transchan].
+
+[transchan]: https://www.tcl-lang.org/man/tcl9.0/TclCmd/transchan.html

@@ -8,14 +8,14 @@
 #    Return "[LEVEL  ] 0404: message" with level left-aligned in 7 characters
 #    and code zero-padded to 4 digits.
 proc formatLogEntry {level code message} {
-    # use format with %-7s, %04d, and %s
+    # build the entry with the format command
 }
 
 # 2. formatLatency label ms
 #    Convert ms to seconds and return "<secs> s -- <label> (<ms> ms)"
 #    with seconds formatted to 2 decimal places using positional specifiers.
 proc formatLatency {label ms} {
-    # compute seconds with expr and format using %2$0.2f, %1$s, %3$d
+    # compute seconds with expr, then build the result with the format command
 }
 
 # 3. parseLogRecord line
@@ -29,12 +29,12 @@ proc parseLogRecord {line} {
 #    Pack an 8-byte binary header: unsigned 8-bit version, unsigned 8-bit
 #    severity, big-endian 16-bit code, and 4-byte NUL-padded tag.
 proc packBinaryHeader {version severity code tag} {
-    # use binary format with cu, S, and a4
+    # build the header with binary format
 }
 
 # 5. unpackBinaryHeader header
 #    Unpack an 8-byte binary header with binary scan and return
 #    "v<version> sev=<severity> code=<code> tag=<tag>".
 proc unpackBinaryHeader {header} {
-    # use binary scan with cu, Su, and A4, then format the result
+    # extract the fields with binary scan, then format the result
 }

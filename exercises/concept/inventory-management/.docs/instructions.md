@@ -1,7 +1,10 @@
 # Instructions
 
-In this exercise, you will manage the inventory of a warehouse using Tcl associative arrays.
-Because a Tcl array is a variable rather than a value, each procedure will receive a flat `{item count item count ...}` list, load it into a local array with `array set`, perform the requested array operation, and export the result with `array get` (or an inspection subcommand).
+In this exercise, you will manage a warehouse inventory using Tcl arrays.
+
+Each procedure receives the inventory as `pairs`, a flat list of item names and quantities such as `{apple 10 banana 25}`.
+Load that list into a local array with `array set`, then work with the array to complete the task.
+When a task asks for the updated inventory, convert the array back to a list with `array get`.
 
 ## 1. Create an inventory from key-value pairs
 
@@ -21,7 +24,7 @@ setItem {apple 10} banana 5
 # => apple 10 banana 5 (in any key order)
 ```
 
-## 3. Check whether an item exists
+## 3. Look up an item
 
 Implement `hasItem pairs item` to return `1` if `item` is present in the inventory and `0` otherwise:
 
@@ -29,6 +32,15 @@ Implement `hasItem pairs item` to return `1` if `item` is present in the invento
 hasItem {apple 10 banana 5} banana
 # => 1
 hasItem {apple 10 banana 5} cherry
+# => 0
+```
+
+Implement `getQuantity pairs item` to return the quantity of `item`, or `0` if it is not present:
+
+```tcl
+getQuantity {apple 10 banana 5} banana
+# => 5
+getQuantity {apple 10 banana 5} cherry
 # => 0
 ```
 

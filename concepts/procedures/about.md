@@ -153,6 +153,14 @@ Note that `return` also accepts options such as `-code` and `-errorcode` for str
 
 Because procedures are runtime objects, Tcl's `info` command can inspect any procedure's signature and body.
 
+You will rarely need this in everyday code.
+It matters when you write code that works on other procedures without knowing their signatures in advance, for example:
+
+- Generating a usage message straight from a procedure's definition, so it never goes stale.
+- Wrapping a procedure with logging or timing while keeping its parameters and defaults.
+- Rejecting a callback procedure with the wrong parameters when it is registered, rather than when it is later called.
+- Checking in an interactive `tclsh` what is actually defined, after code has created or redefined procedures at runtime.
+
 ### `info args`
 
 `info args procName` returns a list of the formal parameter names of `procName` in declaration order (including `args` if the procedure is variadic):

@@ -14,17 +14,22 @@ proc setItem {pairs item quantity} {
     # load pairs, set stock($item) to $quantity, return array get
 }
 
-# 3. hasItem pairs item
+# 3. hasItem pairs item / getQuantity pairs item
 #    Return 1 if `item` exists in the inventory, 0 otherwise.
 proc hasItem {pairs item} {
     # load pairs and check with `info exists`
+}
+
+#    getQuantity returns the quantity of `item`, or 0 if it is absent.
+proc getQuantity {pairs item} {
+    # load pairs and read the element if it exists
 }
 
 # 4. removeItem pairs item
 #    Remove `item` from the inventory (no-op if absent) and return the
 #    updated `[array get ...]` list.
 proc removeItem {pairs item} {
-    # load pairs, remove item with `array unset`, return array get
+    # load pairs, remove the one element, return array get
 }
 
 # 5. sortedNames pairs / inventorySize pairs

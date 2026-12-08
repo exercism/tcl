@@ -50,7 +50,7 @@ else {
 ```
 
 Always brace the condition expression (`if {$x > 0}`), just as you brace `expr {...}`.
-Unbraced conditions undergo an extra round of substitution before `expr` parses them, which causes bugs with strings containing spaces or `$` and prevents bytecode compilation.
+Unbraced conditions undergo an extra round of substitution before `expr` parses them, which causes bugs with strings containing spaces or `$`.
 
 Because `if` and `elseif` already evaluate their condition argument with `expr`, you never need `[expr {...}]` inside a condition:
 
@@ -74,6 +74,9 @@ If no condition is true and there is no `else` branch, `if` returns the empty st
 ```tcl
 set msg [if {$flag} { expr {"enabled"} } else { expr {"disabled"} }]
 ```
+
+The one-line form above only demonstrates the return value.
+Writing an `if` command on one line is not good style: spread it over multiple lines, or use the `?:` operator to choose between two values.
 
 ## `switch`
 
@@ -131,7 +134,7 @@ switch -- $role \
 # => matched variable
 ```
 
-Use the braced-block form when patterns are static literals (it is cleaner and bytecode-compiled), and separate arguments when patterns come from variables or commands.
+Use the braced-block form when patterns are static literals (it is cleaner), and separate arguments when patterns come from variables or commands.
 
 ### Fall-Through (`-`) and `default`
 
@@ -151,6 +154,20 @@ If `default` appears earlier in the list, it matches only the literal string `"d
 ### Comments Inside `switch` Blocks
 
 A `#` at the start of a pattern position inside a braced `switch` block is **not** a comment -- `switch` treats the block as a flat list of `pattern body` pairs, so `#` is parsed as a pattern!
+
+```tcl
+set mode slow
+
+# Bad: `#` and `handle` are read as a pattern and its body,
+# as are `the` and `fast`, and so on
+switch -- $mode {
+    # handle the fast case
+    fast { puts 1 }
+    slow { puts 0 }
+}
+# => error: extra switch pattern with no body
+```
+
 Put comments either before `switch` or inside a body script:
 
 ```tcl
@@ -200,7 +217,8 @@ set ratio [expr {$denom != 0 ? 100.0 / $denom : 0.0}]
 # => 0.0
 ```
 
-`?:` has the lowest precedence of all `expr` operators and is **right-associative**, which lets you chain conditions without extra parentheses:
+`?:` has the lowest precedence of all `expr` operators.
+A `?:` in the false branch needs no parentheses, so you can chain conditions like `if` / `elseif` / `else`:
 
 ```tcl
 set grade [expr {

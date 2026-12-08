@@ -95,6 +95,18 @@ puts "prefix-[string toupper [string range "abcdef" 0 2]]-suffix"
 # => prefix-ABC-suffix
 ```
 
+A command substitution used as a whole word is always exactly one argument, even when its result contains spaces:
+
+```tcl
+proc count_args {args} { return [llength $args] }
+proc greeting {} { return "hello world" }
+
+puts [count_args hello world]
+# => 2
+puts [count_args [greeting]]
+# => 1
+```
+
 ## Backslash Substitution (`\`)
 
 A backslash `\` disables the special meaning of the next character or produces a control/Unicode character.
@@ -134,5 +146,25 @@ puts $filename
 - **Putting quotes or braces in the middle of a word**: `set x hello"world"` keeps the quotes as literal characters; put quotes around the entire word (`"helloworld"`).
 - **Forgetting `\` before literal `$` or `[` in double quotes**: Use braces `{...}` when no substitution is needed, or escape with `\$` and `\[` inside `"..."`.
 - **Unbalanced braces in comments inside `proc` bodies**: Because a `proc` body is a braced word, an unmatched `{` or `}` even inside a `#` comment breaks parsing unless escaped.
+
+  ~~~~exercism/caution
+  This is a frequently made mistake.
+  
+  Unlike most languages, Tcl does not recognize comments while it is finding the end of a braced word.
+  It only counts braces, so the text of a comment is treated like any other text.
+  Comments are only recognized later, when the body is evaluated as a script.
+  Balanced braces in a comment are harmless, but an unmatched one throws the count off:
+
+  ```tcl
+  proc demo {} {
+      # An unmatched { in a comment
+      puts "hi"
+  }
+  # => missing close-brace: possible unbalanced brace in comment
+  ```
+
+  An unmatched `}` ends the body early, so the rest of the intended body is run as top-level commands instead.
+  Avoid the problem by balancing the braces or by escaping them (`\{`, `\}`) in the comment.
+  ~~~~
 
 [dodekalogue]: https://www.tcl-lang.org/man/tcl9.1/TclCmd/Tcl.html
