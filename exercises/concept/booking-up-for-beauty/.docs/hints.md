@@ -7,7 +7,7 @@
 
 ## 1. Parse an appointment timestamp
 
-- Use `clock scan` with `-format "%Y-%m-%d %H:%M:%S"` and `-timezone :UTC`.
+- Use the `clock` subcommand that parses a string, telling it the format `"%Y-%m-%d %H:%M:%S"` and the timezone `:UTC`.
 
 ## 2. Format a confirmation message
 
@@ -16,7 +16,7 @@
 
 ## 3. Reschedule an appointment
 
-- Use `clock add` with multiple `count unit` pairs (`$days days $hours hours`) and `-timezone :UTC`.
+- Use `clock add` with multiple `count unit` pairs and `-timezone :UTC`.
 
 ## 4. Convert to a local timezone
 
