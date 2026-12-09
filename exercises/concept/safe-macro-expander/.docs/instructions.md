@@ -12,6 +12,9 @@ expandTemplate {Hello, $name! [not run]} {name Ada}
 # => Hello, Ada! [not run]
 ```
 
+The stub prefixes its parameters (`__template`, `__bindings`) with double underscores -- and you should do the same for any loop variables -- so that any keys in the binding do not overwrite your procedure's own variables or parameters.
+We assume that the binding keys do not start with double underscores.
+
 ## 2. Build a safe `set` command
 
 Implement `buildSetter varName value` to return a `set` command constructed with `list` so that passing it to `eval` or `uplevel` assigns `value` literally even if `value` contains spaces, `$`, `[...]`, or `;`:

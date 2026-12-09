@@ -5,7 +5,9 @@ Because strings can contain `$var` and `[command]` syntax, dynamic evaluation mu
 
 ## Template Substitution (`subst`)
 
-`subst ?-nobackslashes? ?-nocommands? ?-novariables? string` performs backslash, command (`[...]`), and variable (`$var`) substitutions on `string` in the current scope and returns the result without executing `string` as a command.
+The `subst` command performs backslash, variable, and command substitutions on a string and returns the resulting string.
+All substitutions happen in the current scope.
+You can disable any of these substitutions with the `-nobackslashes`, `-novariables`, and `-nocommands` options.
 
 When expanding untrusted or user-supplied templates, pass `-nocommands` (and optionally `-nobackslashes`) so `[...]` is treated as literal text instead of running commands:
 

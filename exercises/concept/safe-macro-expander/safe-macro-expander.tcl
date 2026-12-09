@@ -12,7 +12,7 @@ proc expandTemplate {__template __bindings} {
 #    Return a safe `set` command list using `list` so evaluating it assigns
 #    `value` literally without double substitution.
 proc buildSetter {varName value} {
-    # return [list set $varName $value]
+    # construct and return a safe `set` command list
 }
 
 # 3. assignInCaller varName value
@@ -24,13 +24,13 @@ proc assignInCaller {varName value} {
 # 4. invokeCallback cmdPrefix args
 #    Invoke `cmdPrefix` followed by `args` safely using `{*}`.
 proc invokeCallback {cmdPrefix args} {
-    # return [{*}$cmdPrefix {*}$args]
+    # expand cmdPrefix and args to invoke the callback
 }
 
 # 5. runAssignments pairs
 #    Build a multi-line script of safe `set` commands from `pairs`, evaluate
 #    it in the caller's frame, and return the number of variables assigned.
 proc runAssignments {pairs} {
-    # append each [list set $k $v] command (with "\n"), evaluate with uplevel 1,
-    # and return [expr {[llength $pairs] / 2}]
+    # build a multi-line script of safe `set` commands, evaluate it with
+    # uplevel 1, and return the number of variables assigned
 }

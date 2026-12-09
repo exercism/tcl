@@ -7,24 +7,26 @@
 
 ## 1. Expand a template safely
 
-- Use `foreach {__k __v} $__bindings { set $__k $__v }` (with `__`-prefixed parameter names so binding keys like `template` or `k` do not collide with your locals).
-- Return `[subst -nocommands -nobackslashes $__template]`.
+- Iterate over the key-value pairs in `__bindings` and use `set` to create local variables for each binding.
+- Use `__`-prefixed loop variables (matching `__template` and `__bindings`) so binding keys like `template` or `k` do not overwrite your locals.
+- Expand `__template` with `subst`, disabling command and backslash substitution so only variable substitution runs.
 
 ## 2. Build a safe `set` command
 
-- `list set $varName $value` quotes all three words safely for `eval` or `uplevel`.
+- Use `list` to assemble the command name (`set`), the variable name, and the value as three separate list elements so `eval` or `uplevel` will not re-substitute the value.
 
 ## 3. Assign a variable in the caller's frame safely
 
-- Pass `[buildSetter $varName $value]` (or `[list set $varName $value]`) to `uplevel 1`.
+- Reuse `buildSetter` to construct the `set` command, then evaluate it in the caller's stack frame with `uplevel 1`.
 
 ## 4. Invoke a callback prefix with safe arguments
 
-- Expand both `cmdPrefix` and `args` directly: `[{*}$cmdPrefix {*}$args]`.
+- Use the argument expansion operator `{*}` on both `cmdPrefix` and `args` so the command prefix and its arguments are expanded at the word level without re-parsing.
 
 ## 5. Build and evaluate a multi-step assignment script
 
-- Append each `[buildSetter $k $v]` followed by `"\n"` to a script string, evaluate it with `uplevel 1`, and return `[expr {[llength $pairs] / 2}]`.
+- Iterate over the key-value pairs in `pairs`, build a safe `set` command for each with `buildSetter`, and join them into a multi-line script separated by newlines (`"\n"`).
+- Evaluate the script in the caller's frame with `uplevel 1` (skipping evaluation if the script is empty) and return the count of assigned variables.
 
 [subst-man]: https://www.tcl-lang.org/man/tcl9.0/TclCmd/subst.html
 [eval-man]: https://www.tcl-lang.org/man/tcl9.0/TclCmd/eval.html
