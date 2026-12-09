@@ -15,6 +15,9 @@ puts $out
 # => hello from child
 ```
 
+Here, `info nameofexecutable` returns the full path to the currently running Tcl interpreter binary.
+This ensures the child process runs the same Tcl version even if `tclsh` is not on `PATH` or is installed under a versioned name like `tclsh9.0`.
+
 By default, `exec` treats **any** output on `stderr` as an error, even if the child exited with status `0`.
 Redirect `stderr` (for example `2>@1` to merge into stdout, or `2> $errFile` to capture it separately) or pass `-ignorestderr` when a tool writes diagnostics to `stderr`.
 

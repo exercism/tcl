@@ -35,7 +35,7 @@ Define `ValidateMixin` (`oo::class`) with `method handle {payload}`:
 Define `LogMixin` (`oo::class`) with two methods:
 
 - `method handle {payload}`: call `next` with `payload`, append `payload` to an instance variable `log`, and return the result from `next`.
-- `method logs {}`: return the list of recorded payloads, or an empty list if none have been recorded yet.
+- `method logs {}`: return the list of recorded payloads, or an empty list if none have been recorded yet (remember that a mixin attached to an existing object does not run its constructor).
 
 ## 4. Audited service with `filter`
 
