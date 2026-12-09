@@ -56,9 +56,28 @@ puts [acc 3]
 ```
 
 If you resume a coroutine with no argument, `yield` evaluates to `""`.
+Both `yield ?value?` itself and resuming a coroutine suspended at `yield` accept only 0 or 1 argument; passing 2 or more arguments raises a `wrong # args` error.
 
 ### `yieldto` and `info coroutine`
 
 - `info coroutine` returns the fully-qualified name of the currently running coroutine, or `""` if called outside any coroutine.
 - `yieldto cmd ?arg ...?` suspends the coroutine like `yield`, but instead of returning a value to the caller, it tail-calls `cmd` in the caller's context.
-  When the coroutine is later resumed with one or more arguments, `yieldto` returns those arguments as a list.
+  When the coroutine is later resumed with zero or more arguments, `yieldto` returns those arguments as a list (`{}` when resumed with no arguments).
+
+For example, tail-calling `return -level 0 ?value?` lets a coroutine return a value just like `yield ?value?` while accepting zero or more arguments on each resume.
+Using `-level 0` ensures `return` evaluates to `?value?` without returning from the caller's own procedure (which plain `return` with its default `-level 1` would do):
+
+```tcl
+proc collectArgs {} {
+    set args [yieldto return -level 0]
+    while {1} {
+        set args [yieldto return -level 0 [llength $args]]
+    }
+}
+
+coroutine argCounter collectArgs
+puts [argCounter a b c]
+# => 3
+puts [argCounter]
+# => 0
+```

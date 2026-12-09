@@ -14,6 +14,7 @@ Create a coroutine named `name` (in the caller's context) whose counter starts a
 - `"stop"`: return `"stopped"` so the coroutine finishes and deletes its command.
 - Any other message: yield the current counter unchanged.
 
+You can implement the coroutine's command using either a helper procedure or a lambda (`apply`).
 Return `name`.
 
 ```tcl
