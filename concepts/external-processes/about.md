@@ -6,6 +6,11 @@ Tcl integrates external OS processes cleanly into both its string-returning `exe
 
 `exec` executes one or more commands (chained with `|` inside the `exec` arguments) without invoking a system shell, avoiding shell-injection hazards.
 
+~~~~exercism/note
+Although John Ousterhout created Tcl in 1988 as an embeddable C library rather than a standalone Unix shell, `exec` was part of the core language from the start (featured in his 1990 USENIX paper).
+By parsing pipelines and redirections directly in C, returning `stdout` as a string, and turning non-zero exits or `stderr` output into structured errors, `exec` made external OS tools feel like native Tcl commands -- a design that also enabled early process-automation tools like Don Libes's Expect (1990).
+~~~~
+
 Common `exec` switches:
 
 - `-keepnewline`: preserves the single trailing newline on `stdout` that `exec` normally strips.
@@ -47,6 +52,24 @@ try {
 ```
 
 Remember that `close $pipe` waits for the child to exit (unless the channel is non-blocking) and raises `CHILDSTATUS` if the child exited with a non-zero status.
+Because `finally` runs after `trap` on the same `try` block, wrap `try ... finally` inside `try ... trap {CHILDSTATUS}` to both guarantee `close $pipe` runs and catch the exit status:
+
+```tcl
+set pipe [open [list | [info nameofexecutable] << {puts "some output"; exit 3}] "r"]
+try {
+    try {
+        set output [read -nonewline $pipe]
+    } finally {
+        close $pipe
+    }
+} trap {CHILDSTATUS} {} {
+    set code [lindex $::errorCode 2]
+    puts "Output: $output"
+    puts "Exited with status $code"
+}
+# => Output: some output
+# => Exited with status 3
+```
 
 ## Script Arguments (`argc`, `argv`, `argv0`)
 
