@@ -11,7 +11,8 @@
 
 - Link `varName` in the caller's frame using `upvar 1 $varName target`.
 - Check `info exists target` before overwriting `target` so you know whether to restore the old value or `unset` it afterward.
-- Restore or unset `target` right after `catch {uplevel 1 $body} result opts` and before calling `return -options $opts $result`.
+- Restore or unset `target` after evaluating `body` with `catch` and `uplevel`, before propagating the result and status code.
+- Make sure non-zero status codes (`error`, `return`, `break`, `continue`) propagate to the caller by incrementing `-level` in the result options.
 
 ## 2. Retry a failing block
 
@@ -30,8 +31,8 @@
 
 ## 4. Compute a tail-recursive sum with `tailcall`
 
-- Handle the base case `if {$n <= 0} { return $acc }` first.
-- For the recursive step, use `tailcall sum_tail [expr {$n - 1}] [expr {$acc + $n}]`.
+- Handle the base case first by returning the accumulator when `n` is `0` or less.
+- For the recursive step, use `tailcall` to invoke `sum_tail` with `n - 1` and the updated accumulator.
 
 [uplevel-man]: https://www.tcl-lang.org/man/tcl9.0/TclCmd/uplevel.html
 [return-man]: https://www.tcl-lang.org/man/tcl9.0/TclCmd/return.html

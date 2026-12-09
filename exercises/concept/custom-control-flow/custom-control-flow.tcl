@@ -18,8 +18,8 @@ proc retry {maxAttempts body} {
 # evaluates to true in the caller's frame. Handle break (exit loop) and
 # continue (proceed to condition check), and propagate error/return.
 proc repeat_until {body condition} {
-    # Loop with while {1}, catch uplevel 1 $body, handle codes 0/3/4 vs 1/2,
-    # and check uplevel 1 [list expr $condition].
+    # Evaluate body in the caller's frame, handle loop/control codes,
+    # and repeat until condition evaluates to true.
 }
 
 # Compute acc + 1 + 2 + ... + n using tailcall so large n does not overflow

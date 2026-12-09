@@ -20,7 +20,7 @@ If you omit `level` and `$body` happens to start with an integer or `#`, `upleve
 ### Multiple Arguments vs. Single Script
 
 When `uplevel` receives a single script argument (`uplevel 1 $body`), it evaluates `$body` directly.
-When it receives multiple arguments (`uplevel 1 cmd $arg1 $arg2`), it concatenates them with spaces (just like `concat`) and evaluates the resulting string.
+When it receives multiple arguments (`uplevel 1 cmd $arg1 $arg2`), it joins them together with spaces and evaluates the resulting string.
 Because string concatenation can re-parse special characters inside `$arg1`, pass a single braced script or build a command list with `list`:
 
 ```tcl
@@ -40,6 +40,7 @@ Every Tcl script evaluation produces a status code:
 | `2` | `return` | Caller executed `return` inside the block |
 | `3` | `break` | Caller executed `break` inside the block |
 | `4` | `continue` | Caller executed `continue` inside the block |
+| Other integer | (custom) | Custom signal from `return -code <n>`; propagate intact to the caller |
 
 When `uplevel` evaluates a caller's script that executes `return`, `catch` captures code `2` with `-code 0 -level 1` in the options dictionary.
 Because `-level 1` means "apply `-code 0` when returning from the current procedure", calling `return -options $opts $result` without adjusting `-level` would only return from the wrapper `proc` itself, not from the caller.

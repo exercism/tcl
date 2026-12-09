@@ -3,5 +3,5 @@
     "glennj"
   ],
   "contributors": [],
-  "blurb": "Learn how Tcl scopes variables across stack frames using global, variable, and upvar, and how to inspect runtime state with info."
+  "blurb": "Learn how Tcl scopes variables across stack frames using global and upvar, and how to inspect runtime state with info."
 }

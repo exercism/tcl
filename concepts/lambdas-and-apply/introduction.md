@@ -5,7 +5,7 @@ You can represent an anonymous function (a **lambda**) as a list and invoke it w
 
 ## Defining and Calling Lambdas (`apply`)
 
-A lambda is a two-element list `{argList body}` (or a three-element list `{argList body namespace}`), and `apply lambda ?arg ...?` runs it with the given arguments:
+A lambda is a two-element list `{argList body}`, and `apply lambda ?arg ...?` runs it with the given arguments:
 
 ```tcl
 set square {{x} {
@@ -43,8 +43,11 @@ puts [lmap n $evens {apply $double $n}]
 # => 4 8 12
 ```
 
-For `lsort -command cmdPrefix list`, pass `[list apply $cmp]` as the command prefix.
-`lsort` appends the two elements being compared as extra arguments and expects a negative integer if the first comes before the second, `0` if equal, or a positive integer if after:
+To sort a list with custom ordering, `lsort` accepts a `-command cmdPrefix` option.
+A **command prefix** is a command (and any leading arguments) to which `lsort` appends the two elements being compared as extra arguments.
+Your comparison command must return a negative integer if the first element comes before the second, `0` if they are equal, or a positive integer if the first comes after the second.
+
+Pass `[list apply $cmp]` as the command prefix to sort with a lambda:
 
 ```tcl
 set byScoreDesc {{a b} {
@@ -57,12 +60,3 @@ puts [lsort -command [list apply $byScoreDesc] $players]
 ```
 
 Notice `[list apply $byScoreDesc]` builds a two-element command prefix safely without string interpolation.
-
-## Prefix Matching (`tcl::prefix`)
-
-When building small dispatchers or option parsers, `tcl::prefix match table string` matches `string` against a sorted or unsorted list of valid names, accepting unambiguous prefixes and raising a clear error on unknown or ambiguous input:
-
-```tcl
-puts [tcl::prefix match {ascending descending} asc]
-# => ascending
-```

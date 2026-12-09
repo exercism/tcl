@@ -51,22 +51,22 @@ test pipeline-filter-4.2 "pipeline where filter removes all elements" -body {
         {{a b} {expr {$a - $b}}}
 } -returnCodes ok -result {}
 
-# 5. Select a preset pipeline stage by prefix
+# 5. Select a preset pipeline stage
 
-test pipeline-filter-5.1 "selectStage matches abbreviated prefixes" -body {
-    set pos [selectStage pos]
-    set desc [selectStage desc]
+test pipeline-filter-5.1 "selectStage returns positives and descending lambdas" -body {
+    set pos [selectStage positives]
+    set desc [selectStage descending]
     runPipeline {-3 4 1 -2 9} $pos {{n} {expr {$n + 1}}} $desc
 } -returnCodes ok -result {10 5 2}
 
-test pipeline-filter-5.2 "selectStage supports evens and ascending prefixes" -body {
-    set evens [selectStage e]
-    set asc [selectStage a]
+test pipeline-filter-5.2 "selectStage returns evens and ascending lambdas" -body {
+    set evens [selectStage evens]
+    set asc [selectStage ascending]
     runPipeline {5 4 3 2 1} $evens {{n} {expr {$n * $n}}} $asc
 } -returnCodes ok -result {4 16}
 
 test pipeline-filter-5.3 "selectStage raises error on unknown mode" -body {
     selectStage unknown
-} -returnCodes error -match glob -result "*bad option*"
+} -returnCodes error -match glob -result "*unknown*"
 
 cleanupTests

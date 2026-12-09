@@ -10,9 +10,5 @@
   {
     "url": "https://www.tcl-lang.org/man/tcl9.1/TclCmd/lfilter.html",
     "description": "Official Tcl 9.1 manual page for lfilter."
-  },
-  {
-    "url": "https://www.tcl-lang.org/man/tcl9.0/TclCmd/prefix.html",
-    "description": "Official Tcl 9.0 manual page for tcl::prefix (match, all, longest)."
   }
 ]

@@ -40,6 +40,6 @@ namespace eval kitchen {
     # 5. namespaceName
     #    Return the fully qualified name of the current namespace.
     proc namespaceName {} {
-        # return [namespace current]
+        # return the current namespace's fully qualified name
     }
 }

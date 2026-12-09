@@ -13,5 +13,5 @@
       ".meta/exemplar.tcl"
     ]
   },
-  "blurb": "Compose reusable filter, transform, and comparator lambdas using apply, lmap, lfilter, lsort -command, and tcl::prefix."
+  "blurb": "Compose reusable filter, transform, and comparator lambdas using apply, lmap, lfilter, and lsort -command."
 }

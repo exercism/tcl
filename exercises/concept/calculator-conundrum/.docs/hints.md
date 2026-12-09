@@ -14,12 +14,12 @@
 ## 2. Format and handle calculation errors
 
 - Wrap the call to `simpleOperation` in `try { ... }`.
-- Chain `trap {ARITH DIVZERO} {} { ... }`, `trap {CALCULATOR EMPTY_OPERATION} {} { ... }`, `trap {CALCULATOR UNSUPPORTED_OPERATION} {} { ... }`, and `on error {msg} { ... }`.
+- Chain `trap` clauses for each specific `-errorcode`, followed by an `on error` fallback clause to catch any other error.
 - Format the success string after the `try` block (or inside an `on ok {result}` clause).
 
 ## 3. Run a calculation with guaranteed audit logging
 
-- Use `try { return [simpleOperation ...] } finally { $auditProc }`.
+- Call `simpleOperation` inside `try` and invoke `$auditProc` in a `finally` block so it always runs.
 - Do not add `trap` or `on error` clauses here so that errors still propagate after `finally` runs.
 
 [try]: https://www.tcl-lang.org/man/tcl9.0/TclCmd/try.html

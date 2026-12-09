@@ -47,6 +47,14 @@ proc with_env {varName tempValue body} {
         }
     }
 }
+
+set mode "production"
+with_env mode "test" {
+    puts "inside: $mode"
+}
+puts "outside: $mode"
+# => inside: test
+# => outside: production
 ```
 
 ## Handling `break`, `continue`, and `return`
@@ -79,7 +87,11 @@ proc repeat {n body} {
 ```
 
 Because `opts` is a key-value dictionary (covered in detail in the dictionaries concept), `dict incr opts -level` adds `1` to its `-level` entry.
-Incrementing `-level` tells `return -options $opts $result` to cross the `repeat` procedure boundary so `return` and `error` reach `repeat`'s caller intact.
+You need to increment `-level` whenever `$code` is non-zero (`1`, `2`, `3`, `4`, or a custom code) and you want that signal to take effect in the caller's frame rather than inside your wrapper procedure:
+
+- For `return` (`2`), `catch` captures `-code 0 -level 1`; without incrementing `-level`, `return -options $opts $result` would only return from `repeat`, not from `repeat`'s caller.
+- For `break` (`3`), `continue` (`4`), and `error` (`1`), `catch` captures `-level 0`; incrementing `-level` to `1` tells `return -options $opts $result` to exit the wrapper cleanly and trigger the `break`, `continue`, or `error` in the caller's scope.
+- For `0` (`ok`), do **not** increment `-level`, so the wrapper returns `$result` normally.
 
 ## Tail-Call Optimization (`tailcall`)
 

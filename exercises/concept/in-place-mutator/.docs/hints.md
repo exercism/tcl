@@ -7,21 +7,22 @@
 
 ## 1. Increment a caller's variable in place
 
-- Use `upvar 1 $varName target` to create a local alias to the caller's variable, then update it with `incr`.
+- Link the caller's variable name to a local alias with `upvar` so you can modify it in place.
+- Remember that `incr` updates a variable and returns its new value.
 
 ## 2. Swap two caller variables
 
-- `upvar` accepts multiple `otherVar myVar` pairs in a single call: `upvar 1 $varA a $varB b`.
-- Use a temporary local variable to swap `a` and `b`.
+- Remember that `upvar` can link multiple caller variables in a single call by passing multiple `otherVar myVar` pairs.
+- Use a temporary local variable -- or `lassign` -- to swap the two values.
 
 ## 3. Ensure a default value for a caller variable
 
-- Link `varName` with `upvar 1 $varName target`, then check `info exists target` before setting `target`.
+- Link the caller's variable to a local alias with `upvar`, then use `info exists` to check whether it already has a value before setting the default.
 
 ## 4. Update a global counter
 
-- Use `global callCounter` to link to the global variable.
-- Check `![info exists callCounter]` to initialize it to `0` on first use, then `incr callCounter $step`.
+- Use `global` to bring `callCounter` into the procedure's scope.
+- Check with `info exists` to initialize it to `0` on first use before incrementing it with `incr`.
 
 ## 5. Check whether a command exists
 

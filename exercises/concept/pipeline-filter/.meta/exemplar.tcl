@@ -17,8 +17,7 @@ proc runPipeline {items predicate transform comparator} {
 }
 
 proc selectStage {mode} {
-    set canonical [tcl::prefix match {ascending descending positives evens} $mode]
-    switch -- $canonical {
+    switch -- $mode {
         ascending {
             return {{a b} {expr {$a - $b}}}
         }
@@ -30,6 +29,9 @@ proc selectStage {mode} {
         }
         evens {
             return {{n} {expr {$n % 2 == 0}}}
+        }
+        default {
+            error "unknown mode: $mode"
         }
     }
 }

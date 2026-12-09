@@ -1,5 +1,5 @@
 # Implement the Pipeline Filter procedures using lambdas (`apply`), `lfilter`,
-# `lmap`, `lsort -command`, and `tcl::prefix`.
+# `lmap`, and `lsort -command`.
 
 # 1. filterBy items predicate
 #    Return elements from `items` for which `apply $predicate $item` is true.
@@ -16,7 +16,7 @@ proc mapWith {items transform} {
 # 3. sortWith items comparator
 #    Sort `items` using `lsort -command` and `comparator` lambda.
 proc sortWith {items comparator} {
-    # pass [list apply $comparator] to lsort -command
+    # use lsort -command with a command prefix for comparator
 }
 
 # 4. runPipeline items predicate transform comparator
@@ -27,8 +27,8 @@ proc runPipeline {items predicate transform comparator} {
 }
 
 # 5. selectStage mode
-#    Match `mode` against {ascending descending positives evens} using
-#    `tcl::prefix match` and return the corresponding lambda.
+#    Return the corresponding lambda for `mode` (ascending, descending,
+#    positives, or evens), or raise an error on an unknown mode.
 proc selectStage {mode} {
-    # resolve mode with tcl::prefix match, then switch -- to return a lambda
+    # switch -- on mode to return a lambda, or error on unknown mode
 }

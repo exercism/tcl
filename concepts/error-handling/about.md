@@ -4,6 +4,9 @@ In Tcl, error handling is built on **return codes** and **return options** rathe
 Every command evaluation produces a result string and an integer return code (`0` for `ok`, `1` for `error`, `2` for `return`, `3` for `break`, and `4` for `continue`).
 Tcl also tracks a dictionary of metadata options, such as `-errorcode` and `-errorinfo` (dictionaries are discussed in a later concept).
 
+When a command succeeds, it produces a return code of `0` (`ok`).
+Tcl handles `0` silently and passes only the command's result value back to the caller or surrounding expression, which is why normal command evaluation only surfaces the return value.
+
 ## Raising Errors
 
 ### `error`
