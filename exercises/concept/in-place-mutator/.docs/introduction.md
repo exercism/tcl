@@ -3,11 +3,11 @@
 ## Variable Scope
 
 In Tcl, each `proc` call creates its own local variable frame.
-Variables defined outside a procedure are not visible inside it unless you explicitly link them using `global`, `variable`, or `upvar`.
+Variables defined outside a procedure are not visible inside it unless you explicitly link them using `global` or `upvar`.
 
 ### Accessing Global Variables (`global`)
 
-`global varName ?varName ...?` links one or more variables in the current procedure to the global scope (`::` namespace):
+`global varName ?varName ...?` links one or more variables in the current procedure to the global scope:
 
 ```tcl
 set total 100
@@ -24,24 +24,9 @@ puts $total
 
 Without `global total`, `incr total $n` would create or update a separate local variable named `total` inside `addToTotal`.
 
-### Namespace Variables (`variable`)
-
-`variable name ?value? ...` declares or links a variable in the current namespace (which is the global namespace at the top level, or a named namespace once you use `namespace eval`).
-Unlike `global`, `variable` can also assign an initial value in the same command:
-
-```tcl
-proc bumpCounter {} {
-    variable counter
-    if {![info exists counter]} {
-        set counter 0
-    }
-    incr counter
-}
-```
-
 ### Call-by-Reference (`upvar`)
 
-Tcl passes arguments by value, so a procedure cannot normally reassign a caller's variable.
+Because Tcl passes arguments by value, modifying a parameter inside a procedure does not change the value held in a variable in the caller's scope.
 `upvar ?level? otherVar myVar ?otherVar myVar ...?` creates a local alias `myVar` that points directly to `otherVar` in an enclosing stack frame (`level` defaults to `1`, the immediate caller):
 
 ```tcl
@@ -56,7 +41,7 @@ puts $score
 # => 15
 ```
 
-Notice the pattern: the caller passes the variable **name** (`score`, without `$`), and the procedure binds `$varName` to a local alias (`target`).
+Notice the pattern: the caller passes the variable **name** (`score`, without `$`), and the procedure binds `$varName` to a local alias (`target` in this case).
 You can link multiple variables in a single `upvar` call:
 
 ```tcl

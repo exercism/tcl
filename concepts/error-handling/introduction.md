@@ -1,8 +1,9 @@
 # Error Handling
 
 In Tcl, errors are not special exception objects; they are **return codes** accompanied by an error message and metadata.
-Every command returns an integer status code: `0` (`ok`) for normal completion and `1` (`error`) when an error occurs.
-When a command returns an error, Tcl unwinds the call stack until a `try` or `catch` handler intercepts it or the script terminates.
+Alongside its normal result (the value produced by `return` or the last command), every command also produces an internal integer status code: `0` (`ok`) for normal completion and `1` (`error`) when an error occurs.
+Normally you only see the result value, because Tcl handles `0` (`ok`) silently.
+When a command produces an error code (`1`), however, Tcl stops normal execution and unwinds the call stack until a `try` or `catch` handler intercepts it or the script terminates.
 
 ## Raising Errors (`error`, `throw`, and `return -code error`)
 
@@ -51,7 +52,7 @@ try {
   `on error` catches any error regardless of its `-errorcode`.
 - `finally body` always runs after `try` (and any matching handler) finishes, whether it succeeded or raised an error.
 
-The variable list `{msgVar}` can also be `{}` if you do not need the message, or `{msgVar optsVar}` to also capture an options dictionary (dictionaries are discussed later).
+The variable list `{msgVar}` can also be `{}` if you do not need the message, or `{msgVar optsVar}` to also capture an options dictionary (dictionaries are discussed elsewhere in the learning path).
 
 ## Quick Suppression with `catch`
 
@@ -59,7 +60,8 @@ For simple checks, `catch` evaluates a script and returns its numeric return cod
 It also stores the script's result (or error message) in an optional variable:
 
 ```tcl
-if {[catch {expr {1 / 0}} result]} {
+if {[catch {expr {1 / 0}} result] == 1} {
+    # caught status 1 (error)
     puts "Failed: $result"
 }
 # => Failed: divide by zero
