@@ -103,3 +103,8 @@ try {
     close $in
 }
 ```
+
+Use nested `try ... finally` blocks rather than opening both files before a single `try`:
+
+- If opening `dest.bin` fails, the outer `finally` still closes `source.bin` instead of leaking it.
+- If `close $out` raises an error while flushing, the outer `finally` still closes `source.bin`.
