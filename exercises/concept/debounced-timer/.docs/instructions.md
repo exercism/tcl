@@ -15,9 +15,14 @@ runAfterDelay 10 {{x} {expr {$x * 2}}} 21
 
 ## 2. Debounce rapid updates
 
-Implement `debounceUpdates` taking a list `values` and `delayMs`.
-For each value in `values`, schedule a timer for `delayMs` milliseconds, canceling any previous pending timer before scheduling the next one.
-Wait with `vwait` until the final timer fires and return that settled value.
+Debouncing ignores rapid bursts of updates and acts only after the updates pause for `delayMs` milliseconds (for example, waiting for a user to stop typing in a search box).
+Implement `debounceUpdates` taking a list of simulated rapid updates `values` and `delayMs`.
+Loop through `values` and, for each value:
+
+- Cancel the previous pending timer with `after cancel` (if one exists).
+- Schedule a new `after` timer for `delayMs` milliseconds whose callback records that value in a global variable.
+
+After the loop, wait with `vwait` until the final timer fires and return the recorded value.
 If `values` is empty, return `""` without entering `vwait`.
 
 ```tcl

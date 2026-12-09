@@ -3,7 +3,7 @@
 ## Event Loop
 
 Tcl has a built-in, single-threaded **event loop** for coordinating timers and non-blocking I/O without threads.
-Instead of running callbacks concurrently in the background, Tcl dispatches pending timer and I/O events only while waiting in the event loop (most commonly via `vwait`).
+Instead of running callbacks concurrently in the background, Tcl dispatches pending timer and I/O events only while waiting in the event loop (most commonly via the `vwait` command).
 
 ### Scheduling Timers with `after`
 
@@ -25,14 +25,16 @@ Because `after` callbacks always execute at the global scope, reference global v
 `vwait varName` enters the event loop and processes events until the global variable `varName` is modified:
 
 ```tcl
+set started  [clock milliseconds]
 set ::done 0
-after 20 {set ::done 1}
+after 1000 {set ::done 1}
 vwait ::done
-puts "Finished: $::done"
-# => Finished: 1
+set finished [clock milliseconds]
+puts "Finished after [expr {$finished - $started}] milliseconds"
+# => Finished after 1003 milliseconds
 ```
 
-Without `vwait` (or another event-loop entry point), scheduled `after` callbacks in a `tclsh` script never run because the script exits before the event loop is entered.
+In a `tclsh` script, scheduled `after` callbacks will not run unless you enter the event loop with `vwait` -- otherwise, the script exits before they can fire.
 
 ### Channel Events and Non-Blocking I/O
 

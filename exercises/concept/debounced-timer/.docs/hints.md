@@ -8,7 +8,8 @@
 
 ## 1. Run a delayed callback
 
-- Initialize a global flag variable before calling `after`, update both the result and the flag inside the callback, and call `vwait` on the flag.
+- Initialize global variables for the result and a completion flag before calling `after`, and call `vwait` on the flag.
+- Pass a wrapper lambda to `after` via `list apply` that accepts `lambdaArg` and `arg`, invokes `apply` on them, stores the return value in the global result variable, and updates the completion flag.
 
 ## 2. Debounce rapid updates
 
