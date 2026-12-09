@@ -47,6 +47,14 @@ proc with_env {varName tempValue body} {
         }
     }
 }
+
+set mode "production"
+with_env mode "test" {
+    puts "inside: $mode"
+}
+puts "outside: $mode"
+# => inside: test
+# => outside: production
 ```
 
 ## Handling `break`, `continue`, and `return`
@@ -79,7 +87,7 @@ proc repeat {n body} {
 ```
 
 Because `opts` is a key-value dictionary (covered in detail in the dictionaries concept), `dict incr opts -level` adds `1` to its `-level` entry.
-Incrementing `-level` tells `return -options $opts $result` to cross the `repeat` procedure boundary so `return` and `error` reach `repeat`'s caller intact.
+Incrementing `-level` tells `return -options $opts $result` to deliver that `return` or `error` to `repeat`'s caller instead of stopping inside `repeat` itself.
 
 ## Tail-Call Optimization (`tailcall`)
 
