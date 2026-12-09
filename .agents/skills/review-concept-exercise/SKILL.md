@@ -80,7 +80,7 @@ Check `.docs/hints.md` and metadata:
 #### B. Stub File Review (`<exercise-slug>.tcl`)
 
 - **Interface match**: Every procedure described in `.docs/instructions.md` and invoked in `<exercise-slug>.test` is defined with the exact procedure name, parameter names, parameter order, and default values (if any).
-- **Guiding comments only**: Each procedure has concise guiding comments describing its purpose and hints about structure.
+- **Guiding comments only (no spoilers)**: Each procedure or method has concise guiding comments describing its purpose and structure without spoiling exact solution lines, commented-out answer code, or copy-pasteable expressions (for example, `# return [self]` or `# unexport canDrive`).
 - **No solution or NOT_IMPLEMENTED throw**: Never contains working solution code, and does not contain `throw {NOT_IMPLEMENTED} ...` (concept exercise stubs leave procedure bodies with comments only).
 - **Formatting**: 4-space indentation and LF line endings.
 
