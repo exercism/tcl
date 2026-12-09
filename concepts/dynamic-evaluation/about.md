@@ -23,7 +23,7 @@ Notice two subtle behaviors of `subst`:
 
 ## `eval` vs. `{*}`
 
-`eval arg ?arg ...?` joins all arguments with a single space (`concat`) and passes the result to the Tcl parser.
+`eval arg ?arg ...?` joins all arguments with a single space and passes the result to the Tcl parser.
 When you already have a command and its arguments in a list `cmdList`, `{*}$cmdList` is both faster and cleaner than `eval $cmdList`:
 
 - `eval $cmdList` converts `cmdList` to a string and re-parses it as a script; if `cmdList` was built with string concatenation instead of `list`, any metacharacters (`$`, `[...]`, `;`, `\n`) inside user data become executable code.

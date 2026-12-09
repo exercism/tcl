@@ -50,7 +50,7 @@ Filenames use kebab-case matching `config.json` (`<slug>.tcl`, `<slug>.test`).
 
 ### `<slug>.tcl` -- student stub
 
-- Use guiding comments only: describe the expected procedures, arguments, return values, and hints about structure.
+- Use guiding comments only: describe the expected procedures or methods, arguments, return values, and structure without spoiling exact solution lines, commented-out answer code, or copy-pasteable expressions (for example, `# return [self]`).
 - NEVER include a working solution in the stub.
 - Do not include `throw {NOT_IMPLEMENTED} ...` in concept exercise stubs.
 

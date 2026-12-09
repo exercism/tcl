@@ -25,7 +25,7 @@ proc streamPipeline {script} {
 # 3. cliSummary
 #    Return a 3-element list `{argv0 argc argv}` from the global CLI variables.
 proc cliSummary {} {
-    # return [list $::argv0 $::argc $::argv]
+    # read the global CLI variables and return them as a 3-element list
 }
 
 # 4. runBackground scripts

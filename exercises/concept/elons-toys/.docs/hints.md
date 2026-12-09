@@ -8,17 +8,18 @@
 
 ## 1. Create a brand-new remote-controlled car
 
-- Declare `constructor {} { ... }` inside `oo::class create RemoteControlCar { ... }`.
-- Use `variable battery 100` and `variable distance 0` inside the constructor.
+- Declare `constructor {} { ... }` inside the `RemoteControlCar` class body; it runs automatically when a car is created with `new` or `create`.
+- `variable` accepts an optional initial value (`variable name value`), so you can declare and initialize each instance variable in one command inside the constructor.
 
 ## 2. Display the distance driven
 
-- Link `distance` inside `method distanceDisplay {}` with `variable distance` before returning `"Driven $distance meters"`.
+- Methods do not automatically see instance variables declared in the constructor; use `variable` inside `distanceDisplay` to link `distance` into the method's scope.
+- Once linked, interpolate it into the display string described in the instructions.
 
 ## 3. Display the battery percentage
 
-- Link `battery` inside `method batteryDisplay {}` with `variable battery`.
-- Check `if {$battery == 0}` first to return `"Battery empty"`, otherwise return `"Battery at ${battery}%"`.
+- Link `battery` into `batteryDisplay` with `variable`, just as you did for `distance`.
+- Handle the empty-battery case first with a conditional check, and otherwise format the remaining percentage (braces like `${battery}` keep the variable name clearly separated from the trailing `%`).
 
 ## 4. Drive the car
 
@@ -27,8 +28,8 @@
 
 ## 5. Report status and object identity
 
-- Inside `status`, call `[my distanceDisplay]` and `[my batteryDisplay]`.
-- Inside `carName`, return `[self]`.
+- Inside a method, `my` invokes another method on the current object, so `status` can reuse `distanceDisplay` and `batteryDisplay` and combine their results.
+- Called with no arguments, `self` returns the current object's command name, which `carName` can return directly.
 
 [class-man]: https://www.tcl-lang.org/man/tcl9.0/TclCmd/class.html
 [my-man]: https://www.tcl-lang.org/man/tcl9.0/TclCmd/my.html

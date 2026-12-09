@@ -1,6 +1,6 @@
 # TclOO Inheritance and Mixins
 
-TclOO composes behavior from three layers: **superclasses** (inheritance), **mixins** (composable wrappers), and **filters** (cross-cutting method interceptors).
+TclOO composes behavior from three layers: **superclasses** (inheritance), **mixins** (composable wrappers), and **filters** (cross-cutting (applying across all methods) method interceptors).
 The `next` command connects these layers by delegating to the next matching implementation in the method chain.
 
 ## Inheritance with `superclass` and `next`

@@ -11,7 +11,19 @@ test middleware-chain-1.1 "BaseService cannot be instantiated directly" -body {
     BaseService new "raw"
 } -returnCodes error -match glob -result "*"
 
-test middleware-chain-1.2 "EchoService inherits name and handles payloads" -setup {
+test middleware-chain-1.2 "BaseService handle raises not implemented if not overridden" -setup {
+    oo::class create StubService {
+        superclass BaseService
+    }
+    set svc [StubService new "stub"]
+} -body {
+    $svc handle "ping"
+} -cleanup {
+    $svc destroy
+    StubService destroy
+} -returnCodes error -result "not implemented"
+
+test middleware-chain-1.3 "EchoService inherits name and handles payloads" -setup {
     set svc [EchoService new "echo"]
 } -body {
     list [$svc name] [$svc handle "ping"]
@@ -30,11 +42,20 @@ test middleware-chain-2.1 "ValidateMixin trims whitespace and forwards to next" 
     $svc destroy
 } -returnCodes ok -result "api:hello"
 
-test middleware-chain-2.2 "ValidateMixin rejects empty or whitespace-only payloads" -setup {
+test middleware-chain-2.2 "ValidateMixin rejects whitespace-only payloads" -setup {
     set svc [EchoService new "api"]
     oo::objdefine $svc mixin ValidateMixin
 } -body {
     $svc handle "   "
+} -cleanup {
+    $svc destroy
+} -returnCodes error -result "empty payload"
+
+test middleware-chain-2.3 "ValidateMixin rejects empty string payload" -setup {
+    set svc [EchoService new "api"]
+    oo::objdefine $svc mixin ValidateMixin
+} -body {
+    $svc handle ""
 } -cleanup {
     $svc destroy
 } -returnCodes error -result "empty payload"
@@ -78,13 +99,14 @@ test middleware-chain-3.3 "LogMixin does not record failed calls when ValidateMi
 test middleware-chain-4.1 "AuditedService counts handle calls via filter without counting other methods" -setup {
     set svc [AuditedService new "audit"]
 } -body {
-    $svc name
-    $svc handle "a"
-    $svc handle "b"
-    $svc handleCount
+    set c0 [$svc handleCount]
+    set n [$svc name]
+    set r1 [$svc handle "a"]
+    set r2 [$svc handle "b"]
+    list $c0 $n $r1 $r2 [$svc handleCount]
 } -cleanup {
     $svc destroy
-} -returnCodes ok -result 2
+} -returnCodes ok -result [list 0 "audit" "audit:a" "audit:b" 2]
 
 # 5. ServiceRegistry singleton
 
