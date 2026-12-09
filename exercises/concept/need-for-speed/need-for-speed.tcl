@@ -12,22 +12,22 @@ oo::class create Car {
     }
 
     method batteryDrained {} {
-        # return 1 if battery < batteryDrain (or ![my canDrive]), else 0
+        # return 1 if the battery cannot cover another drive, else 0
     }
 
     method drive {} {
-        # if [my canDrive], increase distance by speed and decrease battery by batteryDrain
+        # if the car can drive, update distance and battery
     }
 
     # 2. Encapsulate `canDrive` as an unexported helper method.
     method canDrive {} {
         # return 1 if battery >= batteryDrain, else 0
     }
-    # unexport canDrive
+    # hide canDrive from external callers
 
     # 5. Handle unknown method calls on Car instances.
     method unknown {methodName args} {
-        # return "Unknown command: $methodName"
+        # return the unknown-command message for the attempted method name
     }
 }
 

@@ -24,10 +24,10 @@ oo::class create RemoteControlCar {
     # 5. Combine distanceDisplay and batteryDisplay using `my`, and return
     #    the object's command name with `self`.
     method status {} {
-        # return "[my distanceDisplay]; [my batteryDisplay]"
+        # call distanceDisplay and batteryDisplay with `my` and join with "; "
     }
 
     method carName {} {
-        # return [self]
+        # return the object's command name using `self`
     }
 }
