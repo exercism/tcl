@@ -26,7 +26,7 @@ upvar ?level? otherVar myVar ?otherVar myVar ...?
 
 `upvar` binds `myVar` in the current frame to `otherVar` in a target frame:
 
-- Relative levels: `1` (default) is the immediate caller, `2` is the caller's caller, and `0` is the current frame (useful for creating an alias to a variable whose name is stored in another variable).
+- Relative levels: `1` (default) is the immediate caller, `2` is the caller's caller, and `0` is the current frame (useful for creating an alias to a variable).
 - Absolute levels: `#0` is the global frame, `#1` is the first procedure frame below top level, and so on.
 
 Always pass an explicit level (`upvar 1 $varName local`) when `varName` comes from a caller, because if the caller happens to pass a variable named `1` or `#0`, omitting `level` causes `upvar` to interpret `$varName` as the level instead!

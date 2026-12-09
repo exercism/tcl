@@ -51,4 +51,4 @@ commandExists "noSuchCommand"
 
 ## 6. Inspect the current call stack depth
 
-Implement `stackDepth {}` to return the current call stack depth reported by `info level`.
+Implement `stackDepth {}` to return the current Tcl call stack depth.
