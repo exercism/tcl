@@ -9,7 +9,7 @@ source "take-a-number.tcl"
 
 test take-a-number-1.1 "createMachine returns the coroutine name and starts at 0" -body {
     set m [createMachine "desk1"]
-    list $m [reportState $m]
+    list $m [$m "report_state"]
 } -cleanup {
     catch {rename desk1 ""}
 } -returnCodes ok -result [list "desk1" 0]
@@ -23,8 +23,8 @@ test take-a-number-1.2 "machine reports its own coroutine name for who" -body {
 
 test take-a-number-1.3 "machine ignores unknown messages without changing state" -body {
     createMachine "deskUnknown"
-    takeNumber "deskUnknown"
-    list [deskUnknown "unexpected"] [reportState "deskUnknown"]
+    deskUnknown "take_a_number"
+    list [deskUnknown "unexpected"] [deskUnknown "report_state"]
 } -cleanup {
     catch {rename deskUnknown ""}
 } -returnCodes ok -result [list 1 1]

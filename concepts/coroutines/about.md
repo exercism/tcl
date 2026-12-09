@@ -1,6 +1,6 @@
 # Coroutines
 
-Tcl's coroutines are built on the Non-Recursive Engine (NRE), giving you lightweight, single-threaded cooperative multitasking with full local state preservation across suspensions.
+Tcl's coroutines give you lightweight, single-threaded cooperative multitasking with full local state preservation across suspensions.
 
 ## Lifecycle of a Coroutine
 
@@ -8,8 +8,8 @@ Tcl's coroutines are built on the Non-Recursive Engine (NRE), giving you lightwe
 
 Execution runs until one of three things happens:
 
-1. The coroutine calls `yield` or `yieldto`: the coroutine suspends, and `coroutine` returns.
-   Any value passed to the initial `yield` is discarded by `coroutine` itself, so stateful coroutines often start with an initial `[yield]` before entering their main loop.
+1. The coroutine calls `yield` or `yieldto`: the coroutine suspends, and `coroutine` returns whatever value was passed to that initial suspension (defaulting to `""` for a bare `yield`).
+   A common idiom for stateful coroutines is to start with `yield [info coroutine]` so that `coroutine` returns the new coroutine's fully-qualified command name to its caller.
 2. The coroutine body returns normally: `name` is deleted automatically, and the return value is returned to the caller that resumed it.
 3. The coroutine raises an uncaught error: `name` is deleted automatically, and the error propagates to the caller.
 
@@ -43,7 +43,8 @@ puts [multi a b c]
 # => 3
 ```
 
-Unlike `yield`, `yieldto` accepts any number of arguments when the coroutine is resumed and returns them as a list.
+Unlike `yield`, `yieldto` accepts any number of arguments when the coroutine is resumed and returns them as a list (or `{}` when resumed with 0 arguments).
+Tail-calling `return -level 0 ?value?` is the standard idiom when you want `yieldto` to return a value just like `yield ?value?` without causing the caller's enclosing procedure to return (which plain `return` with its default `-level 1` would do).
 
 ## Inspecting with `info coroutine`
 
