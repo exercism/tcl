@@ -5,7 +5,7 @@
 For a long time, the Exercism Tcl track had 140 practice exercises and a working test runner, but no structured learning path.
 Like many volunteer-maintained tracks, adding 30 or 40 concepts and concept exercises by hand felt hard to fit into spare hours.
 
-Between December 2 and December 5, 2026, I built a learning path of 39 concepts and concept exercises for Tcl 9.x, using a coding agent guided by small, track-specific documentation files and repeatable workflow skills.
+Between December 2 and December 5, 2026, I built a learning path of 40 concepts and concept exercises for Tcl 9.x, using a coding agent guided by small, track-specific documentation files and repeatable workflow skills.
 This is the story of how that went, in case it is useful to maintainers considering something similar on another Exercism track.
 
 ## Laying the Groundwork
