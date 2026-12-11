@@ -56,6 +56,9 @@ $lg destroy
 
 You can also attach mixins to a single instance using `oo::objdefine $obj mixin ?Class ...?`.
 
+Each `mixin` (or `superclass`) statement replaces the previous list.
+Use `mixin -append` (or `superclass -append`) to add to it.
+
 ## Cross-Cutting Interception with `filter`
 
 A **filter** intercepts *every* method call on an object, regardless of the method name.

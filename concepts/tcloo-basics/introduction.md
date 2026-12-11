@@ -52,6 +52,7 @@ namedCounter destroy
 ```
 
 You can also define a `destructor { ... }` block inside the class body; TclOO runs it automatically whenever an object is destroyed (via `destroy` or when its command is deleted).
+Objects are not garbage collected, so destroy every object you create once you are done with it.
 
 ## Calling Sibling Methods (`my`) and Object Identity (`self`)
 
