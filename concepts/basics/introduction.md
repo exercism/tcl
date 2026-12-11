@@ -69,6 +69,19 @@ Wrap the expression in braces (`{...}`) so Tcl evaluates it cleanly.
 set sum [expr {1 + 2 + 3}]
 ```
 
+## Interactive Shell Versus Scripts
+
+Running `tclsh` with no arguments starts an interactive shell: a prompt where you type one command at a time and see the result immediately.
+It is a handy way to experiment with a command, check what a piece of syntax does, or look up a value before you put it into a script.
+
+In an interactive `tclsh` session, the result of each command is echoed back to you.
+In a script, nothing is printed unless you call `puts`:
+
+```tcl
+expr {6 * 7}         ;# interactive: prints 42; in a script: nothing
+puts [expr {6 * 7}]  ;# prints 42 in both
+```
+
 ## Comments (`#`)
 
 A `#` starts a comment, but only where Tcl expects a command name -- at the start of a line or after a semicolon.
