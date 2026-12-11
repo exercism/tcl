@@ -383,3 +383,64 @@ After all the concepts/exercises are complete:
 - [x] review the instructions.append.md files to check if they have been superceded by concept documentation.
 - [ ] update any docs that say the track does _not_ have a learning path
 - [x] point the tcl tutorial page to the current one.
+
+## Concept Exercise Icons
+
+Of the 40 concept exercises in `config.json`, 19 reuse existing Exercism stories (18 match an icon name in [exercism/website-icons][website-icons] directly, and `lucians-luscious-lasagna` is an existing story).
+The remaining 21 are newly invented concept exercises.
+
+### Mapped reusable icons
+
+These 5 custom concept exercises are mapped in `config.json` to existing icons from [exercism/website-icons][website-icons]:
+
+- `bonus-board` -> `high-score` (arcade score board illustration)
+- `log-line-sanitizer` -> `log-levels` (wooden logs with a bow saw, matching the Exercism "logs" pun)
+- `custom-control-flow` -> `recursive-functions` (flowchart diamond with a looping arrow)
+- `csv-streamer` -> `csv-builder` (document sheet with a green-columned table)
+- `debounced-timer` -> `time` (person holding an alarm clock with motion marks)
+
+### Loose matches (not mapped)
+
+These 3 have partial visual overlap with an existing icon, so they were left unmapped (with a suggested dedicated icon scene in Exercism's flat, thick-outlined cartoon style on a pale blue circle if commissioning new artwork):
+
+- `in-place-mutator` (`variable-scope`)
+    - Loose existing match: `array-loops` (two boxes connected by bidirectional curved arrows, but lacks the blue circle background).
+    - Suggested new scene: Two stacked horizontal tray frames (caller above, helper below), where a mechanical articulated arm reaches up from the lower tray with a wrench to swap two coloured blocks directly inside the upper tray's slots.
+- `middleware-chain` (`tcloo-inheritance-and-mixins`)
+    - Loose existing match: `doubly-linked-list` (four circles joined in a chain, representing a data structure rather than OO mixins/filters).
+    - Suggested new scene: Three translucent coloured archway gates (bearing a check mark, a log sheet, and a magnifying glass) lined up in perspective ahead of a central gear-shaped service core, with a white message capsule passing sequentially through them.
+- `plugin-sandbox` (`child-interpreters`)
+    - Loose existing match: `secrets` (documents wrapped in a chain with a padlock, rather than a sandbox).
+    - Suggested new scene: A wooden sandbox enclosed under a translucent blue protective dome: inside, a small wind-up robot assembles puzzle-piece plugins, while a guarded hatch in the dome passes a single approved token through and a tally counter sits on the rim.
+
+### Exercises needing new icons
+
+The remaining 13 newly invented concept exercises have no strong match in [exercism/website-icons][website-icons].
+Each entry below includes a suggested scene description matching the Exercism house style (flat, thick-outlined cartoon illustration centered on a pale blue circle with 2 to 4 focal props):
+
+- `template-escaper` (`quoting-and-substitution`) -- A white document sheet clamped in a wooden stencil frame: the top line is shielded inside bold purple curly braces `{ }` keeping a yellow `$` tag intact, while the bottom line sits inside red double quotes `" "` where the tag has popped into a filled blue badge.
+- `scratchpad` (`variables`) -- A yellow spiral-bound notepad tilted in three-quarter view with a pinned purple `NOTE` badge at the top, a pencil appending a fresh ruled line in the middle, and a pink rubber eraser wiping away the bottom line.
+- `identifier-validator` (`string-comparison`) -- A wooden clipboard holding stacked ID tag strips (`Aa`, `08`) examined under a round magnifying glass, with a green check badge beside the top strip and a red `✕` badge beside a rejected one.
+- `uri-inspector` (`substrings`) -- A browser address bar divided into interlocking coloured puzzle segments (`https://` in blue, host in yellow, `/path` in green), with a magnifying glass over the `://` joint and red-handled scissors lifting out a middle piece.
+- `route-matcher` (`glob-matching`) -- A railway-style signal junction in front of a browser window: incoming request envelopes pass a yellow junction sign marked with a bold wildcard asterisk `*` and branch cleanly onto green, blue, and coral tracks.
+- `command-dispatcher` (`argument-expansion`) -- A smiling blue-screened robot at a dispatch desk untying a strapped cardboard bundle labelled `{*}`, sending three separate coloured parcel cubes along dotted arrows into individual slots.
+- `pipeline-filter` (`lambdas-and-apply`) -- A horizontal funnel-and-chute machine bearing a purple **λ** badge: mixed geometric shapes enter on the left, unwanted shapes drop into a small reject bin underneath, and sorted gold circles roll out on the right.
+- `safe-macro-expander` (`dynamic-evaluation`) -- A white form letter where a hand slots a blue name tile into a yellow `$` placeholder, while an adjacent red `[!]` command token sits safely trapped under a glass bell jar with a small green shield badge.
+- `directory-indexer` (`files-and-paths`) -- An open filing drawer holding cascading yellow, cyan, and coral folders linked by a dotted tree line, with a small magnifying glass and index tab clipped to the front folder.
+- `kv-store-server` (`network-io`) -- A compact dark-grey server rack with green status lights and cubbyholes holding coloured value blocks tagged with brass keys, linked back to its own front socket by a looped green network cable.
+- `pipeline-runner` (`external-processes`) -- Flanged grey industrial pipes running left to right and splitting at a Y-junction into a green upper spout (emitting a clean white page) and a red lower valve (emitting a small warning spark), topped by a round status dial.
+- `in-memory-channel` (`virtual-channels`) -- A green-and-gold RAM chip with a translucent blue tube passing straight through a clip-on purple filter ring: pale tiles enter the tube on the left and emerge transformed into bright yellow tiles on the right.
+- `async-poller` (`async-coroutines`) -- A blue-screened robot calmly seated beside a small radar dish emitting cyan signal rings toward a server beacon, with a stopwatch and a circular pause/resume arrow floating above.
+
+### Requesting new icons
+
+To request a new exercise icon, open an issue in [exercism/website-icons][website-icons-issues] (see [exercism/website-icons#285][website-icons-285] for an example):
+
+- Put the exercise name in the issue title.
+- List the track (`Tcl`).
+- Include the GitHub URL of the exercise instructions (`https://github.com/exercism/tcl/blob/main/exercises/concept/<slug>/.docs/instructions.md`).
+- Include the suggested description of the icon scene.
+
+[website-icons]: https://github.com/exercism/website-icons/tree/main/exercises
+[website-icons-issues]: https://github.com/exercism/website-icons/issues
+[website-icons-285]: https://github.com/exercism/website-icons/issues/285
