@@ -3,7 +3,7 @@
   "slug": "tcl",
   "active": true,
   "status": {
-    "concept_exercises": false,
+    "concept_exercises": true,
     "test_runner": true,
     "representer": false,
     "analyzer": false
@@ -42,7 +42,7 @@
           "basics"
         ],
         "prerequisites": [],
-        "status": "wip"
+        "status": "beta"
       },
       {
         "slug": "template-escaper",
@@ -54,7 +54,7 @@
         "prerequisites": [
           "basics"
         ],
-        "status": "wip"
+        "status": "beta"
       },
       {
         "slug": "scratchpad",
@@ -66,7 +66,7 @@
         "prerequisites": [
           "quoting-and-substitution"
         ],
-        "status": "wip"
+        "status": "beta"
       },
       {
         "slug": "freelancer-rates",
@@ -78,7 +78,7 @@
         "prerequisites": [
           "variables"
         ],
-        "status": "wip"
+        "status": "beta"
       },
       {
         "slug": "annalyns-infiltration",
@@ -90,7 +90,7 @@
         "prerequisites": [
           "numbers"
         ],
-        "status": "wip"
+        "status": "beta"
       },
       {
         "slug": "poetry-club-door-policy",
@@ -102,7 +102,7 @@
         "prerequisites": [
           "variables"
         ],
-        "status": "wip"
+        "status": "beta"
       },
       {
         "slug": "language-list",
@@ -114,7 +114,7 @@
         "prerequisites": [
           "variables"
         ],
-        "status": "wip"
+        "status": "beta"
       },
       {
         "slug": "cars-assemble",
@@ -126,7 +126,7 @@
         "prerequisites": [
           "booleans"
         ],
-        "status": "wip"
+        "status": "beta"
       },
       {
         "slug": "bird-watcher",
@@ -139,7 +139,7 @@
           "conditionals",
           "lists"
         ],
-        "status": "wip"
+        "status": "beta"
       },
       {
         "slug": "identifier-validator",
@@ -152,7 +152,7 @@
           "strings",
           "booleans"
         ],
-        "status": "wip"
+        "status": "beta"
       },
       {
         "slug": "lasagna-master",
@@ -164,7 +164,7 @@
         "prerequisites": [
           "loops"
         ],
-        "status": "wip"
+        "status": "beta"
       },
       {
         "slug": "tracks-on-tracks-on-tracks",
@@ -176,7 +176,7 @@
         "prerequisites": [
           "loops"
         ],
-        "status": "wip"
+        "status": "beta"
       },
       {
         "slug": "high-score-board",
@@ -188,7 +188,7 @@
         "prerequisites": [
           "lists"
         ],
-        "status": "wip"
+        "status": "beta"
       },
       {
         "slug": "bonus-board",
@@ -201,7 +201,7 @@
           "loops",
           "dictionaries"
         ],
-        "status": "wip"
+        "status": "beta"
       },
       {
         "slug": "calculator-conundrum",
@@ -213,7 +213,7 @@
         "prerequisites": [
           "procedures"
         ],
-        "status": "wip"
+        "status": "beta"
       },
       {
         "slug": "uri-inspector",
@@ -225,7 +225,7 @@
         "prerequisites": [
           "strings"
         ],
-        "status": "wip"
+        "status": "beta"
       },
       {
         "slug": "log-line-sanitizer",
@@ -238,7 +238,7 @@
           "strings",
           "lists"
         ],
-        "status": "wip"
+        "status": "beta"
       },
       {
         "slug": "logs-logs-logs",
@@ -251,7 +251,7 @@
           "strings",
           "numbers"
         ],
-        "status": "wip"
+        "status": "beta"
       },
       {
         "slug": "booking-up-for-beauty",
@@ -263,7 +263,7 @@
         "prerequisites": [
           "string-formatting"
         ],
-        "status": "wip"
+        "status": "beta"
       },
       {
         "slug": "in-place-mutator",
@@ -275,7 +275,7 @@
         "prerequisites": [
           "procedures"
         ],
-        "status": "wip"
+        "status": "beta"
       },
       {
         "slug": "custom-control-flow",
@@ -288,7 +288,7 @@
           "variable-scope",
           "error-handling"
         ],
-        "status": "wip"
+        "status": "beta"
       },
       {
         "slug": "route-matcher",
@@ -301,7 +301,7 @@
           "string-comparison",
           "lists"
         ],
-        "status": "wip"
+        "status": "beta"
       },
       {
         "slug": "parsing-log-files",
@@ -313,7 +313,7 @@
         "prerequisites": [
           "glob-matching"
         ],
-        "status": "wip"
+        "status": "beta"
       },
       {
         "slug": "kitchen-calculator",
@@ -325,7 +325,7 @@
         "prerequisites": [
           "variable-scope"
         ],
-        "status": "wip"
+        "status": "beta"
       },
       {
         "slug": "elons-toys",
@@ -337,7 +337,7 @@
         "prerequisites": [
           "namespaces"
         ],
-        "status": "wip"
+        "status": "beta"
       },
       {
         "slug": "need-for-speed",
@@ -349,7 +349,7 @@
         "prerequisites": [
           "tcloo-basics"
         ],
-        "status": "wip"
+        "status": "beta"
       },
       {
         "slug": "command-dispatcher",
@@ -361,7 +361,7 @@
         "prerequisites": [
           "lists"
         ],
-        "status": "wip"
+        "status": "beta"
       },
       {
         "slug": "inventory-management",
@@ -373,7 +373,7 @@
         "prerequisites": [
           "dictionaries"
         ],
-        "status": "wip"
+        "status": "beta"
       },
       {
         "slug": "pipeline-filter",
@@ -386,7 +386,7 @@
           "procedures",
           "list-iteration"
         ],
-        "status": "wip"
+        "status": "beta"
       },
       {
         "slug": "safe-macro-expander",
@@ -399,7 +399,7 @@
           "argument-expansion",
           "uplevel-and-control-structures"
         ],
-        "status": "wip"
+        "status": "beta"
       },
       {
         "slug": "directory-indexer",
@@ -411,7 +411,7 @@
         "prerequisites": [
           "glob-matching"
         ],
-        "status": "wip"
+        "status": "beta"
       },
       {
         "slug": "csv-streamer",
@@ -424,7 +424,7 @@
           "files-and-paths",
           "error-handling"
         ],
-        "status": "wip"
+        "status": "beta"
       },
       {
         "slug": "debounced-timer",
@@ -437,7 +437,7 @@
           "file-io",
           "lambdas-and-apply"
         ],
-        "status": "wip"
+        "status": "beta"
       },
       {
         "slug": "take-a-number",
@@ -450,7 +450,7 @@
           "procedures",
           "uplevel-and-control-structures"
         ],
-        "status": "wip"
+        "status": "beta"
       },
       {
         "slug": "middleware-chain",
@@ -462,7 +462,7 @@
         "prerequisites": [
           "tcloo-state-and-encapsulation"
         ],
-        "status": "wip"
+        "status": "beta"
       },
       {
         "slug": "kv-store-server",
@@ -474,7 +474,7 @@
         "prerequisites": [
           "event-loop"
         ],
-        "status": "wip"
+        "status": "beta"
       },
       {
         "slug": "pipeline-runner",
@@ -486,7 +486,7 @@
         "prerequisites": [
           "file-io"
         ],
-        "status": "wip"
+        "status": "beta"
       },
       {
         "slug": "in-memory-channel",
