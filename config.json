@@ -194,6 +194,7 @@
         "slug": "bonus-board",
         "name": "Bonus Board",
         "uuid": "977d5c07-6c04-475d-942e-d556afdffe71",
+        "icon": "high-score",
         "concepts": [
           "dictionary-iteration"
         ],
@@ -231,6 +232,7 @@
         "slug": "log-line-sanitizer",
         "name": "Log Line Sanitizer",
         "uuid": "4c7feef4-4900-414c-afd9-9223716c8be6",
+        "icon": "log-levels",
         "concepts": [
           "strings-and-lists"
         ],
@@ -281,6 +283,7 @@
         "slug": "custom-control-flow",
         "name": "Custom Control Flow",
         "uuid": "bb175685-b850-4a1c-b275-a6697f29fe7d",
+        "icon": "recursive-functions",
         "concepts": [
           "uplevel-and-control-structures"
         ],
@@ -417,6 +420,7 @@
         "slug": "csv-streamer",
         "name": "CSV Streamer",
         "uuid": "f9effd0e-a66d-49ec-b534-fd21fe8089a5",
+        "icon": "csv-builder",
         "concepts": [
           "file-io"
         ],
@@ -430,6 +434,7 @@
         "slug": "debounced-timer",
         "name": "Debounced Timer",
         "uuid": "24397f12-11d5-4931-a8ab-f27cc5abc660",
+        "icon": "time",
         "concepts": [
           "event-loop"
         ],
