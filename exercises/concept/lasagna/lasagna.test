@@ -7,58 +7,58 @@ source testHelpers.tcl
 #configure -verbose {body error usec}
 
 ############################################################
-source "lucians-luscious-lasagna.tcl"
+source "lasagna.tcl"
 
 
 # 1. Define the expected oven time in minutes
 
-test lucians-luscious-lasagna-1 "expected minutes in oven" -body {
+test lasagna-1 "expected minutes in oven" -body {
     expectedMinutesInOven
 } -returnCodes ok -result 40
 
 # 2. Calculate the remaining oven time in minutes
 
-test lucians-luscious-lasagna-2.1 "remaining minutes in oven for one case" -body {
+test lasagna-2.1 "remaining minutes in oven for one case" -body {
     remainingMinutesInOven 30
 } -returnCodes ok -result 10
 
-test lucians-luscious-lasagna-2.2 "remaining minutes in oven when just put in" -body {
+test lasagna-2.2 "remaining minutes in oven when just put in" -body {
     remainingMinutesInOven 0
 } -returnCodes ok -result 40
 
-test lucians-luscious-lasagna-2.3 "remaining minutes in oven when done" -body {
+test lasagna-2.3 "remaining minutes in oven when done" -body {
     remainingMinutesInOven 40
 } -returnCodes ok -result 0
 
 # 3. Calculate the preparation time in minutes
 
-test lucians-luscious-lasagna-3.1 "preparation time for one layer" -body {
+test lasagna-3.1 "preparation time for one layer" -body {
     preparationTimeInMinutes 1
 } -returnCodes ok -result 2
 
-test lucians-luscious-lasagna-3.2 "preparation time for multiple layers" -body {
+test lasagna-3.2 "preparation time for multiple layers" -body {
     preparationTimeInMinutes 4
 } -returnCodes ok -result 8
 
-test lucians-luscious-lasagna-3.3 "preparation time for example layers" -body {
+test lasagna-3.3 "preparation time for example layers" -body {
     preparationTimeInMinutes 3
 } -returnCodes ok -result 6
 
-test lucians-luscious-lasagna-3.4 "preparation time for zero layers" -body {
+test lasagna-3.4 "preparation time for zero layers" -body {
     preparationTimeInMinutes 0
 } -returnCodes ok -result 0
 
 # 4. Calculate the total working time in minutes
 
-test lucians-luscious-lasagna-4.1 "total time for one layer" -body {
+test lasagna-4.1 "total time for one layer" -body {
     totalTimeInMinutes 1 30
 } -returnCodes ok -result 32
 
-test lucians-luscious-lasagna-4.2 "total time for multiple layers" -body {
+test lasagna-4.2 "total time for multiple layers" -body {
     totalTimeInMinutes 4 8
 } -returnCodes ok -result 16
 
-test lucians-luscious-lasagna-4.3 "total time for example case" -body {
+test lasagna-4.3 "total time for example case" -body {
     totalTimeInMinutes 3 20
 } -returnCodes ok -result 26
 
