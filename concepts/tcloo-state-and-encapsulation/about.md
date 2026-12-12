@@ -12,6 +12,46 @@ Two important rules apply:
 - Class-level `variable` declares variable **names** only -- it does not accept initial values (unlike the `variable name value` command inside a namespace or method). Initialize values in the `constructor`.
 - Methods defined directly on an instance via `oo::objdefine` do not inherit the class's `variable` list automatically; declare `variable name` inside the object-level method (or in `oo::objdefine $obj { variable name }`).
 
+## Variables and Inheritance
+
+An object has a single namespace, shared by the variables of its class and of every ancestor class.
+Two consequences follow:
+
+- A class-level `variable` list applies only to methods defined by that class.
+  A subclass method does not see an ancestor's variable unless the subclass declares it too (with `variable name` in the class body or `variable name` inside the method).
+  Otherwise `set balance` refers to a method-local variable, and reading it raises `can't read "balance": no such variable`.
+- If a base class and a subclass both declare the same variable name, they refer to the **same** variable.
+  Use distinct names unless you intend to share the state.
+
+```tcl
+oo::class create Account {
+    variable balance
+    constructor {} {
+        set balance 100
+    }
+    method balance {} {
+        return $balance
+    }
+}
+
+oo::class create Savings {
+    superclass Account
+
+    method addInterest {} {
+        variable balance
+        incr balance 5
+    }
+}
+
+set s [Savings new]
+puts [$s addInterest]
+# => 105
+$s destroy
+```
+
+Reaching into an ancestor's variables ties the subclass to the ancestor's internals.
+Where possible, call the ancestor's methods instead: in `Savings`, `[my balance]` reads the balance through the `balance` method that `Account` defines, without declaring the variable at all.
+
 ## Encapsulation with `export` and `unexport`
 
 TclOO determines method visibility by name convention unless overridden:
@@ -30,6 +70,40 @@ Even if a method is unexported, `my methodName ...` inside the object's own meth
 
 `oo::define className script` (or `oo::define className subcommand ...`) modifies an existing class.
 Adding or replacing a method in `oo::define` immediately affects all existing and future instances of that class.
+
+Existing objects also see other changes to their class, such as new superclasses or mixins.
+However, a new or changed constructor does not run for objects that already exist, so variables it would have initialized are missing on those objects:
+
+```tcl
+oo::class create Counter {
+    variable n
+    constructor {} {
+        set n 0
+    }
+}
+set old [Counter new]
+
+oo::define Counter {
+    variable total
+    constructor {} {
+        set n 0
+        set total 0
+    }
+    method total {} {
+        return $total
+    }
+}
+
+set new [Counter new]
+puts [$new total]
+# => 0
+puts [catch {$old total} msg]
+# => 1
+puts $msg
+# => can't read "total": no such variable
+```
+
+When you modify a class that already has instances, write the new methods so that they cope with state the old instances never initialized.
 
 `oo::objdefine objName script` (or `oo::objdefine objName subcommand ...`) modifies only a single object instance.
 Per-object methods take precedence over class methods of the same name for that instance only:

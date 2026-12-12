@@ -375,13 +375,13 @@ This branch covers Tcl's event-driven concurrency, coroutines, and interpreter s
 After all the concepts/exercises are complete:
 
 - [x] compare the concepts with the tcl tutorial and other online sources to check for completeness
-- [ ] review http://phaseit.net/claird/comp.lang.tcl/fmm.html and see what applies to these concepts
+- [x] review http://phaseit.net/claird/comp.lang.tcl/fmm.html and see what applies to these concepts
 - [x] scan the practice exercises to determine which concepts they practice, and populate the practices array for the concept exercises
     - "practices" exercises should be difficulty 6 or less
     - keep the practices array size less than 10: only the most relevant should be there
     - try to keep the duplication to a minimum
 - [x] review the instructions.append.md files to check if they have been superceded by concept documentation.
-- [ ] update any docs that say the track does _not_ have a learning path
+- [x] update any docs that say the track does _not_ have a learning path
 - [x] point the tcl tutorial page to the current one.
 
 ## Concept Exercise Icons

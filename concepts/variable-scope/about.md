@@ -16,6 +16,17 @@ proc checkLimit {n} {
 }
 ```
 
+Forgetting `global` produces no error when the procedure writes to the variable: it silently creates a local variable of the same name, and the global is left unchanged.
+This commonly bites when moving code from one procedure to another without bringing the `global` line along.
+
+```tcl
+set count 0
+
+proc bump {} {
+    set count 1     ;# a new local; the global $count is still 0
+}
+```
+
 At top-level scope (outside any `proc`), `global` is a no-op because you are already in the global frame.
 
 ## Call-by-Reference with `upvar`

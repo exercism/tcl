@@ -123,6 +123,12 @@ Wrap the expression in braces (`{...}`) so Tcl evaluates it cleanly:
 set sum [expr {1 + 2 + 3}]
 ```
 
+## Interactive Shell Versus Scripts
+
+When run interactively, `tclsh` prints the result of every command you type.
+A script run from a file does not: the result of a command is discarded unless the script prints it with `puts`.
+Code that "works in the shell" but shows no output as a script usually needs `puts [command]`.
+
 ## Comments
 
 In Tcl, `#` is not a special syntax token everywhere -- it is a comment only when it appears where Tcl expects a command name.

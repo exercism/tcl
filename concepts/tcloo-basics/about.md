@@ -42,6 +42,15 @@ If a command with that name already exists, `create` replaces it (calling the ol
 
 In both cases, calling `$obj destroy` (or `rename $obj ""`) triggers the class `destructor` and removes the object command and its namespace.
 
+Objects are not garbage collected: an object lives until it is destroyed explicitly, even if no variable refers to it any more.
+Objects are also destroyed (running their destructors) when:
+
+- their class is destroyed with `ClassName destroy`, which also destroys all of the class's subclasses and their instances.
+- the namespace that contains the object is deleted.
+
+A destructor takes no argument list, only a body: `destructor { ... }`.
+Destroying a class is mostly useful for resetting state during interactive development.
+
 ## Object Namespaces and State
 
 Each object has its own namespace (accessible via `self namespace`).

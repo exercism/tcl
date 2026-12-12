@@ -12,8 +12,8 @@ As such, it resembles both shell scripting and Lisp.
 Tcl supports multiple programming paradigms, including object-oriented, imperative and functional styles.
 The most common use-cases of Tcl are as embedded scripting run-times in C applications, and for prototyping GUIs using the Tk GUI toolkit.
 
-This Exercism track has not (yet) implemented a learning syllabus.
-To get started with the Tcl language, I would recommend using [the Tcl tutorial][tutorial] concurrently with solving exercises.
+This Exercism track has a learning path: a syllabus of concepts, each taught by a Concept Exercise.
+To go deeper, I would recommend using [the Tcl tutorial][tutorial] alongside the exercises.
 
 You can read more about Tcl on the following websites:
 

@@ -73,6 +73,7 @@ Calling `$acc validate 10` from outside now fails because `validate` is unexport
 ## Modifying Classes and Objects (`oo::define`, `oo::objdefine`)
 
 Use `oo::define ClassName { ... }` to add or replace methods, variables, or exports on an existing class after it is created.
+Objects that already exist see the new methods immediately, but a new constructor does not run for them.
 Use `oo::objdefine objName { ... }` to customize a single object instance without affecting other instances of its class:
 
 ```tcl

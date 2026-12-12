@@ -11,6 +11,28 @@ Although John Ousterhout created Tcl in 1988 as an embeddable C library rather t
 By parsing pipelines and redirections directly in C, returning `stdout` as a string, and turning non-zero exits or `stderr` output into structured errors, `exec` made external OS tools feel like native Tcl commands -- a design that also enabled early process-automation tools like Don Libes's Expect (1990).
 ~~~~
 
+Because there is no shell, `exec` does not expand wildcards or `~` either: `exec ls *.c` asks `ls` for a file literally named `*.c`.
+Expand the pattern in Tcl with `glob` and splice the resulting list into separate arguments with `{*}`:
+
+```tcl
+exec ls {*}[glob -nocomplain *.c]
+```
+
+For the same reason, a command and its arguments held in a single string are treated as the program name, so `set cmd "ls -l /tmp"; exec $cmd` fails.
+Keep them in a list and expand it: `set cmd {ls -l /tmp}; exec {*}$cmd`.
+
+~~~~exercism/caution
+`exec` can still use a shell if you spawn one explicitly, which lets the shell do the wildcard expansion:
+
+```tcl
+exec sh -c {ls -l *.c}
+```
+
+The downside is that the command now passes through two layers of quoting, Tcl's and the shell's, so any value you interpolate (a filename with spaces, a quote character, a `$`) can become quite tricky to get right.
+It also reintroduces the shell-injection risk that `exec` normally avoids.
+Prefer `glob` with `{*}` unless you need shell features.
+~~~~
+
 Common `exec` switches:
 
 - `-keepnewline`: preserves the single trailing newline on `stdout` that `exec` normally strips.
