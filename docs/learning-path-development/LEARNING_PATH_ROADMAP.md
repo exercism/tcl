@@ -88,7 +88,7 @@ This trunk establishes Tcl's syntax, evaluation model, and primitive data repres
 
 - **Prerequisites**: None
 - **Teaches**: Command syntax (`command arg1 arg2`), `set`, `puts`, `proc`, `return`, and `#` comments.
-- **Concept Exercise Idea**: *Lucian's Luscious Lasagna* (existing story: `lucians-luscious-lasagna`) — implement simple helper procedures for lasagna prep and baking times to get comfortable with `proc`, `set`, and `return`.
+- **Concept Exercise Idea**: *Lucian's Luscious Lasagna* (existing story: `lasagna`) — implement simple helper procedures for lasagna prep and baking times to get comfortable with `proc`, `set`, and `return`.
 
 ### `quoting-and-substitution` ✅
 
@@ -386,7 +386,7 @@ After all the concepts/exercises are complete:
 
 ## Concept Exercise Icons
 
-Of the 40 concept exercises in `config.json`, 19 reuse existing Exercism stories (18 match an icon name in [exercism/website-icons][website-icons] directly, and `lucians-luscious-lasagna` is an existing story).
+Of the 40 concept exercises in `config.json`, 19 reuse existing Exercism stories (18 match an icon name in [exercism/website-icons][website-icons] directly, and `lasagna` is an existing story).
 The remaining 21 are newly invented concept exercises.
 
 ### Mapped reusable icons

@@ -27,7 +27,7 @@ Put Tcl-specific instructions or clarifications in `.docs/instructions.append.md
 - Every `tcltest` `test` ID starts with `<slug>-`, followed by a short lowercase description as the second argument (for example, `test two-fer-1 "no name given" ...`).
 - Practice exercises use flat sequential integers (`<slug>-1`, `<slug>-2`, `<slug>-3`, ...).
 - Concept exercises align test IDs and order with the numbered tasks in `.docs/instructions.md`:
-  - Use `<slug>-<task>` when a task has a single test case (for example, `lucians-luscious-lasagna-1`).
+  - Use `<slug>-<task>` when a task has a single test case (for example, `lasagna-1`).
   - Use `<slug>-<task>.<case>` when a task has multiple test cases (for example, `template-escaper-2.1`, `template-escaper-2.2`).
 
 ## Regenerating tests

@@ -4,10 +4,10 @@
   ],
   "files": {
     "solution": [
-      "lucians-luscious-lasagna.tcl"
+      "lasagna.tcl"
     ],
     "test": [
-      "lucians-luscious-lasagna.test"
+      "lasagna.test"
     ],
     "exemplar": [
       ".meta/exemplar.tcl"
