@@ -13,5 +13,6 @@
       ".meta/exemplar.tcl"
     ]
   },
-  "blurb": "Build custom control-flow commands in Tcl using uplevel, return -options, and tailcall."
+  "blurb": "Build custom control-flow commands in Tcl using uplevel, return -options, and tailcall.",
+  "icon": "recursive-functions"
 }
