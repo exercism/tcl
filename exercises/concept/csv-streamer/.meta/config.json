@@ -13,5 +13,6 @@
       ".meta/exemplar.tcl"
     ]
   },
+  "icon": "csv-builder",
   "blurb": "Learn how to open, configure, stream, copy, and safely close file channels in Tcl 9."
 }

@@ -386,12 +386,12 @@ After all the concepts/exercises are complete:
 
 ## Concept Exercise Icons
 
-Of the 40 concept exercises in `config.json`, 19 reuse existing Exercism stories (18 match an icon name in [exercism/website-icons][website-icons] directly, and `lasagna` is an existing story).
+Of the 40 concept exercises in `config.json`, 19 reuse existing Exercism stories, and each of those slugs matches an icon name in [exercism/website-icons][website-icons] directly.
 The remaining 21 are newly invented concept exercises.
 
 ### Mapped reusable icons
 
-These 5 custom concept exercises are mapped in `config.json` to existing icons from [exercism/website-icons][website-icons]:
+These 5 custom concept exercises are mapped to existing icons from [exercism/website-icons][website-icons], via the `"icon"` key in each exercise's `.meta/config.json`:
 
 - `bonus-board` -> `high-score` (arcade score board illustration)
 - `log-line-sanitizer` -> `log-levels` (wooden logs with a bow saw, matching the Exercism "logs" pun)

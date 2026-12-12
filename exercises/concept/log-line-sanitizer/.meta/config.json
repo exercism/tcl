@@ -13,5 +13,6 @@
       ".meta/exemplar.tcl"
     ]
   },
+  "icon": "log-levels",
   "blurb": "Split delimited log lines into lists, sanitize tokens with string map, and join normalized output."
 }
