@@ -13,6 +13,6 @@
       ".meta/exemplar.tcl"
     ]
   },
-  "blurb": "Format and transform an arcade score board using dict for, dict map, and dict filter.",
-  "icon": "high-score"
+  "icon": "high-score",
+  "blurb": "Format and transform an arcade score board using dict for, dict map, and dict filter."
 }
