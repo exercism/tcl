@@ -11,7 +11,10 @@ description: >-
 
 ## Inputs
 
-- **The descriptions file**, by default `.agents/skills/refresh-website-icon-descriptions/references/website-icon-descriptions.md`.
+Run the commands from the root of the project.
+`<skills>` is the directory that holds this skill's folder, for example `.agents/skills`.
+
+- **The descriptions file**, by default `<skills>/refresh-website-icon-descriptions/references/website-icon-descriptions.md`.
   Other copies may exist, for example in other tracks.
   Update only the one asked for, and mention any others you know of.
 
@@ -24,7 +27,7 @@ It covers the SVG icons in `website-icons/exercises/` whose names do _not_ match
 ### 1. Compare
 
 ```bash
-python3 .agents/skills/refresh-website-icon-descriptions/scripts/icon_diff.py .agents/skills/refresh-website-icon-descriptions/references/website-icon-descriptions.md
+python3 <skills>/refresh-website-icon-descriptions/scripts/icon_diff.py <skills>/refresh-website-icon-descriptions/references/website-icon-descriptions.md
 ```
 
 If nothing is new, stale or duplicated, check the counts in the file's header and stop.

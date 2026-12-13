@@ -1,7 +1,7 @@
 ---
 name: request-exercise-icon
 description: >-
-  Request an icon for an Exercism Tcl track concept exercise by opening an
+  Request an icon for an Exercism track concept exercise by opening an
   issue in exercism/website-icons.
   Helps invent the icon's visual "scene" by proposing three distinct options
   based on the exercise's story, then creates the issue with the exercise
@@ -10,7 +10,7 @@ description: >-
   Use when asked to request, create or file an icon for a concept exercise.
 ---
 
-# Request an Exercise Icon (Tcl track)
+# Request an Exercise Icon
 
 Icons are requested by creating an issue in [exercism/website-icons][repo].
 An agent answers the issue with a PR containing an initial PNG, and humans discuss changes in that PR.
@@ -20,6 +20,14 @@ The hard part of a request is the **scene**: a short description of what the ico
 Most of this skill is about proposing good scenes.
 
 ## Inputs
+
+Run the commands from the root of the track repository.
+These placeholders come from the project, not from the user:
+
+- `<track>` and `<Language>`: the output of `jq -r '.slug, .language' config.json`.
+- `<skills>`: the directory that holds this skill's folder, for example `.agents/skills`.
+
+The input is:
 
 - **exercise slug** (required): a directory under `exercises/concept/`.
   If the user gives a concept slug instead, find the exercise in `config.json` under `.exercises.concept[]` whose `concepts` array contains it.
@@ -64,13 +72,13 @@ If an issue for this exercise exists, report it and stop.
 The link must point at the upstream repository, not the user's fork:
 
 ```text
-https://github.com/exercism/tcl/blob/main/exercises/concept/<slug>/.docs/instructions.md
+https://github.com/exercism/<track>/blob/main/exercises/concept/<slug>/.docs/instructions.md
 ```
 
 Check that it resolves:
 
 ```bash
-gh api repos/exercism/tcl/contents/exercises/concept/<slug>/.docs/instructions.md --jq .path
+gh api repos/exercism/<track>/contents/exercises/concept/<slug>/.docs/instructions.md --jq .path
 ```
 
 If it does not (for example the exercise is not merged upstream yet), tell the user and ask whether to continue anyway.
@@ -81,7 +89,7 @@ The scenes you propose are checked against `website-icon-descriptions.md`, so co
 This only fetches file names:
 
 ```bash
-python3 .agents/skills/refresh-website-icon-descriptions/scripts/icon_diff.py .agents/skills/refresh-website-icon-descriptions/references/website-icon-descriptions.md
+python3 <skills>/refresh-website-icon-descriptions/scripts/icon_diff.py <skills>/refresh-website-icon-descriptions/references/website-icon-descriptions.md
 ```
 
 If nothing is new or stale, carry on.
@@ -93,10 +101,10 @@ If the user declines the download, carry on and say which icons were not checked
 Read, without modifying:
 
 - `exercises/concept/<slug>/.docs/instructions.md`: the story, characters, objects and setting.
-- `exercises/concept/<slug>/.meta/design.md`: the design intent, including what the exercise is meant to teach.
+- `exercises/concept/<slug>/.meta/design.md`, if present: the design intent, including what the exercise is meant to teach.
 - The exercise's concepts, from `config.json` (`.exercises.concept[].concepts`), and `concepts/<concept>/introduction.md` for each.
   The concept is what the exercise teaches, so the scene must serve it.
-- `.agents/skills/refresh-website-icon-descriptions/references/website-icon-descriptions.md`: the house style, and descriptions of existing icons to avoid repeating.
+- `<skills>/refresh-website-icon-descriptions/references/website-icon-descriptions.md`: the house style, and descriptions of existing icons to avoid repeating.
 
 ### 6. Propose three scene options
 
@@ -110,10 +118,10 @@ Each scene should follow these rules:
 
 - Do not be swayed by the exercise slug or name.
   A name may be a pun or only loosely related to what is taught.
-  For example, `middleware-chain` teaches `tcloo-inheritance-and-mixins`, so a literal chain misses the point; a scene about classes inheriting traits or mixing in abilities fits.
+  For example, if an exercise called `middleware-chain` teaches inheritance and mixins, a literal chain misses the point; a scene about classes inheriting traits or mixing in abilities fits.
   Ask what the concept is about, then find a scene for that.
-- Depict the exercise's story or theme, not Tcl syntax.
-  No code, text, logos, the Tcl feather or screenshots.
+- Depict the exercise's story or theme, not programming syntax.
+  No code, text, logos (including the language's own) or screenshots.
 - One clear focal subject plus one or two supporting props, so it still reads at small size on a round icon.
 - Say what the subject is doing, where it is, and mention a few colours.
 - Colour accessibility: run `gh api user --jq .login`.
@@ -147,13 +155,13 @@ Add icon for <Exercise Name> (concept exercise)
 Body (write it to a file in the scratchpad directory):
 
 ```markdown
-For Tcl's <Exercise Name>
+For <Language>'s <Exercise Name>
 
 This exercise practices the `<concept-slug>` concept.
 
 > <concept blurb>
 
-https://github.com/exercism/tcl/blob/main/exercises/concept/<slug>/.docs/instructions.md
+https://github.com/exercism/<track>/blob/main/exercises/concept/<slug>/.docs/instructions.md
 
 **Suggestion:** <first sentence>
 <further sentences, one per line>
