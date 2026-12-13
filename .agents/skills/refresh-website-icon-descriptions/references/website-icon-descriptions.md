@@ -1,10 +1,10 @@
-f# Website Icon Descriptions
+# Website Icon Descriptions
 
 Visual descriptions of the SVG icons in `website-icons/exercises/`.
 
 **Scope:** only icons whose name does *not* match an exercise in
-`problem-specifications/exercises/`. Of the 359 icons (plus a `README.md`), 151 share a
-name with a problem-specification exercise and are excluded; the 208 below remain.
+`problem-specifications/exercises/`. Of the 367 icons (plus a `README.md`), 151 share a
+name with a problem-specification exercise and are excluded; the 216 below remain.
 
 **House style:** most icons are flat, thick-outlined cartoon illustrations centred on a pale
 blue circle, often with a pale green "ground" blob and a dashed horizon line. A minority are
@@ -66,6 +66,7 @@ notes below describe only what distinguishes each icon; assume the blue circle u
 | `chessboard` | An empty wooden chessboard in perspective, light and dark brown squares, on a tan ground. |
 | `circus-acts` | An acrobat with red hair, a lilac top and blue-striped shorts doing a handstand on a blue gym mat, with red aerial silks hanging from a rig behind; sandy ground. |
 | `city-office` | A blue glass-fronted office tower next to a white low-rise block, with small round green trees along the front. |
+| `command-dispatcher` | A smiling florist with dark hair and a green apron, holding red scissors and a wrapped bouquet behind a wooden counter; three single flowers stand in small water bottles beside a spool of twine. |
 | `community-garden` | A garden scene: sun and cloud, white picket fence, a red wheelbarrow of soil, flowering shrubs and a blue watering can. |
 | `coordinate-transformation` | A desktop monitor displaying a design/analytics canvas with a pie chart and coloured rectangles. |
 | `cricket-oval` | A blonde cricketer in whites, cap and batting pads holding a bat beside a set of stumps, with a green-roofed pavilion with a clock tower and pennants behind. |
@@ -138,6 +139,8 @@ notes below describe only what distinguishes each icon; assume the blue circle u
 
 | Icon | Description |
 | --- | --- |
+| `identifier-validator` | A smiling woman in a teal waistcoat at a wooden counter, holding a magnifying glass over a paper tag, with a tray of green-ticked tags on one side and a red rubber stamp on the other. |
+| `in-place-mutator` | A blue-screened robot standing in the top tier of three stacked, open cardboard boxes on a wooden table, while a white robotic arm attaches a yellow **1** tag to the bottom box. |
 | `instruments-of-texas` | A hand holding a grey pocket calculator with a blue display. |
 | `interest-is-interesting` | A plant sprouting from a pile of gold coins, its blue leaves supporting a round coin with a dollar sign. |
 | `international-calling-connoisseur` | A red telephone handset with blue signal/ring waves radiating from it and a curled cord. |
@@ -234,10 +237,13 @@ notes below describe only what distinguishes each icon; assume the blue circle u
 | `rle` | The letters **RLE** in large bold purple type. |
 | `role-playing-game` | A blue-robed white-bearded wizard with a staff, standing beside a grey stone tower with a red conical roof. |
 | `roll-the-die` | The same blue-robed wizard casting a spell — a yellow star-burst of magic from his staff. |
+| `route-matcher` | A blond man in round glasses and a red waistcoat sits at a green card table with a row of four white cards reading **5**, **6**, a red **\***, and **8**, beside a stack of red-and-blue poker chips. |
 | `rpn-calculator` | A four-panel grid of calculator operators: green **+**, red **−**, blue **×** and yellow **=**. |
 | `salary-calculator` | A grey calculator standing on and behind stacks of green dollar bills. |
 | `santas-helper` | A red Santa hat with a white fur brim and pompom. |
 | `savings-account` | A bank teller in a suit behind a wooden counter with a monitor and a large gold coin, with a rope queue barrier in front. |
+| `scope-guard` | A scientist in a white coat reaching through orange glove ports into a clear sealed glovebox to hold a flask of blue liquid, with a second flask outside on the grey bench. |
+| `scratchpad` | A yellow spiral-bound notepad with wavy lines of writing, a blue pencil writing on it and a pink eraser beside some crumbs, on a brown desk. |
 | `secret-agent` | A round steel bank-vault door with a spoked handle, and a blue plaque reading **UMBRA**. |
 | `secrets` | A stack of white documents wrapped in a chain and fastened with a yellow padlock. |
 | `secure-munchester-united` | A white desktop printer with a printed page emerging from the top. |
@@ -260,6 +266,7 @@ notes below describe only what distinguishes each icon; assume the blue circle u
 | Icon | Description |
 | --- | --- |
 | `take-a-number` | A purple **7**, a left-pointing arrow, and a purple **8** — a number being decremented/queued. |
+| `template-escaper` | A woman in blue dungarees holding up a yellow sign with three white stars, beside a wooden bench with a white card of three dark-blue stars, a tin of blue paint and a brush. |
 | `the-farm` | A farmer in blue overalls standing beside a yellow tractor. |
 | `the-weather-in-deather` | A red-bulbed thermometer with a yellow sun above it. |
 | `tim-from-marketing` | A blank white card with hand-lettered "Tim" — same card as `name-badge`. |
@@ -274,10 +281,11 @@ notes below describe only what distinguishes each icon; assume the blue circle u
 | `troupe-routines` | Two dancers under a mirror ball — a blond man in a purple disco suit pointing upwards and a woman in a flowing yellow dress. |
 | `two-product-production-decision` | An industrial factory complex: red-and-white striped chimneys, saw-tooth roofs and pipework, with a smoke puff. |
 
-## V–Z
+## U–Z
 
 | Icon | Description |
 | --- | --- |
+| `uri-inspector` | A blond man in glasses and a green top at a wooden desk, holding red scissors and a cut orange film frame, with a strip of film along the desk and a grey film reel beside him. |
 | `valentines-day` | A bunch of heart-shaped balloons on strings — cyan, pink, yellow and green — with small red hearts floating around. |
 | `vehicle-purchase` | A hand holding out folded green banknotes above a small red car (same as `car-purchase`). |
 | `weather-forecast` | A weather presenter in a white coat pointing with a stick at a forecast board showing **20°** and **21°** with rain clouds. |
