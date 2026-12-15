@@ -23,7 +23,7 @@ You can read more about Tcl on the following websites:
 
 View a YouTube video giving a brief overview of the history of Tcl and the benefits of the language: [The Most MISUNDERSTOOD Programming Language][art-of-terminal]
 
-[tutorial]: https://wiki.tcl-lang.org/page/Tcl+Tutorial
+[tutorial]: https://wiki.tcl-lang.org/page/Tcl+Tutorial+Index
 [rules]: https://www.tcl-lang.org/man/tcl8.6/TclCmd/Tcl.htm
 [tcl-home]: https://www.tcl-lang.org
 [wiki]: https://wiki.tcl-lang.org/
