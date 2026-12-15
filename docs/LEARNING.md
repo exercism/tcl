@@ -13,5 +13,5 @@ For a comprehensive tutorial in more parts:
 
 [syntax]: https://www.tcl-lang.org/man/tcl8.6/TclCmd/Tcl.htm
 [X-in-Y]: https://learnxinyminutes.com/docs/tcl/
-[tutorial]: https://wiki.tcl-lang.org/page/Tcl+Tutorial
+[tutorial]: https://wiki.tcl-lang.org/page/Tcl+Tutorial+Index
 [oo-tutorial]: https://www.magicsplat.com/articles/oo.html
