@@ -48,7 +48,10 @@ Do not install global dependencies without approval.
 Required PR checks are listed in [`.github/required-checks.yml`](../../.github/required-checks.yml), and workflows live in `.github/workflows/`:
 
 - [`required-checks.yml`](../../.github/workflows/required-checks.yml) (`Required checks` / `Validate required checks`): verifies on pull requests to `main` that every check listed in `.github/required-checks.yml` ran.
-- [`pr.yml`](../../.github/workflows/pr.yml) (`tcl / pr`): runs `bin/verify-in-test-runner.tcl <pr_number>` in `exercism/tcl-test-runner:latest` for exercises with changed `.tcl`, `.test`, or `.toml` files in the pull request.
+- [`test-runner.yml`](../../.github/workflows/test-runner.yml) (`Test Runner` / `test-runner / test-runner`): runs the example or exemplar solution of each exercise changed in a pull request through `exercism/tcl-test-runner:latest`.
+  It uses the shared workflow in `exercism/github-actions`.
+  Changes to `.docs/`, `.approaches/`, and `.articles/` don't count, and neither do exercises with the status `wip` or `deprecated` in `config.json`.
+  An exercise is also tested when its status changes from `wip` or `deprecated` to a live one.
 - [`ci.yml`](../../.github/workflows/ci.yml) (`tcl / ci-test-all`): runs `bin/verify-in-test-runner.tcl` across all `exercises/practice/*` after a push to `main`.
 - [`configlet.yml`](../../.github/workflows/configlet.yml) (`Configlet`): runs `configlet` linting and formatting checks (`fmt: true`) on pull requests and pushes to `main`.
 - [`i18n-completeness.yml`](../../.github/workflows/i18n-completeness.yml) (`i18n completeness`): fails on pull requests to `main` when changed English text has no translation in `exercism/i18n`.
@@ -56,4 +59,4 @@ Required PR checks are listed in [`.github/required-checks.yml`](../../.github/r
 - [`i18n-queue.yml`](../../.github/workflows/i18n-queue.yml): opens a translation issue in `exercism/i18n` when a maintainer adds the `ready-to-translate` label to a pull request.
 - [`links.yml`](../../.github/workflows/links.yml) and [`run-configlet-sync.yml`](../../.github/workflows/run-configlet-sync.yml): run on the 15th of each month (and on manual dispatch) to check links and sync `problem-specifications` docs and metadata.
 
-`pr.yml` does not test changes limited to `bin/`, `lib/`, `config.json`, or `.meta/generator.tmpl` (without regenerated `.test` files), so verify those locally.
+`test-runner.yml` does not test changes to `bin/` or `lib/`, or other changes to the track's `config.json`, and it doesn't check that `.test` files match `.meta/generator.tmpl`, so verify those locally.
