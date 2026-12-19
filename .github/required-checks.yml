@@ -5,7 +5,6 @@
 # let that merge. Then remove or rename the job. If both happen in one PR, the PR
 # will wait forever for a check that no longer runs.
 checks:
-  - ci
   - configlet / configlet
   - i18n / completeness
   - Validate required checks
